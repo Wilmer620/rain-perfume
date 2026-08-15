@@ -5,3 +5,4 @@ check-imgs.ps1
 fix-js.py
 quiz-new.js
 lt-url.txt
+.worktrees/
