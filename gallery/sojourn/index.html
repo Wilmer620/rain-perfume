@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9cbb5">
+  <title>驻足苦旅 · RAIN 系列展厅</title>
+  <meta name="description" content="RAIN 驻足苦旅系列展厅：一滴雨循丝而行，八次驻足让旅程显形。">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./sojourn.css?v=11">
+  <script src="./sojourn.js?v=10" defer></script>
+</head>
+<body data-tour-phase="settle" data-active-station="1">
+  <div class="paper-noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="返回 RAIN 首页"><img class="brand-logo" src="../../images/rain-logo.svg" alt=""></a>
+    <div class="collection-mark"><span>驻足苦旅</span><small>THE LONG SOJOURN</small></div>
+    <a class="museum-return" href="../index.html"><span aria-hidden="true">←</span><span>返回漂浮总馆</span></a>
+  </header>
+  <main class="route-book" id="routeBook" aria-labelledby="route-book-title">
+    <aside class="chapter-rail" id="chapterRail">
+      <p class="eyebrow">SOJOURN · A ROAD WRITTEN IN RAIN</p>
+      <h1 id="route-book-title">雨<br>等待苦旅之中<br>驻足的人</h1>
+      <p class="route-dedication">献给仍在行走的人。</p>
+      <article class="station-chapter" id="stationChapter" aria-live="polite">
+        <div class="chapter-index"><span id="chapterNumber">01</span><i></i><span>08</span></div>
+        <p class="chapter-en" id="chapterEnglish">Blur</p><h2 id="chapterChinese">花非花·雾非雾</h2>
+        <p class="chapter-opening" id="chapterOpening">雨，落在雾中若隐若现的花蕊。</p>
+        <dl class="chapter-notes"><div><dt>前调</dt><dd id="chapterTop"></dd></div><div><dt>中调</dt><dd id="chapterHeart"></dd></div><div><dt>尾调</dt><dd id="chapterBase"></dd></div></dl>
+      </article>
+    </aside>
+    <section class="route-stage" aria-label="驻足苦旅八站自动雨路">
+      <div class="route-paper route-reveal-halo" id="routeRevealHalo" aria-hidden="true"><svg class="contours" viewBox="0 0 1000 700" preserveAspectRatio="none"><path d="M170 230 C290 100 550 100 700 235 S800 500 622 552 S260 512 152 370 S75 306 170 230Z"></path><path d="M230 254 C338 158 520 157 637 260 S690 435 566 474 S318 441 226 354 S152 306 230 254Z"></path><path d="M316 278 C391 220 514 220 579 287 S599 394 523 416 S374 392 316 344 S263 316 316 278Z"></path></svg></div>
+      <svg class="auto-route" id="autoRoute" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+        <defs><filter id="wetGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><filter id="fiber" x="-20%" y="-30%" width="140%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".012 .14" numOctaves="2" seed="17" result="noise"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"></feDisplacementMap></filter></defs>
+        <path class="route-emboss" d="M75 570 C190 654 290 535 360 465 C450 377 520 486 605 405 C702 312 636 185 760 147 C868 115 888 277 918 350"></path>
+        <path class="route-silk" d="M75 570 C190 654 290 535 360 465 C450 377 520 486 605 405 C702 312 636 185 760 147 C868 115 888 277 918 350"></path>
+        <path class="route-wet-progress" id="routeWetProgress" pathLength="100" d="M75 570 C190 654 290 535 360 465 C450 377 520 486 605 405 C702 312 636 185 760 147 C868 115 888 277 918 350"></path>
+      </svg>
+      <div class="route-drop" id="routeDrop" aria-hidden="true"><i></i></div><div class="station-traces" id="stationTraces" aria-hidden="true"></div><div class="stations" id="stations" role="list" aria-label="驻足苦旅八款香水"></div>
+      <button class="collector-station" id="collectorStation" type="button" aria-label="查看典藏，我故臆想"><span class="collector-lamp" aria-hidden="true"></span><span class="collector-book-page" aria-hidden="true"><i class="collector-spine"></i><i class="collector-papyrus"></i></span><img id="collectorBottle" src="../../images/sojourn/sojourn-collector-the-fable-i-tell-myself.png" alt="我故臆想典藏香水瓶"><span class="collector-copy"><small>COLLECTOR'S EDITION</small><b>我故臆想</b><em>The Fable I Tell Myself</em><span>记忆从不负责记录——<br>它负责重新安排。</span></span></button>
+      <div class="tour-controls"><p id="tourStatus">雨滴正在第一站驻足</p><button id="tourToggle" type="button" aria-pressed="false">暂停旅程</button><button id="tourReplay" type="button">重走雨路</button></div>
+      <p class="route-folio" aria-hidden="true">RTE. 01—08 · ARC. 0565 · THE JOURNEY IS WRITTEN BY PAUSE</p>
+    </section>
+  </main>
+  <section class="focus-panel" id="focusPanel" role="dialog" aria-modal="true" aria-labelledby="focusTitle" hidden>
+    <button class="focus-close" id="focusClose" type="button"><span aria-hidden="true">←</span> 返回雨路</button>
+    <div class="focus-art"><span class="focus-count" id="focusCount"></span><div class="focus-halo" aria-hidden="true"></div><div class="focus-motion" id="focusMotionScene" aria-hidden="true"></div><img id="focusBottle" src="" alt=""></div>
+    <article class="focus-copy"><p class="eyebrow" id="focusKicker"></p><h2 id="focusTitle"></h2><p class="focus-cn" id="focusChinese"></p><div class="focus-story" id="focusStory"></div><div class="focus-editorial"><section class="focus-scent" aria-label="闻香结构"><p class="focus-section-label">SCENT ARCHITECTURE · 闻香结构</p><dl><div><dt>前调</dt><dd id="focusTop"></dd></div><div><dt>中调</dt><dd id="focusHeart"></dd></div><div><dt>尾调</dt><dd id="focusBase"></dd></div></dl></section><section class="focus-bottle-art" aria-label="瓶身艺术"><p class="focus-section-label">THE VESSEL · 瓶身艺术</p><p id="focusArtText"></p></section></div><nav class="focus-nav" aria-label="切换香水"><button id="focusPrev" type="button" aria-label="上一款">←</button><button id="focusNext" type="button" aria-label="下一款">→</button></nav></article>
+  </section>
+  <noscript>此展厅需要启用 JavaScript 才能观看完整旅程。</noscript>
+</body>
+</html>
