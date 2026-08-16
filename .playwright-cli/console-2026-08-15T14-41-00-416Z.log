@@ -1,0 +1,3 @@
+[     379ms] [ERROR] Error: <svg> attribute height: Expected length, "auto". @ http://localhost:3000/:1460
+[    8589ms] [LOG] %c[RAIN] Perfume as Rain %c已就绪 color:#b8943e;font-size:1.1em color:#b8a888 @ http://localhost:3000/:2753
+[ 8531207ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ http://localhost:3000/images/series-bottles/sojourn.webp:0

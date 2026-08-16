@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - banner:
+    - generic: RAIN
+    - generic: HALL 05 · BORN OF SEASONS
+  - link "← 返回漂浮总馆" [ref=e2] [cursor=pointer]:
+    - /url: /rain-website/gallery/index.html
+  - navigation "旅程控制" [ref=e3]:
+    - button "暂停河流" [ref=e4] [cursor=pointer]
+    - button "直接看四季闭环" [ref=e6] [cursor=pointer]
+  - main [ref=e7]:
+    - region [ref=e8]:
+      - generic [ref=e9]:
+        - paragraph [ref=e10]: THE YEAR RETURNS
+        - heading "四季 所生" [level=1] [ref=e11]:
+          - generic [ref=e12]: 四季
+          - generic [ref=e13]: 所生
+        - paragraph [ref=e14]: 一只瓶，经过一年的时间。水走完一圈，生命重新开始。
+      - paragraph [ref=e17]: 瓶子不动，时间流动。

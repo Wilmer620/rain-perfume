@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """RAIN website — complete clean build from scratch."""
-import json, os
+import json, os, re
 
 D = os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else 'C:/Users/Ara/rain-website'
 
@@ -118,6 +118,27 @@ POSTER_MAP = {
   '新时代迁流': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWRmMmU4IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTciIHI9IjQzIiBmaWxsPSJub25lIiBzdHJva2U9IiM4YTljN2EiIHN0cm9rZS13aWR0aD0iMC4xMSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjEyMSIgcj0iMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYWM4YSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9Ijg0IiB5MT0iODAiIHgyPSIyMjkiIHkyPSI4MCIgc3Ryb2tlPSIjNWE3YzRmIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE0MCIgY3k9IjQ4IiByPSIzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGE5YzdhIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjggNyIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC4wIiBsZXR0ZXItc3BhY2luZz0iNiIgZmlsbD0iIzVhN2M0ZiIgb3BhY2l0eT0iMC4zNSI+5paw5pe25Luj6L+B5rWBPC90ZXh0PjxsaW5lIHgxPSI3MiIgeTE9IjE0NyIgeDI9IjIxMiIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4=',
   '致新生': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWRmMGY1IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjY5IiBjeT0iNzkiIHI9IjU0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5MGEwYWMiIHN0cm9rZS13aWR0aD0iMC4xOCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwNiIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IwYmNjOCIgc3Ryb2tlLXdpZHRoPSIwLjE4IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjEwNSIgeTE9IjEyMiIgeDI9IjIwNyIgeTI9IjEyMiIgc3Ryb2tlPSIjNzU4NTk1IiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE3NyIgY3k9IjY5IiByPSI1NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTBhMGFjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC4yIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iIzc1ODU5NSIgb3BhY2l0eT0iMC4zNSI+6Ie05paw55SfPC90ZXh0PjxsaW5lIHgxPSI4MyIgeTE9IjE0NyIgeDI9IjE5MCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4=',}
 
+NOTE_FAMILY_RULES = [
+  ('green','苦橙叶|绿叶|薄荷|绿茶|竹叶|蕨类|苔藓|鼠尾草|罗勒|茶叶|紫罗兰叶|白茶|马黛茶|胡萝卜'),
+  ('citrus','佛手柑|苦橙|柠檬|柑橘|柚子|橙花|青柠|葡萄柚|血橙|克莱门汀|柑橘皮|柠檬皮|香柠檬'),
+  ('floral','玫瑰|茉莉|晚香玉|鸢尾|紫罗兰|铃兰|桂花|依兰|牡丹|栀子|含羞草|百合|丁香花|薰衣草|紫藤'),
+  ('fruity','水蜜桃|梨|桃|荔枝|苹果|李子|莓|樱桃|石榴|大黄|无花果'),
+  ('spicy','胡椒|小豆蔻|藏红花|肉桂|丁香|姜|孜然|番红花|当归'),
+  ('woody','雪松|檀木|沉香|香根草|愈创木|柏树|桦木|杜松|松针|浮木|纸莎草|冷杉'),
+  ('resin','焚香|没药|乳香|安息香|劳丹脂|琥珀|榄香|苏合香|香脂|矿物'),
+  ('fresh','臭氧|醛香|露水|海盐|香槟|黄瓜|银冷杉|雨调'),
+  ('gourmand','香草|焦糖|果仁糖|巧克力|蜂蜜|杏仁|椰子|可可|大米|米浆|黑加仑'),
+  ('leather','皮革|麂皮|烟草'),
+  ('musk','麝香|龙涎'),
+]
+NOTE_FAMILY_CN = {'citrus':'柑橘调','floral':'花香调','green':'绿叶调','spicy':'辛香调','woody':'木质调','resin':'树脂调','fresh':'清新调','gourmand':'美食调','fruity':'果香调','leather':'皮革调','musk':'麝香调'}
+NOTE_FAMILY_COLOR = {'citrus':'#e8a860','floral':'#e8a0b8','green':'#8ca86c','spicy':'#c96f4a','woody':'#a0764a','resin':'#b8802c','fresh':'#7aa8b8','gourmand':'#c88a5a','fruity':'#e8808c','leather':'#6e5a44','musk':'#9a8a9e'}
+
+def note_family(note):
+  for fam, pat in NOTE_FAMILY_RULES:
+    if re.search(pat, note): return fam
+  return 'floral'
+
 def _slug(en):
   s=en.replace('&','and').replace(' ','-').replace("'",'')
   return s.lower()
@@ -152,20 +173,30 @@ def collection_poster_tag(en):
   m={'Figment':'典藏臻酿 \u00b7 忆中虚构','Adorn':'典藏臻酿 \u00b7 身体美术馆','Tonight':'典藏臻酿 \u00b7 午夜款待','Entropy':'典藏臻酿 \u00b7 秩序散落','Migration':'典藏臻酿 \u00b7 岁时坐标','Renew':'典藏臻酿 \u00b7 未来首句'}
   return m.get(en,'')
 
+def collection_en_full(en):
+  m={'Figment':'The Fable I Tell Myself','Adorn':'The World Through Me','Tonight':'Tonight, Only I Remain','Entropy':'The Hour of Entropy','Migration':'The River of Seasons','Renew':'To What Comes Next'}
+  return m.get(en,en)
+
 def collection_series(en):
   m={'Figment':('SOJOURN','驻足苦旅'),'Adorn':('WORLD','世界之色'),'Tonight':('FEAST','灵感盛宴'),'Entropy':('COSMOS','宙宇寰星'),'Migration':('SEASONS','四季所生'),'Renew':('AFTER','雨后')}
   return m.get(en,('',''))
 
 def card(num, en, cn, top, heart, base, has_img=False):
   sn = series_for(en); rt = rain_tag_for(en)
-  first_note = top.split('\u00b7')[0].strip() if top else ''
+  first_note = top.split('·')[0].strip() if top else ''
+  fam = note_family(first_note)
+  fam_cn = NOTE_FAMILY_CN.get(fam,'')
+  fam_color = NOTE_FAMILY_COLOR.get(fam,'#d4b660')
   p = []
   p.append('<a href="perfume/'+_slug(en)+'.html" class="frag-link" onclick="try{sessionStorage.setItem(\'_rv\',\'1\')}catch(e){}"><div class="frag-card" data-en="'+en+'">')
+  p.append('<span class="fs2" role="button" tabindex="0" data-en="'+en+'" data-cn="'+cn+'" aria-label="收藏">☆</span>')
+  p.append('<span class="frag-num">'+num+'</span>')
+  p.append('<span class="rfx"><i></i><i></i><i></i></span>')
+  if sn: p.append('<div class="frag-series">'+sn+'</div>')
   p.append('<div class="frag-cn">'+cn+'</div>')
   p.append('<div class="frag-en">'+en+'</div>')
   if rt: p.append('<div class="frag-rain">'+rt+'</div>')
-  p.append('<div class="frag-note-type"><span class="frag-note-dot top-dot"></span>'+first_note+'调</div>')
-  p.append('<div class="frag-sv"><span class="fs2" data-en="'+en+'" data-cn="'+cn+'">\u2606</span></div>')
+  p.append('<div class="frag-note-type"><span class="frag-note-dot" style="background:'+fam_color+'"></span>'+fam_cn+'</div>')
   p.append('</div></a>')
   return '\n'.join(p)
 
@@ -174,18 +205,31 @@ def world_card(filename, alt, num, en, cn, top, heart, base):
   return card(num, en, cn, top, heart, base, has_img=True)
 
 
-def collection_card(en):
+def collection_rain(en):
+  m={'Figment':'雨，落在记忆重写的虚构之夜。','Adorn':'雨，落在身体美术馆的每一幅画框上。','Tonight':'雨，落在所有人离去之后的寂静里。','Entropy':'雨，落在秩序散落后的自由粒子间。','Migration':'雨，落在四季流过的河面上。','Renew':'雨，落在推开窗户后的第一口空气里。'}
+  return m.get(en,'')
+
+def collection_card(en, num=''):
   cn = collection_cn(en); top,heart,base = collection_data(en)
   sen,scn = collection_series(en); tag = collection_poster_tag(en)
-  first_note = top.split('\u00b7')[0].strip() if top else ''
+  rt = collection_rain(en)
+  first_note = top.split('·')[0].strip() if top else ''
+  fam = note_family(first_note)
+  fam_cn = NOTE_FAMILY_CN.get(fam,'')
+  fam_color = NOTE_FAMILY_COLOR.get(fam,'#d4b660')
   p = []
   p.append('<a href="perfume/'+_slug(en)+'.html" class="frag-link" onclick="try{sessionStorage.setItem(\'_rv\',\'1\')}catch(e){}"><div class="frag-card collection-card-v2" data-en="'+en+'">')
+  p.append('<span class="fs2" role="button" tabindex="0" data-en="'+en+'" data-cn="'+cn+'" aria-label="收藏">☆</span>')
+  if num: p.append('<span class="frag-num">'+num+'</span>')
+  p.append('<span class="rfx"><i></i><i></i><i></i></span><span class="lux"></span>')
+  p.append('<div class="frag-series">'+scn+' · 典藏</div>')
   p.append('<div class="frag-cn">'+cn+'</div>')
-  p.append('<div class="frag-en">'+en+'</div>')
-  p.append('<div class="frag-note-type"><span class="frag-note-dot top-dot"></span>'+first_note+'调</div>')
-  p.append('<div class="frag-sv"><span class="fs2" data-en="'+en+'" data-cn="'+cn+'">\u2606</span></div>')
+  p.append('<div class="frag-en">'+collection_en_full(en)+'</div>')
+  if rt: p.append('<div class="frag-rain">'+rt+'</div>')
+  p.append('<div class="frag-note-type"><span class="frag-note-dot" style="background:'+fam_color+'"></span>'+fam_cn+'</div>')
   p.append('</div></a>')
   return '\n'.join(p)
+
 
 def panel(pid, cards_html, default_active=False, narrative=''):
   act = ' active' if default_active else ''
@@ -241,18 +285,18 @@ NARRATIVES = {
   'seasons': {
     'intro': '春生、夏长、秋收、冬藏——<br>四支香，四个时间节点，四种生命状态。<br>不是一年的四季——是<em>你自己的</em>四季。<br>在你的身体里，同时住着破土而出的种子、<br>疯长的藤蔓、沉淀的湖泊、和封存的<em>希望</em>。',
     'items': [
-      ('Spring', '春之生', '<em class="rain-fall">雨，落在种子裂开的那一道细缝里。</em><br><br>万物<em>萌芽</em>——你在最深的土壤里积蓄了一整个冬天，不声不响，却知道何时<em>破土</em>。Spring 的白松香与绿叶前调像种子裂开那一秒——轻微的疼，是第一次见到光；铃兰与紫丁香的中调是<em>初恋</em>的气味——不太确定，但愿意相信；苔藓的尾调是一场春雨过后你推开门，发现院子里<em>悄悄地</em>绿了。你的雨是种子裂开后渗进来的第一口<em>氧气</em>——<em>你终于破土，世界第一次看见你。</em>'),
-      ('Summer', '夏之长', '<em class="rain-fall">雨，落在蝉鸣渐起的骄阳下。</em><br><br>万物<em>丰盈</em>——你不计算方向、不控制边界，把所有的力气花在<em>成为自己</em>上。Summer 的柑橘与罗勒前调像一头扎进夏天的第一个浪——纯粹的、不顾一切的冲劲；晚香玉与蓝百合的中调是一个人在正午的麦田里——热到皮肤发烫，却不想离开；檀木的尾调是夕阳把地上的水分蒸干之后空中的那层金灰色<em>热气</em>。你的雨是<em>太阳雨</em>——上半身阳光、下半身雨水：<em>热烈本身，淋湿了更热烈。</em>'),
-      ('Autumn', '秋之收', '<em class="rain-fall">雨，落在第一片松手的落叶上。</em><br><br>万物<em>沉降</em>——你把一切声音调低，直到听见自己血液流动的<em>频率</em>。Autumn 的无花果与桂花前调像果实从枝头坠落——不是因为沉重，是因为<em>熟了</em>；雪松与红茶的中调是一封写给自己的<em>信</em>——言辞很短，份量很足；广藿香的尾调是树木把养分收回根部——不是枯竭，是<em>选择</em>。你的雨是凉雨——落在落叶上，有一声算一声：<em>每一声都是「够了」。</em>'),
-      ('Winter', '冬之藏', '<em class="rain-fall">雨，落在冻土之下，种子还在等的地方。</em><br><br>万物<em>内敛</em>——你不行动，你只是<em>保持</em>。Winter 的鸢尾与雪松前调像第一片雪落在大地尚未封冻的皮肤上——干净到几乎<em>透明</em>；白色麝香与檀木的中调是一个人裹着毯子在窗边——外面的风声很远，自己的呼吸很近；降龙涎香醚的尾调是雪覆盖过的土地——<em>安静</em>，但不是没有生命。你的雨是冻雨——结在路上，封住了所有的出口：<em>也给了种子，所有的时间。</em>'),
+      ('Spring', '春之生', '<em class="rain-fall">雨，落在种子裂开的那一道细缝里。</em><br><br>万物<em>萌芽</em>——你在最深的土壤里积蓄了一整个冬天，不声不响，却知道何时<em>破土</em>。Spring 的橙花、佛手柑与绿叶前调像晨光穿过新芽；铃兰、白茶与蕨类的中调在雨雾中缓缓舒展；白麝香、雪松与湿润泥土的尾调，把第一场春雨留在瓶底。你的雨是种子裂开后渗进来的第一口<em>氧气</em>——<em>你终于破土，世界第一次看见你。</em>'),
+      ('Summer', '夏之长', '<em class="rain-fall">雨，落在蝉鸣渐起的骄阳下。</em><br><br>万物<em>丰盈</em>——你不计算方向、不控制边界，把所有的力气花在<em>成为自己</em>上。Summer 的无花果与杜松前调像阳光切开熟透果实；茉莉、玫瑰与紫藤的中调在正午之后次第盛放；檀木、麝香与琥珀的尾调，是夕阳把时间烤进年轮后升起的金色<em>热气</em>。你的雨是<em>太阳雨</em>——上半身阳光、下半身雨水：<em>热烈本身，淋湿了更热烈。</em>'),
+      ('Autumn', '秋之收', '<em class="rain-fall">雨，落在第一片松手的落叶上。</em><br><br>万物<em>沉降</em>——你把一切声音调低，直到听见自己血液流动的<em>频率</em>。Autumn 的桂花、红茶与佛手柑前调像一封被秋风拆开的信；鸢尾、纸莎草与沉香的中调让时间长出纸张与木纹；安息香、香草与雪松的尾调把丰盛收回根部——不是枯竭，是<em>选择</em>。你的雨是凉雨——落在桂花与茶叶上，有一声算一声：<em>每一声都是「够了」。</em>'),
+      ('Winter', '冬之藏', '<em class="rain-fall">雨，落在冻土之下，种子还在等的地方。</em><br><br>万物<em>内敛</em>——你不行动，你只是<em>保持</em>。Winter 的焚香、榄香与醛香前调像冷空气里升起的第一缕烟；没药、檀木与乳香的中调把温度收进树脂微光；劳丹脂、皮革与琥珀的尾调从瓶底透出一线暖意。你的雨是冻雨——结成细霰，封住了所有的出口：<em>也给了种子，所有的时间。</em>'),
     ]
   },
   'after': {
     'intro': '雨停了。真正的故事从现在开始。<br>三支香，三滴雨水从天空到地面的旅程——<br>从云层之上的坠落，到穿透云间的漂流，<br>再到触地碎裂的最后一刻。<br>这不是结束——这是<em>重生</em>。',
     'items': [
-      ('Fall', '自天穹', '<em class="rain-fall">雨落。</em><br><br><em>坠落</em>的第一秒——从云层之上开始。你不需翅膀——坠落也是飞翔的一种。Fall 的佛手柑与苦橙叶前调像从高空俯瞰地平线时的那道弧光——不是失败，是选择<em>方向</em>；鸢尾与紫罗兰叶的中调是穿过云层时沾上的第一抹暗色，冷得发蓝；白雪松的尾调——你落在某片叶子上，轻到没人注意。你的雨就是你自己——<em>选择了方向，于是坠落有了意义。</em>'),
-      ('Drift', '穿云间', '<em class="rain-fall">雨在。</em><br><br>不是所有的雨都急着落地。Drift 的佛手柑与薄荷前调是风穿过云隙时的冰凉自由——干净、透明、不背负任何目的地；鸢尾与浮木的中调是你看着地面上的人撑伞、奔跑、躲进屋檐——而你不急，你选择<em>飘</em>一会儿；白雪松的尾调是你停下来的那一刻——<em>准备好了</em>，在哪里落下都可以。你是准备停在某片叶子上的那滴水：<em>不急着落地，宁愿在风里多认识自己一会儿。</em>'),
-      ('Shatter', '碎地霜', '<em class="rain-fall">雨至。</em><br><br>触地的那一瞬，你不是在疼——你是<em>碎</em>成了更多个自己。Shatter 的臭氧与雪松前调是坠落结束、迎接地面的凉度；焚香与广藿香的中调是碎裂之后释放出的最后一口叹息——不是哀伤，是一种<em>终于</em>，终于可以不再悬在空中；苔藓的尾调——你碎成无数片，渗入土地。你的雨触地那一瞬：<em>不是消失——是换了一种方式存在。</em>'),
+      ('Fall', '自天穹', '<em class="rain-fall">雨，落向自己选择的大地。</em><br><br><em>坠落</em>从高空那层带着<em>臭氧</em>的冷空气开始。佛手柑点亮地平线，银冷杉留下细长针影——方向就在这一刻被选择。穿过云层，雨调贴上玻璃，鸢尾与紫罗兰叶把天光染成克制的灰蓝；落近地面时，白麝香收住呼吸，雪松与矿物调让水滴获得重量。Fall 不把坠落写成失败：<em>当你选择了方向，下降本身就成为抵达。</em>'),
+      ('Drift', '穿云间', '<em class="rain-fall">雨，悬在云与地之间流浪。</em><br><br>不是所有的雨都急着落地。<em>醛香</em>把云面擦亮，佛手柑与薄荷让风变得清冷透明；棉花花撑起云团的轻，木兰花在散射光里舒展，黄瓜留下几乎无色的水感。漂流渐慢时，麝香贴近皮肤，檀木与白琥珀把无目的的远行收成一处安稳。Drift 允许你在云间多停一会儿：<em>不急着抵达，是为了在风里多认识自己。</em>'),
+      ('Shatter', '碎地霜', '<em class="rain-fall">雨，在触地的瞬间绽放。</em><br><br>触地前最后一秒，<em>肉桂</em>的暖辛撞上冷空气，红茶与大黄把水色染深。雨滴碎开，桂花在水纹里闪过微金，广藿香与落叶释放出被浸湿的气息；随后香根草向下扎根，橡苔贴住石面，泥土调接住所有碎片。Shatter 的碎裂不是消失：<em>你只是渗入更大的世界，换一种方式继续存在。</em>'),
     ]
   },
   'collection': {
@@ -437,22 +481,48 @@ PRODUCT_NOTES = {
   ],
   # ══ 雨后 ══
 'Fall': [
-    ('佛手柑','从高空俯瞰地平线时的弧光——坠落的第一秒，你还没有后悔。'),
-    ('苦橙叶','电离过的干净味道——不是失败，是选择方向。'),
-    ('鸢尾','穿过云层时沾上的第一抹暗色——冷得发蓝，却不刺骨。'),
-    ('白雪松','落在那片叶子上——轻到没人注意，但叶子确实弯下去了一点。'),
+    ('臭氧','雨滴离开云层前的电离空气，冷而明亮，像方向被决定的瞬间。'),
+    ('银冷杉','高空针叶的清冽树脂感，为坠落留下垂直而安静的森林影子。'),
+    ('雨调','穿过云层后附着在玻璃上的湿润透明感，让冷光获得可以被闻到的形状。'),
+    ('矿物调','触及地面之前最冷的一层石质气息，像银色微粒沉到瓶底。'),
   ],
 'Drift': [
-    ('佛手柑','风穿过云隙时的冰凉自由——干净、透明、不背负任何目的地。'),
-    ('薄荷','冷空气从高处往下看——地面上的人在撑伞，你在飘。'),
-    ('鸢尾','不急——准备好在哪里落下都可以。'),
-    ('浮木','在风里多认识自己一会儿——越轻的东西越不会被雨打散。'),
+    ('醛香','明亮洁净的空气感像云面被晨光擦亮，开启漂流。'),
+    ('薄荷','风穿过云隙时的凉意，使雨滴暂时忘记目的地。'),
+    ('棉花花','轻柔白色花感构成云团的体积，托住正在下降的水滴。'),
+    ('白琥珀','温和透明的余韵在漂流结束时收住光线，让停下变得安稳。'),
   ],
 'Shatter': [
-    ('臭氧','触地前最后一秒的空气——坠落结束，迎接地面的凉度。'),
-    ('雪松','碎裂之后释放出的最后一口叹息——不是哀伤，是终于。'),
-    ('广藿香','终于可以不再悬在空中——那片土地接住了你。'),
-    ('苔藓','碎成无数片，渗入土地——不是消失，是换了一种方式存在。'),
+    ('肉桂','触地前突然升起的暖辛香，像冷雨撞上仍有体温的大地。'),
+    ('红茶','微涩茶汤为碎裂后的水色增加深度，也带出落叶浸湿的暖褐。'),
+    ('桂花','细小金色花瓣落入水纹，成为碎片中最明亮的部分。'),
+    ('泥土调','雨水渗入地面后的终点气息，说明碎裂只是换一种方式存在。'),
+  ],
+  # ══ 四季所生 ══
+'Spring': [
+    ('橙花','晨光里最轻的一口呼吸——春天用它叫醒世界。'),
+    ('铃兰','山谷里最早开的花，细小洁白，香气却能穿透整片森林。'),
+    ('蕨类','森林底层的古老植物，是所有新生的底床。'),
+    ('泥土调','冻土化开后第一股湿润的气息——种子在黑暗里数到春天。'),
+  ],
+'Summer': [
+    ('无花果','阳光里熟透的果实，甜得克制——切开时，一小片夏天落下来。'),
+    ('杜松','墨绿色浆果滚过湿润木面，清冽木香为盛夏留下一道阴影。'),
+    ('茉莉','夏夜开得最晚的花，香气比月光还轻。'),
+    ('紫藤','春夏之交悬挂的花穗，淡紫到几乎透明。'),
+    ('檀木','晒暖的木头——夏天把时间烤进年轮里。'),
+  ],
+'Autumn': [
+    ('桂花','细小到看不见的花，却能香透整条街——秋天用它做信使。'),
+    ('红茶','落叶色的茶汤，微涩回甘，像把整个秋天喝下去。'),
+    ('沉香','木质在岁月里凝出的暗香，是秋天的重量。'),
+    ('雪松','高而静，站在秋雾里等第一场霜。'),
+  ],
+'Winter': [
+    ('焚香','冬夜里唯一的光——烟升起来，时间就慢下来。'),
+    ('没药','古老的树脂，苦中带温，是冬天的药。'),
+    ('乳香','白色的烟，像呵在玻璃窗上的一口气。'),
+    ('琥珀','把整个冬天封存成一颗金色的珠子。'),
   ],
   # ══ 臻品雨酿 ══
   '我故臆想': [
@@ -562,7 +632,7 @@ def narrative_btn(pid, suffix=''):
 # CSS
 # =====================================================================
 CSS = '''
-:root{--bg:#fdf9ef;--bg2:#fefcf6;--ink:#2b2722;--ink2:#5c5750;--ink3:#8a857b;--gold:#b8943e;--gold-l:#d4b660;--gold-d:#8b691e;--slate:#b8a888;--slate-d:#8b6d3f;--radius:6px;--blur:28px}
+:root{--bg:#f8efe0;--bg2:#fbf3e4;--ink:#2b2722;--ink2:#5c5750;--ink3:#8a857b;--gold:#b8943e;--gold-l:#d4b660;--gold-d:#8b691e;--slate:#b8a888;--slate-d:#8b6d3f;--radius:6px;--blur:28px}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;font-size:16px;scrollbar-width:thin;scrollbar-color:var(--ink3) var(--bg)}
 ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--ink3);border-radius:2px}
@@ -650,7 +720,7 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 @media (max-width:768px){.top-nav-links{display:none}.top-nav{padding:1rem 1.5rem}.hamburger{display:flex}}
 
 /* ══ Hero ══ */
-.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem}
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem}.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 62% 48% at 50% 28%,rgba(212,182,96,.13),transparent 68%);pointer-events:none;z-index:0}
 .hero-frame{position:absolute;inset:5rem;border:1px solid rgba(184,148,62,.05);pointer-events:none;z-index:0}
 .hero-frame::before{content:'';position:absolute;top:-1px;left:28%;right:28%;height:1px;background:var(--gold);opacity:.1}
 .hero-frame::after{content:'';position:absolute;bottom:-1px;left:38%;right:38%;height:1px;background:var(--gold);opacity:.06}
@@ -671,7 +741,7 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 .hero-scroll-inner span{font-size:.53rem;letter-spacing:.42em;color:var(--ink3);text-transform:uppercase}
 .hero-scroll-line{width:1px;height:32px;background:linear-gradient(to bottom,var(--ink3),transparent);animation:breathe 3s ease-in-out infinite}
 @keyframes breathe{0%,100%{opacity:.16}50%{opacity:.65}}
-.hero-tag,.hero-title,.hero-rain-logo,.hero-gold-line,.hero-sub-en,.hero-sub-cn{animation-delay:1.8s!important}.hero-scroll-inner{animation-delay:2s!important}
+.hero-tag,.hero-title,.hero-rain-logo,.hero-gold-line,.hero-sub-en,.hero-sub-cn,.hero-halls{animation-delay:1.8s!important}.hero-scroll-inner{animation-delay:2s!important}
 
 /* ══ Common ══ */
 .glass-panel{backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));border:1px solid rgba(184,148,62,.03);border-radius:var(--radius);box-shadow:0 4px 30px rgba(139,105,30,.02);background:rgba(255,253,250,.1)}
@@ -765,6 +835,11 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 .frag-img-wrap{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 184'%3E%3Crect fill='%23fdf9ef' width='280' height='184'/%3E%3Ccircle cx='66' cy='62' r='50' fill='none' stroke='%23b8943e' stroke-width='.15' opacity='.08'/%3E%3Ccircle cx='66' cy='62' r='80' fill='none' stroke='%23b8943e' stroke-width='.1' opacity='.04'/%3E%3Ccircle cx='220' cy='120' r='40' fill='none' stroke='%23b8943e' stroke-width='.12' opacity='.06'/%3E%3Cline x1='10' y1='100' x2='60' y2='100' stroke='%23b8943e' stroke-width='.2' opacity='.08'/%3E%3Cline x1='230' y1='50' x2='260' y2='50' stroke='%23b8943e' stroke-width='.15' opacity='.06'/%3E%3C/svg%3E");background-size:cover;background-position:center}
 .frag-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(184,148,62,.05) 0%,transparent 45%);opacity:0;transition:opacity .5s;pointer-events:none;z-index:3}
 .frag-card:hover::after{opacity:1}
+.series-panel .frag-link{transition:opacity .4s ease}
+/* D 卡片 3D 视差（散落布局下随鼠标微倾斜） */
+.series-panel .frag-link.tilt3d{transform-style:preserve-3d}
+.series-panel .frag-link .frag-card{transition:transform .18s ease-out;will-change:transform}
+
 .frag-card .corner{position:absolute;width:34px;height:34px;pointer-events:none;z-index:4;opacity:0;transition:opacity .5s}
 .frag-card .c-tl{top:18px;left:18px;border-top:1px solid rgba(184,148,62,.18);border-left:1px solid rgba(184,148,62,.18)}
 .frag-card .c-br{bottom:18px;right:18px;border-bottom:1px solid rgba(184,148,62,.18);border-right:1px solid rgba(184,148,62,.18)}
@@ -802,12 +877,6 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 
 /* ══ Craft ══ */
 .craft{position:relative;z-index:2;padding:1rem 3rem 4rem;max-width:1100px;margin:0 auto}
-.craft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.craft-card{padding:2.5rem 2rem;text-align:center;background:rgba(255,253,250,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(184,148,62,.04);border-radius:var(--radius);box-shadow:0 4px 24px rgba(139,105,30,.02);transition:all .4s}
-.craft-card:hover{background:rgba(255,253,250,.16);border-color:rgba(184,148,62,.1);box-shadow:0 8px 36px rgba(139,105,30,.04);transform:translateY(-3px)}
-.craft-card .num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--gold-d);opacity:.3;margin-bottom:.8rem}
-.craft-card h4{font-family:'Noto Serif SC',serif;font-size:.85rem;font-weight:500;color:var(--ink);margin-bottom:.5rem;letter-spacing:.06em}
-.craft-card p{font-family:'Noto Serif SC',serif;font-size:.74rem;font-weight:300;line-height:2;color:var(--ink3)}
 
 /* ══ Founders ══ */
 .founders{position:relative;z-index:2;padding:1rem 3rem 4rem;max-width:780px;margin:0 auto;text-align:center}
@@ -899,19 +968,31 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 .ft-copy{font-size:.55rem;color:var(--ink3);opacity:.35}
 
 /* ══ Back to Top ══ */
-.back-top{position:fixed;bottom:2.5rem;right:2.5rem;z-index:150;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(253,249,240,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(184,148,62,.08);border-radius:50%;cursor:none;opacity:0;visibility:hidden;transform:translateY(16px);transition:all .4s}
+.back-top{position:fixed;bottom:2.5rem;right:2.5rem;z-index:150;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(253,249,240,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(184,148,62,.08);border-radius:50%;cursor:none;opacity:0;visibility:hidden;transform:translateY(16px);transition:all .4s}
 .back-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 .back-top:hover{background:rgba(253,249,240,.55);border-color:rgba(184,148,62,.14)}
 .back-top svg{width:16px;height:16px;stroke:var(--gold-d);stroke-width:1.5;fill:none;transition:stroke .4s}.back-top:hover svg{stroke:var(--gold)}
 
 /* ══ Music ══ */
-.music-btn{position:fixed;bottom:6rem;right:2.5rem;z-index:150;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(253,249,240,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(184,148,62,.08);border-radius:50%;cursor:none;transition:all .4s}.music-btn:hover{background:rgba(253,249,240,.55);border-color:rgba(184,148,62,.14)}
+.music-btn{position:fixed;bottom:6rem;right:2.5rem;z-index:150;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(253,249,240,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(184,148,62,.08);border-radius:50%;cursor:none;transition:all .4s}.music-btn:hover{background:rgba(253,249,240,.55);border-color:rgba(184,148,62,.14)}
 .music-btn svg{width:15px;height:15px;fill:none;stroke:var(--gold-d);stroke-width:1.5;transition:all .4s}.music-btn:hover svg{stroke:var(--gold)}
 .music-btn.playing svg{fill:rgba(184,148,62,.15)}.music-btn.playing:hover svg{fill:rgba(184,148,62,.25)}
 /* 雨声涟漪提示 */
 /* 音乐提示 */
 .hero-hint{text-align:center;margin:1.5rem 0 1.8rem;position:relative;z-index:4;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
 .hero-hint.show{opacity:1;transform:translateY(0)}
+.hero-halls{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.7rem;position:relative;z-index:1;opacity:0;animation:fUp 1.4s 1.05s ease-out forwards;border:1px solid rgba(184,148,62,.38);border-radius:999px;padding:.68rem 1.9rem;color:var(--gold-d);font-family:'Noto Serif SC',serif;font-size:.62rem;letter-spacing:.32em;text-decoration:none;background:rgba(248,239,224,.34);backdrop-filter:blur(6px);transition:.45s}
+.hero-halls:hover{background:var(--gold);color:#fff;border-color:var(--gold);transform:translateY(-2px)}
+.hero-halls .arrow{font-family:'Inter',sans-serif;letter-spacing:0;transition:transform .45s}
+.hero-halls:hover .arrow{transform:translateX(4px)}
+.hero-hall-status{display:grid;grid-template-columns:repeat(6,32px);justify-content:center;gap:.48rem;margin:1rem 0 0;position:relative;z-index:2;list-style:none;opacity:0;animation:fUp 1.4s 1.95s ease-out forwards}
+.hero-hall-badge{position:relative;width:32px;height:22px;display:grid;place-items:center;border:1px solid rgba(184,148,62,.2);border-radius:999px;color:var(--gold-d);font:500 .48rem/1 'Inter',sans-serif;letter-spacing:.08em;background:rgba(248,239,224,.18)}
+.hero-hall-badge i{position:absolute;right:3px;top:3px;width:3px;height:3px;border-radius:50%;background:var(--gold-l)}
+.hero-hall-badge em{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translate(-50%,4px);padding:.3rem .55rem;white-space:nowrap;background:rgba(253,249,240,.92);border:1px solid rgba(184,148,62,.1);border-radius:999px;color:var(--ink3);font:300 .5rem/1.2 'Noto Serif SC',serif;letter-spacing:.08em;opacity:0;visibility:hidden;transition:.25s}
+.hero-hall-badge:hover em{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.hero-halls-mobile-note{display:none;position:relative;z-index:2;margin-top:.75rem;color:var(--ink3);font:300 .52rem/1.7 'Noto Serif SC',serif;letter-spacing:.08em}
+@media (max-width:768px){.hero-hall-status{grid-template-columns:repeat(3,32px);row-gap:.42rem}.hero-halls-mobile-note{display:block}}
+@media(prefers-reduced-motion:reduce){.hero-hall-status{animation:none!important;opacity:1}.hero-hall-badge em{transition:none!important}}
 .hero-hint span{font-family:'Noto Serif SC',serif;font-size:.65rem;font-weight:300;color:var(--gold-d);letter-spacing:.1em;animation:heroHintPulse 2.5s ease-in-out infinite}
 @keyframes heroHintPulse{0%,100%{opacity:.4}50%{opacity:.9}}
 
@@ -922,8 +1003,8 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 @keyframes trOut{0%{opacity:.7;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
 
 /* ══ Responsive ══ */
-@media (max-width:1080px){.frag-grid{grid-template-columns:1fr 1fr;padding:0 1.5rem;gap:14px}.frag-card{min-height:420px;padding:2.5rem 1.5rem}.craft-grid{grid-template-columns:1fr;gap:14px}}
-@media (max-width:768px){.frag-grid{grid-template-columns:1fr;padding:0 1rem;gap:12px}.frag-card{min-height:360px;padding:2rem 1.2rem}.frag-name-en{font-size:1.3rem}.frag-name-cn{font-size:.8rem}.hero{padding:5rem 1.2rem 3rem;min-height:90vh}.hero-title{font-size:1.75rem;clamp(2.8rem,14vw,5rem)}.hero-sub-en{font-size:.5rem;letter-spacing:.3em}.hero-sub-cn{font-size:.9375rem;letter-spacing:.2em}.hero-frame{inset:1.5rem}.hero-gold-line{width:85%}.phil{padding:3rem 1rem}.phil-inner{padding:2.5rem 1.5rem}.phil-text{font-size:.9rem;line-height:2.5}.quiz-inner{padding:2.5rem 1.5rem}.quiz .title{font-size:1.375rem;1.4rem}.quiz .q{font-size:.88rem}.quiz-opt{font-size:.68rem;padding:.5rem 1.2rem}.nl-inner{padding:2.5rem 1.5rem}.nl-form{flex-direction:column;gap:.8rem}.nl-btn{width:100%}.founders-inner,.man-inner{padding:2.5rem 1.5rem}.craft-card{padding:2rem 1.5rem}.footer{padding:2.5rem 1.5rem}.ft-links{gap:1.5rem}}
+@media (max-width:1080px){.frag-grid{grid-template-columns:1fr 1fr;padding:0 1.5rem;gap:14px}.frag-card{min-height:420px;padding:2.5rem 1.5rem}}
+@media (max-width:768px){.frag-grid{grid-template-columns:1fr;padding:0 1rem;gap:12px}.frag-card{min-height:360px;padding:2rem 1.2rem}.frag-name-en{font-size:1.3rem}.frag-name-cn{font-size:.8rem}.hero{padding:5rem 1.2rem 3rem;min-height:90vh}.hero-title{font-size:1.75rem;clamp(2.8rem,14vw,5rem)}.hero-sub-en{font-size:.5rem;letter-spacing:.3em}.hero-sub-cn{font-size:.9375rem;letter-spacing:.2em}.hero-frame{inset:1.5rem}.hero-gold-line{width:85%}.phil{padding:3rem 1rem}.phil-inner{padding:2.5rem 1.5rem}.phil-text{font-size:.9rem;line-height:2.5}.quiz-inner{padding:2.5rem 1.5rem}.quiz .title{font-size:1.375rem;1.4rem}.quiz .q{font-size:.88rem}.quiz-opt{font-size:.68rem;padding:.5rem 1.2rem}.nl-inner{padding:2.5rem 1.5rem}.nl-form{flex-direction:column;gap:.8rem}.nl-btn{width:100%}.founders-inner,.man-inner{padding:2.5rem 1.5rem}.footer{padding:2.5rem 1.5rem}.ft-links{gap:1.5rem}}
 @media (max-width:480px){.hero{padding:4rem 1rem 2.5rem;min-height:85vh}.hero-title{font-size:clamp(2.2rem,12vw,3.5rem)}.hero-sub-en{font-size:.45rem;letter-spacing:.2em}.hero-sub-cn{font-size:.5rem;letter-spacing:.15em}.hero-line{font-size:.78rem}.hero-frame{display:none}.hero-gold-line{width:90%}.frag-card{min-height:300px;padding:1.5rem 1rem}.frag-img-wrap{margin-bottom:1.2rem}.phil-inner{padding:2rem 1.2rem}.footer{padding:2rem 1rem}}
 
 /* ══ 模拟降雨 ══ */
@@ -1176,28 +1257,163 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 }
 
 
+/* ══ 紧凑卡片系统 ══ */
 .frag-link,.frag-link:hover,.frag-link:visited{text-decoration:none!important;color:inherit!important;display:block}
-.frag-card{padding:.8rem .9rem;margin-bottom:.6rem;text-align:center;background:rgba(255,253,250,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(184,148,62,.05);border-radius:9px;transition:all .3s;display:flex;flex-direction:column;gap:.15rem;position:relative;overflow:hidden}
-.frag-card:hover{border-color:rgba(184,148,62,.14);background:rgba(255,253,250,.44);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.02)}
-.frag-cn{font-family:"Noto Serif SC",serif;font-size:.9rem;color:var(--ink);font-weight:500;letter-spacing:.04em;line-height:1.2}
-.frag-en{font-family:Inter,sans-serif;font-size:.55rem;color:var(--ink3);opacity:.38;letter-spacing:.03em}
-.frag-rain{font-family:"Noto Serif SC",serif;font-size:.52rem;color:var(--gold);opacity:.42;font-style:italic;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frag-note-type{font-family:"Noto Serif SC",serif;font-size:.5rem;color:var(--ink3);display:flex;align-items:center;justify-content:center;gap:.2rem;opacity:.48}
-.frag-note-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.top-dot{background:#d4b660}
-.frag-sv{display:flex;justify-content:center}
-.fs2{display:inline-block;font-family:"Noto Serif SC",serif;font-size:.44rem;padding:.04rem .4rem;border-radius:100px;cursor:pointer!important;pointer-events:auto!important;position:relative;z-index:20;color:var(--gold);background:rgba(184,148,62,.04);border:1px solid rgba(184,148,62,.08);transition:all .3s;letter-spacing:.04em;user-select:none}
-.fs2:hover{color:var(--gold-d);border-color:var(--gold);background:rgba(184,148,62,.08)}
-.fs2.sv2{color:var(--gold-d)!important;border-color:var(--gold-d)!important;background:rgba(184,148,62,.06)!important}
-.collection-card-v2{border-color:rgba(184,148,62,.08)!important;background:rgba(255,253,250,.36)!important}
-.collection-card-v2 .frag-cn{font-size:1.15rem!important}
-.frag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem}
+/* ══ 雨的衍生 · 星座散落布局 ══ */
+.series-panel .frag-grid{position:relative;display:block;overflow:visible;padding:0}
+.series-panel .frag-link{position:absolute;width:240px;left:0;top:0;z-index:1;animation:constelDrift 9s ease-in-out infinite;will-change:transform}
+.series-panel .frag-link:nth-child(2n){animation-duration:11s}
+.series-panel .frag-link:nth-child(3n){animation-duration:8s}
+.series-panel .frag-link:nth-child(4n){animation-duration:13s}
+@keyframes constelDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.constel-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.constel-svg path{fill:none;stroke:#b8943e;stroke-width:1;stroke-linecap:round;opacity:.22}
+.constel-svg .c-node{fill:#d4b660;opacity:.8}
+.constel-svg .c-glow{animation:cGlow 3.5s ease-in-out infinite}
+@keyframes cGlow{0%,100%{opacity:.25}50%{opacity:.8}}
+@media(max-width:768px){.series-panel .frag-grid{position:relative;display:grid;grid-template-columns:1fr;gap:.8rem;padding:0}.series-panel .frag-link{position:relative;width:auto;left:auto;top:auto;animation:none}.constel-svg{display:none}}
+.frag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.frag-card{position:relative;min-height:auto;padding:1.35rem 1.2rem 1.2rem;margin-bottom:0;text-align:center;background:linear-gradient(180deg,rgba(255,254,251,.62),rgba(251,244,231,.32));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(184,148,62,.08);border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -1px 0 rgba(184,148,62,.05) inset,0 2px 8px rgba(139,105,30,.04);transition:border-color .45s ease,background .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;display:flex;flex-direction:column;align-items:center;gap:.32rem;overflow:hidden}
+.frag-card::before{content:'';position:absolute;left:0;top:18%;bottom:18%;width:2px;background:var(--gold);border-radius:0 2px 2px 0;opacity:0;transform:scaleY(.6);transform-origin:center;transition:opacity .45s ease,transform .45s ease}
+.frag-card::after{content:'';position:absolute;left:14%;right:14%;top:0;height:1px;background:linear-gradient(to right,transparent,rgba(184,148,62,.4),transparent);opacity:0;transition:opacity .45s ease}
+.frag-card:hover{border-color:rgba(184,148,62,.2);background:linear-gradient(180deg,rgba(255,254,251,.72),rgba(251,244,231,.42));transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.75) inset,0 -1px 0 rgba(184,148,62,.06) inset,0 6px 16px rgba(139,105,30,.06),0 12px 26px -10px rgba(139,105,30,.1)}
+.frag-card:hover::before{opacity:.65;transform:scaleY(1)}
+.frag-card:hover::after{opacity:1}
+.frag-num{position:absolute;top:.7rem;left:.85rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:.95rem;font-weight:500;color:var(--gold-d);opacity:.85;letter-spacing:.04em;line-height:1;z-index:10}
+.frag-num::after{content:'';position:absolute;left:0;bottom:-5px;width:16px;height:1px;background:var(--gold);opacity:.5}
+.collection-card-v2 .frag-num{color:#e8c97a;opacity:.95}
+.collection-card-v2 .frag-num::after{background:#d4b660}
+.frag-series{font-family:"Noto Serif SC",serif;font-size:.46rem;color:var(--gold-d);letter-spacing:.3em;opacity:.55;margin-bottom:.05rem}
+.frag-cn{font-family:"Noto Serif SC",serif;font-size:.95rem;color:var(--ink);font-weight:500;letter-spacing:.05em;line-height:1.25}
+.frag-en{font-family:Georgia,serif;font-size:.6rem;color:var(--ink3);opacity:.45;letter-spacing:.12em}
+.frag-rain{font-family:"Noto Serif SC",serif;font-size:.52rem;color:var(--gold);opacity:.5;font-style:italic;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.frag-note-type{font-family:"Noto Serif SC",serif;font-size:.5rem;color:var(--ink3);display:flex;align-items:center;justify-content:center;gap:.3rem;opacity:.55;margin-top:.05rem}
+.frag-note-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;box-shadow:0 0 6px rgba(0,0,0,.08)}
+.fs2{position:absolute;top:.8rem;right:.8rem;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1;color:var(--gold);background:rgba(255,253,250,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(184,148,62,.14);cursor:pointer;pointer-events:auto;z-index:20;transition:transform .3s cubic-bezier(.34,1.56,.64,1),color .3s,border-color .3s,background .3s;user-select:none;-webkit-tap-highlight-color:transparent}
+.fs2:hover{transform:scale(1.12);border-color:var(--gold);background:rgba(255,253,250,.8)}
+.fs2.sv2{color:#fff!important;background:var(--gold)!important;border-color:var(--gold)!important;box-shadow:0 4px 12px rgba(184,148,62,.35)}
+.fs2.pop{animation:starPop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes starPop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.collection-card-v2{border-color:rgba(212,182,96,.32)!important;background:linear-gradient(168deg,#2e271a 0%,#241d11 46%,#181207 100%)!important;box-shadow:inset 0 1px 0 rgba(212,182,96,.14),inset 0 -1px 0 rgba(0,0,0,.32),0 6px 22px rgba(20,14,4,.38)!important}
+.collection-card-v2::before{opacity:.7;background:linear-gradient(to bottom,#e8c97a,#8b691e)}
+.collection-card-v2 .frag-cn{font-size:1.12rem!important;color:#e8d5a0!important}
+.collection-card-v2 .frag-en{opacity:.5;color:#c9b98a}
+.collection-card-v2 .frag-series{color:#d4b660;opacity:.95;letter-spacing:.32em}
+.collection-card-v2 .frag-rain{color:rgba(212,182,96,.55)}
+.collection-card-v2 .frag-note-type{color:rgba(200,180,140,.5)}
+.collection-card-v2 .frag-note-dot{box-shadow:0 0 8px rgba(212,182,96,.55)}
+.collection-card-v2 .fs2{color:#e8d5a0;background:rgba(30,24,14,.55);border-color:rgba(212,182,96,.35)}
+.collection-card-v2 .fs2:hover{background:rgba(212,182,96,.18);border-color:#d4b660}
+.rfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s ease}
+.frag-card:hover .rfx{opacity:1}
+.rfx i{position:absolute;top:-12%;width:1.5px;height:26%;background:linear-gradient(to bottom,transparent,rgba(184,148,62,.65),transparent);border-radius:1px;animation:dropFall 1.15s linear infinite}
+.rfx i:nth-child(1){left:22%;animation-delay:0s}
+.rfx i:nth-child(2){left:55%;animation-delay:.38s}
+.rfx i:nth-child(3){left:78%;animation-delay:.72s}
+@keyframes dropFall{0%{transform:translateY(0);opacity:0}15%{opacity:.9}85%{opacity:.25}100%{transform:translateY(560%);opacity:0}}
+.collection-card-v2::after{animation:goldSweep 5.5s ease-in-out infinite}
+@keyframes goldSweep{0%,100%{opacity:0}50%{opacity:.9}}
+.collection-card-v2 .rfx{opacity:.5}
+/* 四角金色角标 */
+
+.lux{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.lux::before{content:'';position:absolute;top:-45%;bottom:-45%;left:-70%;width:42%;transform:rotate(17deg);background:linear-gradient(100deg,transparent 0%,rgba(255,244,214,.4) 16%,rgba(232,201,122,.3) 40%,rgba(255,244,214,.14) 58%,transparent 78%);filter:blur(3px);animation:luxSweep 5.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes luxSweep{0%{left:-70%}58%{left:140%}100%{left:140%}}
+.rdrop{position:absolute;z-index:30;pointer-events:none;width:3px;height:14px;margin:-7px 0 0 -1.5px;transform-origin:50% 100%}
+.rdrop::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1.5px;height:100%;background:linear-gradient(to bottom,rgba(212,182,96,0),rgba(212,182,96,.55));border-radius:1px}
+.rdrop::after{content:'';position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95),rgba(212,182,96,.55) 55%,rgba(184,148,62,.32));box-shadow:0 0 7px rgba(212,182,96,.55)}
+.splash{position:absolute;z-index:29;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1px solid rgba(212,182,96,.45);background:radial-gradient(closest-side,rgba(212,182,96,.14),transparent 70%)}
+.frag-grid.forming .frag-card{opacity:0}
+.frag-grid.forming .frag-card.revealed{opacity:1;animation:cardIn .62s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hidden-sec{display:none!important}
+.fav-drop{position:fixed;z-index:9700;pointer-events:none;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95),rgba(212,182,96,.6) 55%,rgba(184,148,62,.4));box-shadow:0 0 6px rgba(212,182,96,.5)}
+.water-ripple{position:fixed;z-index:9600;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;border:1px solid rgba(212,182,96,.45);animation:wripple .9s ease-out forwards}
+@keyframes wripple{0%{transform:scale(.3);opacity:.6}100%{transform:scale(9);opacity:0}}
+/* 顶部金色雨线进度 */
+#rainProgress{position:fixed;top:0;left:0;height:1px;background:linear-gradient(to right,var(--gold-l),var(--gold));z-index:500;width:0;opacity:.75;transition:opacity .6s}
 /* Hide old card elements */
-.frag-card .corner,.frag-img-wrap,.frag-img,.frag-num,.frag-name-en,.frag-name-cn,.frag-accord,.poster-badge,.frag-card-inner,.frag-info,.frag-card-header,.frag-card-names,.frag-card-rain-tag,.frag-card-series,.frag-card-notes,.frag-card-collapse-btn,.frag-card-tags,.frag-card-actions,.frag-card-narrative,.frag-card .save-action,.frag-card-action,.frag-collapse,.frag-narrative,.frag-notes,.frag-meta,.frag-pill,.fsr{display:none!important}
+.frag-card .corner,.frag-img-wrap,.frag-img,.frag-name-en,.frag-name-cn,.frag-accord,.poster-badge,.frag-card-inner,.frag-info,.frag-card-header,.frag-card-names,.frag-card-rain-tag,.frag-card-series,.frag-card-notes,.frag-card-collapse-btn,.frag-card-tags,.frag-card-actions,.frag-card-narrative,.frag-card .save-action,.frag-card-action,.frag-collapse,.frag-narrative,.frag-notes,.frag-meta,.frag-pill,.fsr,.frag-sv,.top-dot{display:none!important}
 .narr-hub,.narr-hub-title,.narr-hub-sub,.narr-hub-desc,.narr-tabs,.narr-tab,.narr-body{display:none!important}
-/* Fav modal */
-.fvp{position:fixed;right:2.5rem;bottom:9.5rem;z-index:200}.fvt{width:44px;height:44px;border-radius:50%;border:1px solid rgba(184,148,62,.08);background:rgba(253,249,240,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--gold);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .4s}.fvt:hover{background:rgba(253,249,240,.55);border-color:rgba(184,148,62,.14)}.fvt.on{color:var(--gold-d);border-color:var(--gold-d)}.fvm{display:none;position:fixed;inset:0;z-index:800;align-items:center;justify-content:center;background:rgba(253,249,239,.96);backdrop-filter:blur(20px)}.fvm.open{display:flex}.fvmc{position:relative;width:92%;max-width:560px;max-height:80vh;overflow:hidden;border:1px solid rgba(184,148,62,.08);border-radius:20px;background:rgba(255,253,250,.45);backdrop-filter:blur(16px);box-shadow:0 24px 80px rgba(0,0,0,.08);animation:fvIn .4s cubic-bezier(.4,0,.2,1)}@keyframes fvIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}.fvmx{position:absolute;top:.8rem;right:.8rem;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid rgba(184,148,62,.15);background:rgba(255,253,250,.7);color:var(--ink3);font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}.fvmx:hover{background:rgba(184,148,62,.08);border-color:var(--gold);color:var(--ink);transform:rotate(90deg)}.fvms{overflow-y:auto;max-height:80vh;padding:2rem 1.8rem 2.2rem}.fvmt{font-family:"Noto Serif SC",serif;font-size:1.05rem;color:var(--ink);text-align:center;letter-spacing:.06em;font-weight:500;margin-bottom:.2rem}.fvmsub{text-align:center;font-family:"Noto Serif SC",serif;font-size:.52rem;color:var(--ink3);opacity:.45;line-height:1.8;letter-spacing:.03em;margin-bottom:1rem}.fvml{display:flex;flex-direction:column;gap:.25rem}.fvmi{display:flex;align-items:center;justify-content:space-between;padding:.35rem .55rem;border-radius:8px;font-size:.55rem;color:var(--ink2);font-family:"Noto Serif SC",serif;transition:.2s;background:rgba(255,253,250,.3);border:1px solid rgba(184,148,62,.04)}.fvmi:hover{background:rgba(184,148,62,.04);border-color:rgba(184,148,62,.1)}.fvmi a{color:var(--ink2);flex:1;text-decoration:none!important}.fvmi a:hover{color:var(--gold)}.fvm2{width:22px;height:22px;border-radius:50%;border:1px solid rgba(184,148,62,.08);background:transparent;color:var(--ink3);font-size:.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center}.fvm2:hover{color:#c0392b}.fvme{text-align:center;font-size:.52rem;color:var(--ink3);opacity:.4;padding:1.2rem 0}
+/* ══ 收藏弹窗（放大版） ══ */
+.fvp{position:fixed;right:2.5rem;bottom:9.5rem;z-index:200}.fvt{width:48px;height:48px;border-radius:50%;border:1px solid rgba(184,148,62,.1);background:rgba(253,249,240,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--gold);font-size:1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .4s;box-shadow:0 2px 10px rgba(139,105,30,.04)}.fvt:hover{background:rgba(253,249,240,.6);border-color:rgba(184,148,62,.2)}.fvt.on{color:#fff;background:var(--gold);border-color:var(--gold)}
+.fvm{display:none;position:fixed;inset:0;z-index:800;align-items:center;justify-content:center;background:rgba(253,249,239,.97);backdrop-filter:blur(24px)}.fvm.open{display:flex}
+.fvmc{position:relative;width:94%;max-width:680px;max-height:85vh;overflow:hidden;border:1px solid rgba(184,148,62,.1);border-radius:24px;background:rgba(255,253,250,.5);backdrop-filter:blur(20px);box-shadow:0 32px 100px rgba(0,0,0,.1);animation:fvIn .45s cubic-bezier(.4,0,.2,1)}
+@keyframes fvIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.fvmx{position:absolute;top:1rem;right:1rem;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(184,148,62,.15);background:rgba(255,253,250,.7);color:var(--ink3);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s}.fvmx:hover{background:rgba(184,148,62,.08);border-color:var(--gold);color:var(--ink);transform:rotate(90deg)}
+.fvms{overflow-y:auto;max-height:85vh;padding:2.6rem 2.4rem 3rem}
+#fvm a{color:inherit!important;text-decoration:none!important}#fvm .fvmt{font-family:"Noto Serif SC",serif;font-size:1.45rem;color:var(--ink)!important;text-align:center;letter-spacing:.08em;font-weight:500;margin-bottom:.35rem}#fvm .fvmi-cn{color:var(--ink)!important}#fvm .fvmi-en{color:var(--ink3)!important}
+.fvmsub{text-align:center;font-family:"Noto Serif SC",serif;font-size:.62rem;color:var(--ink3);opacity:.5;line-height:2;letter-spacing:.04em;margin-bottom:1.6rem}
+.fvml{display:flex;flex-direction:column;gap:.4rem}
+.fvmi{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.55rem .9rem;border-radius:12px;background:rgba(255,253,250,.35);border:1px solid rgba(184,148,62,.05);transition:.25s}
+.fvmi:hover{background:rgba(184,148,62,.05);border-color:rgba(184,148,62,.14)}
+.fvmi a{flex:1;text-decoration:none!important;display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.fvmi-cn{font-family:"Noto Serif SC",serif;font-size:.72rem;color:var(--ink);font-weight:500;letter-spacing:.04em}
+.fvmi-en{font-family:Georgia,serif;font-size:.55rem;color:var(--ink3);opacity:.5;letter-spacing:.1em}
+.fvmi a:hover .fvmi-cn{color:var(--gold)}
+.fvm2{width:32px;height:32px;border-radius:50%;border:1px solid rgba(184,148,62,.1);background:rgba(255,253,250,.5);color:var(--ink3);font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;flex-shrink:0}
+.fvm2:hover{color:#c0392b;border-color:rgba(192,57,43,.3);background:rgba(192,57,43,.04)}
+.fvme{text-align:center;font-size:.62rem;color:var(--ink3);opacity:.45;padding:2rem 0;line-height:2.2}
+
+/* ══ 数码雨：暂时隐藏（代码保留） ══ */
+.blend-digi-btns,.blend-read-digital-dialog{display:none!important}
 /* pH */
 .phw{display:flex;justify-content:center;padding:.4rem 0;transition:opacity .5s}.phs{display:flex;align-items:center;gap:.5rem;padding:.25rem .7rem;background:rgba(255,253,250,.22);border-radius:100px;border:1px solid rgba(184,148,62,.06)}.phl{font-family:"Noto Serif SC",serif;font-size:.46rem;color:var(--ink3)}.phb{position:relative;width:105px;height:6px;border-radius:3px;background:linear-gradient(90deg,#c0392b,#e74c3c 14%,#e67e22 28%,#f1c40f 43%,#2ecc71 50%,#27ae60 57%,#1abc9c 64%,#3498db 78%,#9b59b6)}.phf{position:absolute;right:0;top:0;bottom:0;border-radius:0 3px 3px 0;background:rgba(253,249,239,.7);transition:width .6s ease}.phn{position:absolute;top:-4px;width:3px;height:14px;border-radius:2px;background:var(--gold);transition:left .6s ease,background .3s}.phv{font-family:"Noto Serif SC",serif;font-size:.58rem;font-weight:300;color:var(--gold);min-width:1.8rem;text-align:right}
+
+/* ══ Codex enrichment 层 ══ */
+#rainTime .rain-time-inner{position:relative;isolation:isolate;max-width:780px!important;padding:2.3rem 2.5rem 2rem!important;overflow:hidden;transition:border-color .8s ease,box-shadow .8s ease;background:rgba(255,253,250,.13)}
+#rainTime .rain-time-inner::before{content:"";position:absolute;inset:-35% -20%;z-index:-3;background:radial-gradient(ellipse at calc(50% + var(--re-mx,0px)) calc(38% + var(--re-my,0px)),rgba(var(--re-series-rgb),.12),transparent 34%),radial-gradient(ellipse at 15% 55%,rgba(255,255,255,.58),transparent 30%),radial-gradient(ellipse at 82% 45%,rgba(var(--re-series-rgb),.08),transparent 29%);filter:blur(22px);transition:background 1s ease,transform .4s cubic-bezier(.16,1,.3,1);transform:translate3d(calc(var(--re-mx,0px)*.1),calc(var(--re-my,0px)*.1),0)}
+#rainTime .rain-time-inner::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.42;background-image:linear-gradient(103deg,transparent 0 47%,rgba(var(--re-series-rgb),.09) 49%,transparent 51%);background-size:15px 100%;animation:re-cloud-rain 9s linear infinite;mask-image:linear-gradient(to bottom,transparent 6%,#000 35%,transparent 90%)}
+@keyframes re-cloud-rain{to{background-position:-100px 120px}}
+#rainTime .rt-desc{position:relative;z-index:4;margin-bottom:1rem}
+#rainTime .rt-img-wrap{height:min(58vh,520px);aspect-ratio:5/4;margin-bottom:1rem;background:transparent;overflow:hidden;border:1px solid rgba(var(--re-series-rgb),.055);box-shadow:inset 0 0 70px rgba(255,255,255,.44);cursor:crosshair;transition:border-color .8s ease}
+#rainTime .rt-img{visibility:hidden;position:absolute}
+.re-bottle-stage{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;perspective:1000px}
+.re-bottle-stage::before,.re-bottle-stage::after{content:"";position:absolute;left:50%;bottom:9%;width:48%;height:9%;border:1px solid rgba(var(--re-series-rgb),.22);border-radius:50%;transform:translateX(-50%) scale(.82);opacity:.5;animation:re-water-breathe 5s ease-in-out infinite}
+.re-bottle-stage::after{width:68%;height:13%;opacity:.18;animation-delay:-2.5s}
+@keyframes re-water-breathe{50%{transform:translateX(-50%) scale(1.08);opacity:.08}}
+.re-series-bottle{position:relative;z-index:2;width:auto;height:84%;max-width:74%;object-fit:contain;object-position:center top;filter:saturate(.86) contrast(.98);transform:translateY(-5%) scale(.96);transition:opacity .45s ease,filter .8s ease,transform .8s cubic-bezier(.16,1,.3,1);mix-blend-mode:multiply}
+.re-series-bottle.is-changing{opacity:0;filter:blur(10px) saturate(.75);transform:translateY(10px) scale(.985)}
+.re-cloud{position:absolute;z-index:3;width:62%;height:24%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,253,248,.84),rgba(255,253,248,.36) 55%,transparent 72%);filter:blur(16px);pointer-events:none;opacity:.62;animation:re-cloud-drift 12s ease-in-out infinite alternate}
+.re-cloud-a{left:-11%;top:27%}.re-cloud-b{right:-18%;top:50%;animation-delay:-6s;opacity:.48}
+@keyframes re-cloud-drift{to{transform:translate3d(42px,-8px,0) scale(1.08)}}
+.re-series-index{position:absolute;left:1rem;top:1rem;z-index:5;font-family:'Cormorant Garamond',serif;font-size:.52rem;letter-spacing:.34em;color:rgba(var(--re-series-rgb),.75)}
+.re-series-status{position:absolute;right:1rem;bottom:1rem;z-index:5;font-family:'Inter',sans-serif;font-size:.42rem;letter-spacing:.24em;color:var(--ink3);text-transform:uppercase}
+.re-ripple{position:absolute;z-index:7;width:12px;height:12px;border:1px solid rgba(var(--re-series-rgb),.48);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:re-ripple-out .95s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes re-ripple-out{to{width:190px;height:190px;opacity:0;border-width:.3px}}
+#rainTime .rt-info{display:none}
+.re-series-info{position:relative;z-index:4;min-height:5.3em;text-align:center}.re-info-tag{display:inline-block;font-family:'Inter',sans-serif;font-size:.42rem;letter-spacing:.25em;color:var(--gold-d);background:rgba(var(--re-series-rgb),.05);border:1px solid rgba(var(--re-series-rgb),.1);border-radius:100px;padding:.12rem .6rem;margin-bottom:.4rem;text-transform:uppercase}.re-series-info h3{font-family:'Cormorant Garamond',serif;font-size:1.22rem;font-weight:400;letter-spacing:.12em;color:var(--ink);margin:0 0 .12rem}.re-info-cn{font-family:'Noto Serif SC',serif;font-size:.75rem;font-weight:300;color:var(--ink3);letter-spacing:.1em;margin:0}.re-info-line{font-family:'Noto Serif SC',serif;font-size:.62rem;font-weight:300;color:var(--gold-d);letter-spacing:.06em;line-height:1.8;margin:.3rem auto 0;min-height:1.2em}.rt-tabs{position:relative;z-index:4}
+#rainTime .rt-tab{min-height:32px;transition:color .3s,border-color .3s,background .3s,transform .3s cubic-bezier(.16,1,.3,1)}
+#rainTime .rt-tab.active{transform:translateY(-1px);box-shadow:0 5px 18px rgba(var(--re-series-rgb),.06)}
+#rainTime .rt-arrow{z-index:7}
+/* 臻品雨酿：镀金拱顶长廊 */
+.re-collection-gallery{position:relative;display:flex!important;flex-wrap:nowrap!important;gap:clamp(1.1rem,2.4vw,2.2rem)!important;width:min(1120px,calc(100% - 3rem));margin:1.5rem auto 4.5rem;padding:2.8rem max(4vw,2.2rem) 3.4rem;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,2.2rem);perspective:1400px;isolation:isolate;scrollbar-width:thin;scrollbar-color:rgba(184,148,62,.25) transparent}
+.re-collection-gallery::before{content:"COLLECTION  ·  PRIVATE VIEW";position:absolute;left:max(4vw,2.2rem);top:.8rem;font-family:'Inter',sans-serif;font-size:.42rem;letter-spacing:.36em;color:#8b691e;opacity:.48}
+.re-collection-gallery::after{content:"";position:sticky;right:0;flex:0 0 1px;align-self:stretch;background:linear-gradient(transparent,rgba(212,182,96,.28),transparent);box-shadow:0 0 50px 24px rgba(212,182,96,.05);pointer-events:none}
+.re-collection-gallery .frag-link{position:relative;flex:0 0 clamp(300px,31vw,390px);scroll-snap-align:center;perspective:1100px;transition:filter .8s ease,opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1);z-index:1}
+.re-collection-gallery .collection-card-v2{min-height:230px!important;padding:2.3rem 1.8rem 1.8rem!important;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.16,1,.3,1),box-shadow .9s ease,border-color .7s ease,filter .8s ease!important;overflow:hidden}
+.re-collection-gallery .collection-card-v2::after{content:""!important;position:absolute!important;inset:8px!important;height:auto!important;background:none!important;border:1px solid rgba(232,201,122,.52)!important;opacity:0;transform:scaleX(.06);transform-origin:center;pointer-events:none;animation:none!important;transition:none!important}
+.re-collection-gallery .lux::before{left:-70%;animation:none!important;opacity:0}
+.re-collection-gallery .re-vault-sealed .collection-card-v2{opacity:.01;transform:translate3d(0,32px,-170px) rotateX(5deg) scale(.92);clip-path:inset(48% 5% 48% 5%);filter:brightness(.55)}
+.re-collection-gallery .re-vault-open .collection-card-v2{animation:re-vault-open 1.35s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--vault-delay)}
+.re-collection-gallery .re-vault-open .collection-card-v2::after{animation:re-gild-frame 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--vault-delay) + 210ms)!important}
+.re-collection-gallery .re-vault-open .lux::before{animation:re-vault-glint 1.15s ease-out both!important;animation-delay:calc(var(--vault-delay) + 540ms)!important}
+.re-collection-gallery .frag-link.is-center{opacity:1;filter:brightness(1.08) saturate(1.03);transform:translateY(-8px) scale(1.025);z-index:4}
+.re-collection-gallery .frag-link.is-center .collection-card-v2{border-color:rgba(232,201,122,.58)!important;box-shadow:inset 0 1px rgba(255,239,193,.22),0 34px 64px -30px rgba(31,20,3,.72),0 0 34px rgba(212,182,96,.1)!important}
+.re-collection-gallery .frag-link.is-near{opacity:.74;filter:brightness(.8) saturate(.84);transform:translateY(5px) scale(.965)}
+.re-collection-gallery .frag-link.is-far{opacity:.46;filter:brightness(.62) saturate(.7);transform:translateY(12px) scale(.91)}
+.re-collection-gallery .frag-link:hover{opacity:1;filter:brightness(1.08) saturate(1);transform:translateY(-8px) scale(1.025);z-index:6}
+.re-collection-gallery .frag-link:hover .collection-card-v2{border-color:rgba(232,201,122,.6)!important}
+@keyframes re-vault-open{0%{opacity:.01;transform:translate3d(0,32px,-170px) rotateX(5deg) scale(.92);clip-path:inset(48% 5% 48% 5%);filter:brightness(.55)}58%{opacity:1;clip-path:inset(0);filter:brightness(.9)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1);clip-path:inset(0);filter:none}}
+@keyframes re-gild-frame{0%{opacity:0;transform:scaleX(.06)}42%{opacity:.72}100%{opacity:.26;transform:scaleX(1)}}
+.re-gallery-wrap{position:relative}
+.re-gallery-nav{position:fixed;z-index:12;width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,182,96,.32);background:rgba(248,239,224,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--gold-d);font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s,color .3s,transform .3s;box-shadow:0 4px 14px rgba(139,105,30,.08)}
+.re-gallery-nav:hover{background:rgba(184,148,62,.1);border-color:var(--gold);color:var(--gold-d);transform:scale(1.08)}
+.re-gallery-nav:disabled{opacity:.22;pointer-events:none}
+@keyframes re-vault-glint{0%{left:-70%;opacity:0}22%{opacity:.75}100%{left:140%;opacity:0}}
+@media(max-width:768px){#rainTime .rain-time-inner{padding:1.5rem 1rem 1.4rem!important}#rainTime .rt-img-wrap{height:430px;max-height:58vh}.re-series-bottle{height:82%;max-width:86%;object-position:center top;transform:translateY(-4%) scale(.94)}.re-cloud{filter:blur(20px);opacity:.44}.re-series-status{display:none}}
+@media(max-width:768px){.re-collection-gallery{display:grid!important;grid-template-columns:1fr!important;width:auto;margin:1rem 1rem 3.5rem;padding:2.4rem 0 0;overflow:visible;perspective:none}.re-collection-gallery::before{left:.25rem;top:.55rem}.re-collection-gallery::after{display:none}.re-collection-gallery .frag-link{width:auto;transform:none!important;filter:none!important;opacity:1!important}.re-collection-gallery .collection-card-v2{min-height:190px!important;padding:1.8rem 1.35rem 1.45rem!important}}
+@media(prefers-reduced-motion:reduce){#rainTime .rain-time-inner::after,.re-bottle-stage::before,.re-bottle-stage::after,.re-cloud{animation:none!important}.re-series-bottle{transform:none!important}.re-collection-gallery .frag-link,.re-collection-gallery .collection-card-v2{animation:none!important;opacity:1;transform:none!important;filter:none!important;clip-path:none}.re-collection-gallery .collection-card-v2::after,.re-collection-gallery .lux::before{animation:none!important}.re-ripple{display:none}}
 '''
 
 # =====================================================================
@@ -1205,7 +1421,7 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 # =====================================================================
 JS = '''
 
-/* Global rain particles (density by section) */
+/* Global rain particles (density by section + 3-layer parallax + mouse wind) */
 (function(){
 var canvas=document.createElement('canvas');canvas.className='global-rain-canvas';
 document.body.prepend(canvas);
@@ -1213,7 +1429,7 @@ var ctx=canvas.getContext('2d'),w,h,drops=[],density=0,targetDensity=0;
 function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
 resize();window.addEventListener('resize',resize);
 
-var densities={simRain:120,quiz:60,phil:40,craft:30,founders:30,newsletter:20,default:25};
+var densities={simRain:120,quiz:60,phil:40,founders:30,newsletter:20,default:25};
 
 function updateDensity(){
 var best=densities.default;
@@ -1228,18 +1444,43 @@ if(window.innerWidth<=768)targetDensity=Math.floor(targetDensity*.4);
 }
 
 function spawn(){
-while(drops.length<targetDensity){drops.push({x:Math.random()*w,y:Math.random()*h,speed:1.5+Math.random()*4,len:8+Math.random()*20,opacity:.08+Math.random()*.18,wind:(Math.random()-.5)*.6});}
+while(drops.length<targetDensity){
+  var layer=Math.random()<.34?0:(Math.random()<.5?1:2); /* 0近 1中 2远 */
+  var base=layer===0?3.2:layer===1?2.2:1.4;
+  drops.push({x:Math.random()*w,y:Math.random()*h,speed:base+Math.random()*2,len:(layer===0?14+Math.random()*16:layer===1?10+Math.random()*12:6+Math.random()*8),opacity:(layer===0?.14+Math.random()*.14:layer===1?.1+Math.random()*.1:.06+Math.random()*.07),wind:(Math.random()-.5)*.6,layer:layer});
+}
 while(drops.length>targetDensity+20)drops.pop();
 }
 
+/* 鼠标风：手穿过雨幕带起风，慢慢回正 */
+var windX=0,targetWindX=0,lastMX=0,windVX=0;
+document.addEventListener('mousemove',function(e){
+  if(e.clientX===lastMX)return;
+  windVX=(e.clientX-lastMX)*.06;
+  lastMX=e.clientX;
+},{passive:true});
+var scrollPrev=0,scrollVel=0;
+window.addEventListener('scroll',function(){
+  var ny=window.scrollY;
+  scrollVel=Math.max(-8,Math.min(8,(ny-scrollPrev)*.06));
+  scrollPrev=ny;
+},{passive:true});
+
 function draw(){
 ctx.clearRect(0,0,w,h);
-drops.forEach(function(d,i){
+windX+=(targetWindX-windX)*.04;
+targetWindX=Math.max(-2.4,Math.min(2.4,targetWindX+windVX*.5));
+windVX*=.86;
+scrollVel*=.9;
+drops.forEach(function(d){
 ctx.beginPath();
+var lf=d.layer===0?1:d.layer===1?.62:.34; /* 近层风感强 */
+var tilt=d.wind+windX*lf;
+var parallax=scrollVel*lf; /* 滚动视差：近层动得多 */
 ctx.strokeStyle='rgba(184,148,62,'+d.opacity+')';
-ctx.moveTo(d.x,d.y);ctx.lineTo(d.x+d.wind,d.y+d.len);
-ctx.lineWidth=.6;ctx.stroke();
-d.y+=d.speed;d.x+=d.wind*.3;
+ctx.moveTo(d.x,d.y);ctx.lineTo(d.x+tilt,d.y+d.len);
+ctx.lineWidth=d.layer===0?.7:d.layer===1?.5:.35;ctx.stroke();
+d.y+=d.speed*(1+parallax*.02);d.x+=d.wind*.3;
 if(d.y>h+d.len){d.y=-d.len;d.x=Math.random()*w;}
 });
 if(drops.length<targetDensity-5)spawn();
@@ -1272,31 +1513,38 @@ var revealEls=document.querySelectorAll(".reveal");revealEls.forEach(function(el
 (function(){
 var cs='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 280 184%22%3E%3Crect fill=%22%23fdf9ef%22 width=%22280%22 height=%22184%22/%3E%3Cline x1=%22122%22 y1=%2268%22 x2=%22122%22 y2=%2296%22 stroke=%22%231a1815%22 stroke-width=%22.6%22 stroke-linecap=%22round%22 opacity=%22.25%22/%3E%3Cline x1=%22130%22 y1=%2264%22 x2=%22130%22 y2=%22100%22 stroke=%22%231a1815%22 stroke-width=%22.8%22 stroke-linecap=%22round%22 opacity=%22.3%22/%3E%3Cline x1=%22138%22 y1=%2270%22 x2=%22138%22 y2=%2294%22 stroke=%22%231a1815%22 stroke-width=%22.45%22 stroke-linecap=%22round%22 opacity=%22.2%22/%3E%3Ccircle cx=%22130%22 cy=%2262%22 r=%22.7%22 fill=%22%23b8943e%22 opacity=%22.5%22/%3E%3Ctext x=%22140%22 y=%22122%22 text-anchor=%22middle%22 font-family=%22Inter,Helvetica,sans-serif%22 font-size=%228%22 letter-spacing=%223%22 fill=%22%231a1815%22 opacity=%22.25%22%3ECOMING SOON%3C/text%3E%3C/svg%3E';
 var seriesImgs=[
- [{n:'Blur',d:'你用心看的时候，雾就散了。',c:'花非花·雾非雾',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTBkYmQyIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjU4IiBjeT0iNTgiIHI9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NDg4NzgiIHN0cm9rZS13aWR0aD0iMC4xNSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE4NSIgY3k9Ijc0IiByPSI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTA5ODhjIiBzdHJva2Utd2lkdGg9IjAuMTMiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iNDAiIHkxPSIxMjkiIHgyPSIyMTkiIHkyPSIxMjkiIHN0cm9rZT0iIzZiNWU0ZSIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIxMjMiIGN5PSI0NyIgcj0iNTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0ODg3OCIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI2IDgiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcuNyIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiM2YjVlNGUiIG9wYWNpdHk9IjAuMzUiPkJMVVI8L3RleHQ+PGxpbmUgeDE9IjYxIiB5MT0iMTQ3IiB4Mj0iMTkwIiB5Mj0iMTQ3IiBzdHJva2U9IiNiODk0M2UiIHN0cm9rZS13aWR0aD0iMC4xNSIgb3BhY2l0eT0iMC4yIi8+Cjwvc3ZnPg=='},{n:'Conflicts',d:'那些没说出口的，长成了藤蔓。',c:'结',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWNlNmRlIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjgzIiBjeT0iNzYiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNiOGE4OTgiIHN0cm9rZS13aWR0aD0iMC4yMyIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIzMCIgY3k9IjcwIiByPSIzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTA5ODhjIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iMzEiIHkxPSI3NyIgeDI9IjIzMCIgeTI9Ijc3IiBzdHJva2U9IiM4YzdkNjgiIHN0cm9rZS13aWR0aD0iMC4xMiIgb3BhY2l0eT0iMC4xIi8+PGNpcmNsZSBjeD0iMTc3IiBjeT0iODAiIHI9IjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiNiOGE4OTgiIHN0cm9rZS13aWR0aD0iMC4wOCIgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlLWRhc2hhcnJheT0iNCA2Ii8+PHRleHQgeD0iMTQwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2LjgiIGxldHRlci1zcGFjaW5nPSIxLjIiIGZpbGw9IiM4YzdkNjgiIG9wYWNpdHk9IjAuMzUiPkNPTkZMSUNUUzwvdGV4dD48bGluZSB4MT0iNzYiIHkxPSIxNDciIHgyPSIxODAiIHkyPSIxNDciIHN0cm9rZT0iI2I4OTQzZSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjIiLz4KPC9zdmc+'},{n:'Flirt',d:'汨罗江上的雨，下了两千年还在下。',c:'风骚',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWNlNmRlIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9Ijg2IiBjeT0iODYiIHI9IjY3IiBmaWxsPSJub25lIiBzdHJva2U9IiNjNGI4YTIiIHN0cm9rZS13aWR0aD0iMC4xOCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIwMiIgY3k9Ijc2IiByPSI0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjhhODk4IiBzdHJva2Utd2lkdGg9IjAuMTAiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iMTAxIiB5MT0iODAiIHgyPSIyMTYiIHkyPSI4MCIgc3Ryb2tlPSIjOWM4Yzc0IiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjUyIiByPSIzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzRiOGEyIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjggMTEiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcuNiIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiM5YzhjNzQiIG9wYWNpdHk9IjAuMzUiPkZMSVJUPC90ZXh0PjxsaW5lIHgxPSI5MCIgeTE9IjE0NyIgeDI9IjIwOCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Babel',d:'冷不是温度，是距离。',c:'摩登巅',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTVkZmQ1IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjEwMiIgY3k9IjUwIiByPSI3MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTA5ODhjIiBzdHJva2Utd2lkdGg9IjAuMjIiIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSIyMTUiIGN5PSIxMDEiIHI9IjQxIiBmaWxsPSJub25lIiBzdHJva2U9IiNjNGI4YTIiIHN0cm9rZS13aWR0aD0iMC4yMCIgb3BhY2l0eT0iMC4xMiIvPjxsaW5lIHgxPSI3OSIgeTE9IjEwNyIgeDI9IjIzNyIgeTI9IjEwNyIgc3Ryb2tlPSIjN2E2ZTVjIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE0NCIgY3k9IjQ3IiByPSI0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTA5ODhjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjUgOCIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC4xIiBsZXR0ZXItc3BhY2luZz0iNCIgZmlsbD0iIzdhNmU1YyIgb3BhY2l0eT0iMC4zNSI+UEVBSzwvdGV4dD48bGluZSB4MT0iNjgiIHkxPSIxNDciIHgyPSIyMDAiIHkyPSIxNDciIHN0cm9rZT0iI2I4OTQzZSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjIiLz4KPC9zdmc+'},{n:'Breach',d:'两座孤城被同一场雨溶穿了边界。',c:'围城',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTBkYmQyIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iNTgiIHI9IjU1IiBmaWxsPSJub25lIiBzdHJva2U9IiNjNGI4YTIiIHN0cm9rZS13aWR0aD0iMC4xMyIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE5MiIgY3k9Ijk1IiByPSI0MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTA5ODhjIiBzdHJva2Utd2lkdGg9IjAuMTMiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iMTEwIiB5MT0iOTMiIHgyPSIyMTkiIHkyPSI5MyIgc3Ryb2tlPSIjOGM3ZDY4IiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjEzNiIgY3k9IjQ5IiByPSI0NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzRiOGEyIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC4xIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iIzhjN2Q2OCIgb3BhY2l0eT0iMC4zNSI+QlJFQUNIPC90ZXh0PjxsaW5lIHgxPSI3NyIgeTE9IjE0NyIgeDI9IjE5MyIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Adieu',d:'如果这是最后一场雨——让我记住你。',c:'再别',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTBkYmQyIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjY3IiByPSIzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjhhODk4IiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI3MCIgcj0iMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0ODg3OCIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9Ijg4IiB5MT0iOTkiIHgyPSIyNTgiIHkyPSI5OSIgc3Ryb2tlPSIjOWM4Yzc0IiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE5MCIgY3k9IjQzIiByPSIyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjhhODk4IiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjUgMTAiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjguMyIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM5YzhjNzQiIG9wYWNpdHk9IjAuMzUiPkFESUVVPC90ZXh0PjxsaW5lIHgxPSI2MSIgeTE9IjE0NyIgeDI9IjIxNyIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Iris',d:'瞳孔是一盏灯——你想看见什么，它就折射什么。',c:'瞳孔',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTBkYmQyIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjgwIiBjeT0iODgiIHI9IjY1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMDk4OGMiIHN0cm9rZS13aWR0aD0iMC4xNyIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIyMSIgY3k9IjEwNCIgcj0iNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0ODg3OCIgc3Ryb2tlLXdpZHRoPSIwLjEzIiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9Ijc5IiB5MT0iNzciIHgyPSIyNjAiIHkyPSI3NyIgc3Ryb2tlPSIjNmI1ZTRlIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjQ1IiByPSI2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTA5ODhjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNiIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNy44IiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iIzZiNWU0ZSIgb3BhY2l0eT0iMC4zNSI+SVJJUzwvdGV4dD48bGluZSB4MT0iNzYiIHkxPSIxNDciIHgyPSIxODYiIHkyPSIxNDciIHN0cm9rZT0iI2I4OTQzZSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjIiLz4KPC9zdmc+'},{n:'Sun&Moon',d:'用最慢的火，把日月熬成同一个圆。',c:'日月煎',t:'驻足苦旅',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWNlNmRlIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjEwOSIgY3k9IjYyIiByPSI0NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjhhODk4IiBzdHJva2Utd2lkdGg9IjAuMjIiIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSIxODkiIGN5PSIxMjYiIHI9IjM5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NDg4NzgiIHN0cm9rZS13aWR0aD0iMC4wOCIgb3BhY2l0eT0iMC4xMiIvPjxsaW5lIHgxPSI2OSIgeTE9IjEyMyIgeDI9IjIzNiIgeTI9IjEyMyIgc3Ryb2tlPSIjOWM4Yzc0IiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE1MSIgY3k9IjExNyIgcj0iMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I4YTg5OCIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI5IDkiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiM5YzhjNzQiIG9wYWNpdHk9IjAuMzUiPlNVTiZNT09OPC90ZXh0PjxsaW5lIHgxPSI3MCIgeTE9IjE0NyIgeDI9IjIxMCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='}],
- [{n:'Pause',d:'雨滴打在屋檐上——你听见那个人的心跳了。',c:'脉搏',t:'世界之色',i:cs},{n:'Our Melody',d:'两滴水在空中融合——话不需要说完整。',c:'共鸣',t:'世界之色',i:'images/03-our-melody.webp'},{n:'Last Word',d:'站在雨里，已经是回答了。',c:'明日',t:'世界之色',i:'images/02-last-word.webp'},{n:'Respiration',d:'把世界吸进肺里，再让它轻轻出去。',c:'光合',t:'世界之色',i:'images/01-respiraton.webp'},{n:'Rising Sunset',d:'雨落在海上——天空和海洋本无界限。',c:'潮汐',t:'世界之色',i:'images/04-rising-sunset.webp'},{n:'Past Dream',d:'旧心事不需要解决——只需要一场雨来陪着。',c:'旧心事',t:'世界之色',i:'images/05-past-dream.webp'},{n:'Prejudice',d:'你没有跑——你只是想淋一会儿。',c:'我独我',t:'世界之色',i:'images/06-prejudice.webp'}],
- [{n:'Face',d:'雨模糊了镜子——没有面具，就是你自己。',c:'皮囊',t:'灵感盛宴',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWZlMGNjIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjEwMiIgY3k9Ijg1IiByPSIzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmE4ZTMyIiBzdHJva2Utd2lkdGg9IjAuMTciIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSIyMTIiIGN5PSI4NCIgcj0iMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0YTg0YiIgc3Ryb2tlLXdpZHRoPSIwLjE2IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjEwNSIgeTE9IjkxIiB4Mj0iMTk3IiB5Mj0iOTEiIHN0cm9rZT0iI2E2N2MxZSIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIxMTgiIGN5PSI5MSIgcj0iNDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JhOGUzMiIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI0IDEyIi8+PHRleHQgeD0iMTQwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3LjYiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjYTY3YzFlIiBvcGFjaXR5PSIwLjM1Ij5GQUNFPC90ZXh0PjxsaW5lIHgxPSI5MSIgeTE9IjE0NyIgeDI9IjIyMCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Gone',d:'雨是最好的隐身衣——没人会在雨里回头看你。',c:'隐身衣',t:'灵感盛宴',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZjhmMGU1IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjU1IiBjeT0iNzUiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNkNGE4NGIiIHN0cm9rZS13aWR0aD0iMC4xNCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIyMyIgY3k9IjExMyIgcj0iNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M0OTYzYSIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9Ijg4IiB5MT0iODciIHgyPSIyMTUiIHkyPSI4NyIgc3Ryb2tlPSIjYjg4ZDJkIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE4NiIgY3k9Ijg3IiByPSI2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDRhODRiIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNiIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC41IiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iI2I4OGQyZCIgb3BhY2l0eT0iMC4zNSI+R09ORTwvdGV4dD48bGluZSB4MT0iNzQiIHkxPSIxNDciIHgyPSIyMDYiIHkyPSIxNDciIHN0cm9rZT0iI2I4OTQzZSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjIiLz4KPC9zdmc+'},{n:'Wait',d:'值得的人，值得被等在雨里。',c:'等待',t:'灵感盛宴',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWZlMGNjIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjY1IiBjeT0iNjMiIHI9IjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiYThlMzIiIHN0cm9rZS13aWR0aD0iMC4xMSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIwNSIgY3k9IjEwNiIgcj0iMzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M0OTYzYSIgc3Ryb2tlLXdpZHRoPSIwLjE5IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjYwIiB5MT0iNzkiIHgyPSIyMDQiIHkyPSI3OSIgc3Ryb2tlPSIjYjg4ZDJkIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjEwOSIgcj0iNTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JhOGUzMiIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI2IDEwIi8+PHRleHQgeD0iMTQwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4LjIiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjYjg4ZDJkIiBvcGFjaXR5PSIwLjM1Ij5XQUlUPC90ZXh0PjxsaW5lIHgxPSI2MiIgeTE9IjE0NyIgeDI9IjE5NyIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Bliss',d:'太阳雨里笑出声——快乐不需要理由。',c:'欢愉',t:'灵感盛宴',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZjVlZGUwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjgzIiBjeT0iNjAiIHI9IjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiYThlMzIiIHN0cm9rZS13aWR0aD0iMC4xMSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE3OCIgY3k9Ijk5IiByPSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzQ5NjNhIiBzdHJva2Utd2lkdGg9IjAuMTQiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iNjkiIHkxPSIxMTkiIHgyPSIyMjQiIHkyPSIxMTkiIHN0cm9rZT0iIzhiNjkxNCIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIxNzYiIGN5PSI1MiIgcj0iMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JhOGUzMiIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI2IDEwIi8+PHRleHQgeD0iMTQwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4LjQiIGxldHRlci1zcGFjaW5nPSI1IiBmaWxsPSIjOGI2OTE0IiBvcGFjaXR5PSIwLjM1Ij5CTElTUzwvdGV4dD48bGluZSB4MT0iOTEiIHkxPSIxNDciIHgyPSIxOTgiIHkyPSIxNDciIHN0cm9rZT0iI2I4OTQzZSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjIiLz4KPC9zdmc+'},{n:'Stay',d:'最好的陪伴——下雨时彼此都在。',c:'侍者',t:'灵感盛宴',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZjhmMGU1IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjkyIiBjeT0iNTIiIHI9IjM1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGI4NWMiIHN0cm9rZS13aWR0aD0iMC4xNiIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE4MyIgY3k9IjgyIiByPSI1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmE4ZTMyIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iODMiIHkxPSI5NSIgeDI9IjIzNCIgeTI9Ijk1IiBzdHJva2U9IiM4YjY5MTQiIHN0cm9rZS13aWR0aD0iMC4xMiIgb3BhY2l0eT0iMC4xIi8+PGNpcmNsZSBjeD0iMTgwIiBjeT0iNzEiIHI9IjYxIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMGI4NWMiIHN0cm9rZS13aWR0aD0iMC4wOCIgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlLWRhc2hhcnJheT0iOSA5Ii8+PHRleHQgeD0iMTQwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3LjUiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjOGI2OTE0IiBvcGFjaXR5PSIwLjM1Ij5TVEFZPC90ZXh0PjxsaW5lIHgxPSI2MCIgeTE9IjE0NyIgeDI9IjE5NCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Decree',d:'所有人都躲了——你站在雨里睁开眼。',c:'号令',t:'灵感盛宴',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZjVlZGUwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjU4IiBjeT0iOTAiIHI9IjY0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjNDk2M2EiIHN0cm9rZS13aWR0aD0iMC4yMSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE4NiIgY3k9IjgzIiByPSIyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDRhODRiIiBzdHJva2Utd2lkdGg9IjAuMTMiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iNDYiIHkxPSIxMjMiIHgyPSIyNTciIHkyPSIxMjMiIHN0cm9rZT0iI2E2N2MxZSIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIxMTQiIGN5PSI2NSIgcj0iMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M0OTYzYSIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI3IDgiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcuNiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiNhNjdjMWUiIG9wYWNpdHk9IjAuMzUiPkRFQ1JFRTwvdGV4dD48bGluZSB4MT0iODAiIHkxPSIxNDciIHgyPSIxODgiIHkyPSIxNDciIHN0cm9rZT0iI2I4OTQzZSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjIiLz4KPC9zdmc+'}],
- [{n:'Flash',d:'光不需要为黑暗道歉——它只需要出现。',c:'瞬息',t:'宙宇寰星',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZGRlMGU4IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjY2IiBjeT0iNTMiIHI9IjM5IiBmaWxsPSJub25lIiBzdHJva2U9IiM2YTdhOWMiIHN0cm9rZS13aWR0aD0iMC4yMCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIyMyIgY3k9IjEyNSIgcj0iMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdhOGFhYyIgc3Ryb2tlLXdpZHRoPSIwLjE2IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjExMCIgeTE9IjgzIiB4Mj0iMjMwIiB5Mj0iODMiIHN0cm9rZT0iIzFlMmQ0YSIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSI3NiIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhN2E5YyIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI2IDgiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMxZTJkNGEiIG9wYWNpdHk9IjAuMzUiPkZMQVNIPC90ZXh0PjxsaW5lIHgxPSI4MyIgeTE9IjE0NyIgeDI9IjE4NCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Present',d:'除了这一秒，什么都不重要。',c:'此刻',t:'宙宇寰星',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTBlM2VhIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjU5IiBjeT0iNTciIHI9IjY4IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YTZhOGMiIHN0cm9rZS13aWR0aD0iMC4yMCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjEwOCIgcj0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNWE3YyIgc3Ryb2tlLXdpZHRoPSIwLjExIiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjMwIiB5MT0iNzIiIHgyPSIyMDkiIHkyPSI3MiIgc3Ryb2tlPSIjMWUyZDRhIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjExMCIgY3k9IjcxIiByPSI0OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWE2YThjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMTIiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcuNiIgbGV0dGVyLXNwYWNpbmc9IjUiIGZpbGw9IiMxZTJkNGEiIG9wYWNpdHk9IjAuMzUiPlBSRVNFTlQ8L3RleHQ+PGxpbmUgeDE9Ijk4IiB5MT0iMTQ3IiB4Mj0iMTgzIiB5Mj0iMTQ3IiBzdHJva2U9IiNiODk0M2UiIHN0cm9rZS13aWR0aD0iMC4xNSIgb3BhY2l0eT0iMC4yIi8+Cjwvc3ZnPg=='},{n:'Bygone',d:'你听见今天的雨，闻到的是那一年。',c:'彼时',t:'宙宇寰星',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTBlM2VhIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iODEiIHI9IjY0IiBmaWxsPSJub25lIiBzdHJva2U9IiM3YThhYWMiIHN0cm9rZS13aWR0aD0iMC4yNSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIyMSIgY3k9IjExNiIgcj0iMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVhNmE4YyIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9Ijc3IiB5MT0iOTAiIHgyPSIyMDAiIHkyPSI5MCIgc3Ryb2tlPSIjMWUyZDRhIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE2NiIgY3k9IjgzIiByPSI1MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2E4YWFjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjggOSIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNy43IiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iIzFlMmQ0YSIgb3BhY2l0eT0iMC4zNSI+QllHT05FPC90ZXh0PjxsaW5lIHgxPSI4OCIgeTE9IjE0NyIgeDI9IjE4OCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Lightyear',d:'雨落在地下，星光还在路上。',c:'光年',t:'宙宇寰星',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTZlOGVlIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjkwIiBjeT0iODQiIHI9IjQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YTVhN2MiIHN0cm9rZS13aWR0aD0iMC4xOCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIyMSIgY3k9IjExMSIgcj0iMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdhOGFhYyIgc3Ryb2tlLXdpZHRoPSIwLjE4IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9Ijc1IiB5MT0iMTIyIiB4Mj0iMjE0IiB5Mj0iMTIyIiBzdHJva2U9IiMyYTNhNWMiIHN0cm9rZS13aWR0aD0iMC4xMiIgb3BhY2l0eT0iMC4xIi8+PGNpcmNsZSBjeD0iMTExIiBjeT0iMTEwIiByPSIzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE1YTdjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjggOSIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC40IiBsZXR0ZXItc3BhY2luZz0iNCIgZmlsbD0iIzJhM2E1YyIgb3BhY2l0eT0iMC4zNSI+TElHSFRZRUFSPC90ZXh0PjxsaW5lIHgxPSI5MyIgeTE9IjE0NyIgeDI9IjIxMyIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Origin',d:'你从哪里来？雨不回答，但雨知道。',c:'起源',t:'宙宇寰星',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWJlZWY0IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9Ijc2IiBjeT0iNjkiIHI9IjYxIiBmaWxsPSJub25lIiBzdHJva2U9IiM3YThhYWMiIHN0cm9rZS13aWR0aD0iMC4yMCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE2MSIgY3k9IjcxIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE1YTdjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iNjYiIHkxPSI3MSIgeDI9IjI0NSIgeTI9IjcxIiBzdHJva2U9IiMyNTM1NTUiIHN0cm9rZS13aWR0aD0iMC4xMiIgb3BhY2l0eT0iMC4xIi8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTAxIiByPSIzMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2E4YWFjIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjYgMTIiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjguMyIgbGV0dGVyLXNwYWNpbmc9IjUiIGZpbGw9IiMyNTM1NTUiIG9wYWNpdHk9IjAuMzUiPk9SSUdJTjwvdGV4dD48bGluZSB4MT0iODEiIHkxPSIxNDciIHgyPSIyMjAiIHkyPSIxNDciIHN0cm9rZT0iI2I4OTQzZSIgc3Ryb2tlLXdpZHRoPSIwLjE1IiBvcGFjaXR5PSIwLjIiLz4KPC9zdmc+'}],
- [{n:'Spring',d:'你终于破土——世界第一次看见你。',c:'春之生',t:'四季所生',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZGRlM2Q4IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9Ijg2IiBjeT0iNTYiIHI9IjYyIiBmaWxsPSJub25lIiBzdHJva2U9IiM3YThjNmEiIHN0cm9rZS13aWR0aD0iMC4xOCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE2OSIgY3k9IjEwNCIgcj0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZhN2M1YSIgc3Ryb2tlLXdpZHRoPSIwLjEzIiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjEwNSIgeTE9IjEwNSIgeDI9IjE5MyIgeTI9IjEwNSIgc3Ryb2tlPSIjNWE3YzRmIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE4NyIgY3k9IjczIiByPSI0MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2E4YzZhIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjkgNyIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC40IiBsZXR0ZXItc3BhY2luZz0iNCIgZmlsbD0iIzVhN2M0ZiIgb3BhY2l0eT0iMC4zNSI+U1BSSU5HPC90ZXh0PjxsaW5lIHgxPSI2MyIgeTE9IjE0NyIgeDI9IjE5MyIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Summer',d:'太阳雨——热烈本身，淋湿了更热烈。',c:'夏之长',t:'四季所生',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTNlOGRlIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjkxIiBjeT0iNTMiIHI9IjcyIiBmaWxsPSJub25lIiBzdHJva2U9IiM2YTdjNWEiIHN0cm9rZS13aWR0aD0iMC4yMyIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE3OCIgY3k9IjEyOSIgcj0iNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYWM4YSIgc3Ryb2tlLXdpZHRoPSIwLjE0IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjcxIiB5MT0iOTAiIHgyPSIyMjgiIHkyPSI5MCIgc3Ryb2tlPSIjNGE2YzNmIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjE0MyIgY3k9IjQyIiByPSIyNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmE3YzVhIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNiIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC4yIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iIzRhNmMzZiIgb3BhY2l0eT0iMC4zNSI+U1VNTUVSPC90ZXh0PjxsaW5lIHgxPSI3MCIgeTE9IjE0NyIgeDI9IjE4NSIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Autumn',d:'凉雨落在落叶上——每一声都是够了。',c:'秋之收',t:'四季所生',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZThlZGUzIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjkzIiBjeT0iNTIiIHI9Ijc1IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWFjOGEiIHN0cm9rZS13aWR0aD0iMC4yMyIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIzMyIgY3k9Ijk3IiByPSI0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmE3YzVhIiBzdHJva2Utd2lkdGg9IjAuMTAiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iMzUiIHkxPSI3NyIgeDI9IjIxNyIgeTI9Ijc3IiBzdHJva2U9IiM1YTdjNGYiIHN0cm9rZS13aWR0aD0iMC4xMiIgb3BhY2l0eT0iMC4xIi8+PGNpcmNsZSBjeD0iMTg0IiBjeT0iNjEiIHI9IjM5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWFjOGEiIHN0cm9rZS13aWR0aD0iMC4wOCIgb3BhY2l0eT0iMC4wOCIgc3Ryb2tlLWRhc2hhcnJheT0iNCAxMSIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iOC4yIiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iIzVhN2M0ZiIgb3BhY2l0eT0iMC4zNSI+QVVUVU1OPC90ZXh0PjxsaW5lIHgxPSI2OSIgeTE9IjE0NyIgeDI9IjIxOSIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Winter',d:'冻雨封住了出口——也给了种子所有的时间。',c:'冬之藏',t:'四季所生',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWRmMmU4IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9IjEwOSIgY3k9IjUxIiByPSI2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhYzhhIiBzdHJva2Utd2lkdGg9IjAuMTAiIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI4MCIgcj0iNDEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdhOGM2YSIgc3Ryb2tlLXdpZHRoPSIwLjE2IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjQ1IiB5MT0iMTE5IiB4Mj0iMjU0IiB5Mj0iMTE5IiBzdHJva2U9IiM1YTdjNGYiIHN0cm9rZS13aWR0aD0iMC4xMiIgb3BhY2l0eT0iMC4xIi8+PGNpcmNsZSBjeD0iMTI5IiBjeT0iMTE4IiByPSI2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhYzhhIiBzdHJva2Utd2lkdGg9IjAuMDgiIG9wYWNpdHk9IjAuMDgiIHN0cm9rZS1kYXNoYXJyYXk9IjUgOCIvPjx0ZXh0IHg9IjE0MCIgeT0iMTQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iSW50ZXIsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNy42IiBsZXR0ZXItc3BhY2luZz0iNSIgZmlsbD0iIzVhN2M0ZiIgb3BhY2l0eT0iMC4zNSI+V0lOVEVSPC90ZXh0PjxsaW5lIHgxPSI5NyIgeTE9IjE0NyIgeDI9IjIwMiIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='}],
- [{n:'Fall',d:'选择了方向——于是坠落有了意义。',c:'自天穹',t:'雨后',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZThlYmYwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9Ijk5IiBjeT0iNzIiIHI9IjQxIiBmaWxsPSJub25lIiBzdHJva2U9IiM5MGEwYWMiIHN0cm9rZS13aWR0aD0iMC4yNSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIzOCIgY3k9IjEyMiIgcj0iMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IwYmNjOCIgc3Ryb2tlLXdpZHRoPSIwLjE5IiBvcGFjaXR5PSIwLjEyIi8+PGxpbmUgeDE9IjUzIiB5MT0iOTgiIHgyPSIxOTkiIHkyPSI5OCIgc3Ryb2tlPSIjOGE5YWFhIiBzdHJva2Utd2lkdGg9IjAuMTIiIG9wYWNpdHk9IjAuMSIvPjxjaXJjbGUgY3g9IjEyOSIgY3k9IjEwNyIgcj0iNjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkwYTBhYyIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI0IDExIi8+PHRleHQgeD0iMTQwIiB5PSIxNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJJbnRlcixIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI3LjkiIGxldHRlci1zcGFjaW5nPSI1IiBmaWxsPSIjOGE5YWFhIiBvcGFjaXR5PSIwLjM1Ij5GQUxMPC90ZXh0PjxsaW5lIHgxPSI2NiIgeTE9IjE0NyIgeDI9IjE4NyIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Drift',d:'不急着落地——宁愿在风里多认识自己。',c:'穿云间',t:'雨后',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZTNlNmViIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNTgiIHI9IjUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNiMGJjYzgiIHN0cm9rZS13aWR0aD0iMC4xNCIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjIzMSIgY3k9IjkzIiByPSIzOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzBjY2Q4IiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iNDMiIHkxPSIxMDQiIHgyPSIyMTQiIHkyPSIxMDQiIHN0cm9rZT0iIzdhOGE5YSIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIxNjEiIGN5PSI3OSIgcj0iMzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IwYmNjOCIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI0IDgiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjcuOSIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiM3YThhOWEiIG9wYWNpdHk9IjAuMzUiPkRSSUZUPC90ZXh0PjxsaW5lIHgxPSI5NiIgeTE9IjE0NyIgeDI9IjIwOCIgeTI9IjE0NyIgc3Ryb2tlPSIjYjg5NDNlIiBzdHJva2Utd2lkdGg9IjAuMTUiIG9wYWNpdHk9IjAuMiIvPgo8L3N2Zz4='},{n:'Shatter',d:'不是消失——是换了一种方式存在。',c:'碎地霜',t:'雨后',i:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTg0Ij4KICA8cmVjdCBmaWxsPSIjZWRmMGY1IiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjE4NCIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iNjciIHI9IjQ5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiMGJjYzgiIHN0cm9rZS13aWR0aD0iMC4xOSIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE4MCIgY3k9Ijk3IiByPSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzBjY2Q4IiBzdHJva2Utd2lkdGg9IjAuMTEiIG9wYWNpdHk9IjAuMTIiLz48bGluZSB4MT0iNjMiIHkxPSIxMTciIHgyPSIyNTciIHkyPSIxMTciIHN0cm9rZT0iIzc1ODU5NSIgc3Ryb2tlLXdpZHRoPSIwLjEyIiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIxMzgiIGN5PSI5NCIgcj0iMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IwYmNjOCIgc3Ryb2tlLXdpZHRoPSIwLjA4IiBvcGFjaXR5PSIwLjA4IiBzdHJva2UtZGFzaGFycmF5PSI2IDYiLz48dGV4dCB4PSIxNDAiIHk9IjE0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkludGVyLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjguNCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiM3NTg1OTUiIG9wYWNpdHk9IjAuMzUiPlNIQVRURVI8L3RleHQ+PGxpbmUgeDE9Ijk4IiB5MT0iMTQ3IiB4Mj0iMTk4IiB5Mj0iMTQ3IiBzdHJva2U9IiNiODk0M2UiIHN0cm9rZS13aWR0aD0iMC4xNSIgb3BhY2l0eT0iMC4yIi8+Cjwvc3ZnPg=='}]
-];
+ {cn:'驻足苦旅',en:'The Long Sojourn',line:'献给仍在行走的人。',src:'images/series-bottles/sojourn.webp',tone:'#8b691e',rgb:'139,105,30'},
+ {cn:'世界之色',en:'The Colour of the World',line:'雨穿过世界，获得颜色。',src:'images/series-bottles/world.webp',tone:'#4f7e68',rgb:'79,126,104'},
+ {cn:'灵感盛宴',en:'A Feast of Instinct',line:'让感官先于理智抵达。',src:'images/series-bottles/feast.webp',tone:'#8f422b',rgb:'143,66,43'},
+ {cn:'宙宇寰星',en:'Orbital Rain',line:'仰望，是另一种坠落。',src:'images/series-bottles/cosmos.webp',tone:'#444669',rgb:'68,70,105'},
+ {cn:'四季所生',en:'Born of Seasons',line:'生长从来不是直线。',src:'images/series-bottles/seasons.webp',tone:'#5c7748',rgb:'92,119,72'},
+ {cn:'雨后',en:'After the Rain',line:'世界短暂地成为新世界。',src:'images/series-bottles/after.webp',tone:'#718087',rgb:'113,128,135'}
+];;
 var img=document.getElementById('rtImg'),name=document.getElementById('rtName'),cn=document.getElementById('rtCn'),tag=document.getElementById('rtTag'),one=document.getElementById('rtOne'),tabs=document.querySelectorAll('.rt-tab');
-var si=Math.floor(Math.random()*6),pi=0,timer=null;
+var si=0,timer=null;
+/* 瓶展台：注入云朵 + 瓶图 + 序号（学 Codex） */
+var wrapEl=document.querySelector('#rainTime .rt-img-wrap');
+var stage=document.createElement('div');stage.className='re-bottle-stage';
+stage.innerHTML='<span class="re-cloud re-cloud-a"></span><span class="re-cloud re-cloud-b"></span><img class="re-series-bottle" alt=""><span class="re-series-index"></span><span class="re-series-status" aria-live="polite"></span>';
+if(wrapEl)wrapEl.appendChild(stage);
+var bottle=stage.querySelector('.re-series-bottle'),indexLabel=stage.querySelector('.re-series-index'),status=stage.querySelector('.re-series-status');
 function show(){
- var s=seriesImgs[si],p=s[pi];
- img.src=p.i;img.classList.add('fade');img.alt=p.n;
- setTimeout(function(){img.classList.remove('fade')},50);
- name.textContent=p.n;cn.textContent=p.c;tag.textContent=p.t;one.textContent=p.d||'';
- tabs.forEach(function(t){t.classList.toggle('active',parseInt(t.dataset.si)===si)});
-}
-function next(){
  var s=seriesImgs[si];
- if(pi<s.length-1){pi++}else{si=(si+1)%6;pi=0}
- show();
+ var rt=document.getElementById('rainTime');
+ rt.style.setProperty('--re-series',s.tone);
+ rt.style.setProperty('--re-series-rgb',s.rgb);
+ bottle.classList.add('is-changing');
+ setTimeout(function(){
+  bottle.src=s.src;bottle.alt=s.cn+'系列专属香水瓶';
+  indexLabel.textContent='SERIES 0'+(si+1)+' / 06';
+  status.textContent=s.en;
+  name.textContent=s.en;cn.textContent=s.cn;tag.textContent='系列之瓶';one.textContent=s.line;
+  bottle.classList.remove('is-changing');
+  tabs.forEach(function(t){t.classList.toggle('active',parseInt(t.dataset.si)===si)});
+ },220);
 }
-function prev(){
- if(pi>0){pi--}else{si=(si+5)%6;pi=seriesImgs[si].length-1}
- show();
-}
+function next(){si=(si+1)%6;show();}
+function prev(){si=(si+5)%6;show();}
 function startTimer(){clearInterval(timer);timer=setInterval(next,2500)}
 tabs.forEach(function(t){
  t.addEventListener('click',function(){si=parseInt(this.dataset.si);pi=0;show();startTimer()})
@@ -1336,7 +1584,7 @@ var hamburger=document.getElementById("hamburger"),mobNav=document.getElementByI
 var backTop=document.getElementById("backTop");window.addEventListener("scroll",function(){backTop.classList.toggle("visible",window.scrollY>600)},{passive:true});backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});if(window.innerWidth<=768){var r=document.createElement("div");r.style.cssText="position:fixed;top:"+(window.innerHeight-60)+"px;right:40px;width:0;height:0;border-radius:50%;border:2px solid var(--gold);transform:translate(-50%,-50%);z-index:999;pointer-events:none;animation:btRipple .7s ease-out forwards";document.body.appendChild(r);setTimeout(function(){r.remove()},800)}});var btRippleStyle=document.createElement("style");btRippleStyle.textContent="@keyframes btRipple{0%{width:0;height:0;opacity:.7}100%{width:200px;height:200px;opacity:0}}";document.head.appendChild(btRippleStyle);
 
 /* Series tabs */
-var seriesTabs=document.querySelectorAll(".series-tab"),seriesPanels=document.querySelectorAll(".series-panel");seriesTabs.forEach(function(tab){tab.addEventListener("click",function(){seriesTabs.forEach(function(t){t.classList.remove("active")});tab.classList.add("active");seriesPanels.forEach(function(p){p.classList.remove("active")});var target=document.querySelector('.series-panel[data-panel=\"'+tab.dataset.panel+'\"]');if(target)target.classList.add("active")})});
+var seriesTabs=document.querySelectorAll(".series-tab"),seriesPanels=document.querySelectorAll(".series-panel");seriesTabs.forEach(function(tab){tab.addEventListener("click",function(){seriesTabs.forEach(function(t){t.classList.remove("active")});tab.classList.add("active");seriesPanels.forEach(function(p){p.classList.remove("active")});var target=document.querySelector('.series-panel[data-panel="'+tab.dataset.panel+'"]');if(target){target.classList.add("active");scatterPanel(target);rainFormation(target);}})});
 /* Narrative tabs */
 var narrTabs=document.querySelectorAll(".narr-tab"),prodArea=document.getElementById("prodArea"),narrFull=document.getElementById("narrFullArea"),narrFullInner=narrFull?narrFull.querySelector(".narr-full-inner"):null,narrMode=!1;
 if(narrTabs.length&&prodArea&&narrFull){
@@ -1369,6 +1617,14 @@ document.querySelectorAll(".narr-btn").forEach(function(btn){var body=document.g
 /* Note chip tooltip edge detection */
 document.querySelectorAll(".note-chip").forEach(function(chip){chip.addEventListener("mouseenter",function(){var tip=chip.querySelector(".note-chip-tip");if(!tip)return;requestAnimationFrame(function(){var r=tip.getBoundingClientRect();if(r.left<12)tip.style.transform="translateX(calc(-50% + "+(12-r.left)+"px))";else if(r.right>window.innerWidth-12)tip.style.transform="translateX(calc(-50% - "+(r.right-window.innerWidth+12)+"px))";else tip.style.transform="translateX(-50%)"})})});
 
+/* 点击水波纹：极淡的水波扩散 */
+function waterRipple(x,y){
+var el=document.createElement("span");
+el.className="water-ripple";
+el.style.left=x+"px";el.style.top=y+"px";
+document.body.appendChild(el);
+setTimeout(function(){el.remove();},900);
+}
 /* Tap Ring */
 (function(){
 var WORD="PERFUME AS RAIN",chars=WORD.split(""),n=chars.length,radius=window.innerWidth<=768?20:26,gap=360/n,duration=window.innerWidth<=768?500:650;
@@ -1395,7 +1651,8 @@ var lastTap=0;
 document.addEventListener("click",function(e){
 var now=Date.now();if(now-lastTap<300)return;
 if(e.target.closest(".top-nav-links a")||e.target.closest(".narr-btn")||e.target.closest(".hamburger")||e.target.closest(".mob-nav a")||e.target.closest(".nl-toggle-btn")||e.target.closest(".nl-btn")||e.target.closest(".quiz-opt")||e.target.closest(".quiz-reset")||e.target.closest(".back-top")||e.target.closest(".music-btn")||e.target.closest(".series-tab"))return;
-tapRing(e.clientX,e.clientY)
+tapRing(e.clientX,e.clientY);
+waterRipple(e.clientX,e.clientY);
 });
 document.addEventListener("touchend",function(e){
 var t=e.changedTouches?e.changedTouches[0]:null;
@@ -1925,9 +2182,7 @@ selectedOrder=savedSelectedOrder.slice();
 lastModifiedIdx=null;totalPercent=0;
 if(savedMethods&&savedMethods.length>0){selectedMethods=savedMethods.slice();}
 else{selectedMethods=[];}
-document.querySelectorAll('.blend-method-btn').forEach(function(b){b.classList.redocument.addEventListener("click",function(e){var s=e.target.closest(".fs2");if(!s)return;e.preventDefault();e.stopPropagation();var en=s.dataset.en,cn=s.dataset.cn;var sv=JSON.parse(localStorage.getItem("_rf")||"[]");var i=sv.findIndex(function(f){return f.en===en;});if(i>=0)sv.splice(i,1);else sv.push({en:en,cn:cn});localStorage.setItem("_rf",JSON.stringify(sv));_rfA()});var _rfA=function(){var sv=JSON.parse(localStorage.getItem("_rf")||"[]");var es=sv.map(function(f){return f.en;});document.querySelectorAll(".fs2").forEach(function(p){if(es.indexOf(p.dataset.en)>=0){p.classList.add("sv2");p.innerHTML="\u2605";}else{p.classList.remove("sv2");p.innerHTML="\u2606";}});};setTimeout(_rfA,500);
-var _fvL=function(){var sv=JSON.parse(localStorage.getItem("_rf")||"[]"),el=document.getElementById("fvml");if(!el)return;var bt=document.getElementById("fvt");if(!bt)return;if(!sv.length){el.innerHTML='<div class="fvme">雨中来信，静待珍藏。<br>点击卡片中的 ☆ 即可收藏。</div>';bt.classList.remove("on");return;}bt.classList.add("on");var h="";sv.forEach(function(x,i){var slug=x.en.replace(/&/g,"and").replace(/ /g,"-").replace(/'/g,"").toLowerCase();h+='<div class="fvmi"><a href="/perfume/'+slug+'.html">'+x.cn+'</a><button class="fvm2" data-idx="'+i+'">×</button></div>';});el.innerHTML=h;el.querySelectorAll(".fvm2").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var i=parseInt(this.dataset.idx);var sv=JSON.parse(localStorage.getItem("_rf")||"[]");sv.splice(i,1);localStorage.setItem("_rf",JSON.stringify(sv));_fvL();_rfA();});});};var fvTg=document.getElementById("fvt");if(fvTg)fvTg.addEventListener("click",function(e){e.stopPropagation();document.getElementById("fvm").classList.add("open");_fvL();});var fvX=document.getElementById("fvmx");if(fvX)fvX.addEventListener("click",function(){document.getElementById("fvm").classList.remove("open");});var fvBg=document.getElementById("fvm");if(fvBg)fvBg.addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});_fvL();
-move('active');});
+document.querySelectorAll('.blend-method-btn').forEach(function(b){b.classList.remove('active');});
 if(savedMethods){savedMethods.forEach(function(m){var btn=document.querySelector('.blend-method-btn[data-method="'+m+'"]');if(btn)btn.classList.add('active');});}
 buildCatGrid();renderFormula();
 var bn2=document.getElementById('blendNameInput');if(bn2&&data.n)bn2.value=data.n;
@@ -1935,6 +2190,46 @@ resultEl.classList.remove('show');resultShown=false;var pw=document.getElementBy
 resetBtn.classList.remove('show');
 var sr=document.getElementById('simRain');if(sr)window.scrollTo({top:sr.offsetTop-80,behavior:'smooth'});
 });}
+/* F 收藏落雨：收藏时水滴从星上滑落，取消时水滴蒸发上升 */
+function favDropRain(star,isSave){
+var r=star.getBoundingClientRect();
+var drop=document.createElement('span');
+drop.className='fav-drop';
+drop.style.left=(r.left+r.width/2)+'px';
+drop.style.top=(r.top+r.height/2)+'px';
+document.body.appendChild(drop);
+drop.animate(isSave?[
+  {transform:'translate(-50%,-50%) translateY(0) scale(1)',opacity:0},
+  {transform:'translate(-50%,-50%) translateY(2px) scale(1)',opacity:.9},
+  {transform:'translate(-50%,-50%) translateY(46px) scale(.55)',opacity:0}
+]:[
+  {transform:'translate(-50%,-50%) translateY(0) scale(.5)',opacity:0},
+  {transform:'translate(-50%,-50%) translateY(-2px) scale(.6)',opacity:.7},
+  {transform:'translate(-50%,-50%) translateY(-44px) scale(.3)',opacity:0}
+],{duration:isSave?640:560,easing:'cubic-bezier(.45,0,.85,.4)',fill:'forwards'});
+setTimeout(function(){drop.remove();},700);
+}
+document.addEventListener("click",function(e){var s=e.target.closest(".fs2");if(!s)return;e.preventDefault();e.stopPropagation();var en=s.dataset.en,cn=s.dataset.cn;var sv=JSON.parse(localStorage.getItem("_rf")||"[]");var i=sv.findIndex(function(f){return f.en===en;});if(i>=0)sv.splice(i,1);else sv.push({en:en,cn:cn});localStorage.setItem("_rf",JSON.stringify(sv));s.classList.add("pop");setTimeout(function(){s.classList.remove("pop")},450);favDropRain(s,i<0);_rfA()});
+var _rfA=function(){var sv=JSON.parse(localStorage.getItem("_rf")||"[]");var es=sv.map(function(f){return f.en;});document.querySelectorAll(".fs2").forEach(function(p){if(es.indexOf(p.dataset.en)>=0){p.classList.add("sv2");p.innerHTML="★";}else{p.classList.remove("sv2");p.innerHTML="☆";}});};setTimeout(_rfA,500);
+var _EN_FULL={'Figment':'The Fable I Tell Myself','Adorn':'The World Through Me','Tonight':'Tonight, Only I Remain','Entropy':'The Hour of Entropy','Migration':'The River of Seasons','Renew':'To What Comes Next'};
+var _fvL=function(){var sv=JSON.parse(localStorage.getItem("_rf")||"[]"),el=document.getElementById("fvml");if(!el)return;var bt=document.getElementById("fvt");if(!bt)return;if(!sv.length){el.innerHTML='<div class="fvme">雨中来信，静待珍藏。<br>点击卡片中的 ☆ 即可收藏。</div>';bt.classList.remove("on");return;}bt.classList.add("on");var h="";sv.forEach(function(x,i){var slug=x.en.replace(/&/g,"and").replace(/ /g,"-").replace(/'/g,"").toLowerCase();h+='<div class="fvmi"><a href="perfume/'+slug+'.html"><span class="fvmi-cn">'+x.cn+'</span><span class="fvmi-en">'+(_EN_FULL[x.en]||x.en)+'</span></a><button class="fvm2" data-idx="'+i+'">×</button></div>';});el.innerHTML=h;el.querySelectorAll(".fvm2").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var i=parseInt(this.dataset.idx);var sv=JSON.parse(localStorage.getItem("_rf")||"[]");sv.splice(i,1);localStorage.setItem("_rf",JSON.stringify(sv));_fvL();_rfA();});});};
+var fvTg=document.getElementById("fvt");if(fvTg)fvTg.addEventListener("click",function(e){e.stopPropagation();document.getElementById("fvm").classList.add("open");_fvL();});
+var fvX=document.getElementById("fvmx");if(fvX)fvX.addEventListener("click",function(){document.getElementById("fvm").classList.remove("open");});
+var fvBg=document.getElementById("fvm");if(fvBg)fvBg.addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});
+_fvL();
+/* 回转路径：从详情页返回时恢复系列标签 */
+try{
+var lp=sessionStorage.getItem('_lastPanel');
+if(lp){
+  if(lp==='collection'){
+    setTimeout(function(){var cEl=document.getElementById('collection');if(cEl)cEl.scrollIntoView();},80);
+  }else{
+    var tb=document.querySelector('.series-tab[data-panel="'+lp+'"]');
+    if(tb){tb.click();setTimeout(function(){var sEl=document.getElementById('series');if(sEl)sEl.scrollIntoView();},80);}
+  }
+  sessionStorage.removeItem('_lastPanel');
+}
+}catch(_e){}
 
 
 function triggerRainCloud(ingName){
@@ -1964,6 +2259,365 @@ setTimeout(function(){cloud.classList.remove("raining");},1400);
 // Init
 buildCatGrid();renderFormula();
 })();
+/* 雨落成形：滚到板块时雨滴幻化成卡片，数量 = 作品数 */
+function rainFormation(panel){
+  var grid=panel.querySelector('.frag-grid');
+  if(!grid)return;
+  var cards=grid.querySelectorAll('.frag-link');
+  if(!cards.length)return;
+  grid.classList.add('forming');
+  var gr=grid.getBoundingClientRect();
+  // 先隐藏所有卡片
+  cards.forEach(function(a){var card=a.querySelector('.frag-card');if(card)card.classList.remove('revealed');});
+  // 随机洗牌顺序，让雨滴错落散落
+  var order=[];
+  for(var i=0;i<cards.length;i++)order.push(i);
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+  var maxEnd=0;
+  order.forEach(function(idx,seq){
+    var a=cards[idx];
+    var card=a.querySelector('.frag-card');
+    if(!card)return;
+    var r=a.getBoundingClientRect();
+    var cx=r.left-gr.left+r.width/2;
+    var cy=r.top-gr.top+r.height*0.22;
+    // 落点散落在卡片内部随机位置
+    var jx=(Math.random()-0.5)*r.width*0.55;
+    var jy=(Math.random()-0.5)*r.height*0.3;
+    var x=cx+jx, y=cy+jy;
+    var drop=document.createElement('span');
+    drop.className='rdrop';
+    // 随机大小：6~15px 长丝
+    var sz=6+Math.random()*9;
+    drop.style.width=(sz*0.22)+'px';
+    drop.style.height=sz+'px';
+    drop.style.margin='-'+(sz/2)+'px 0 0 -'+(sz*0.11)+'px';
+    drop.style.left=x+'px';
+    drop.style.top=y+'px';
+    grid.appendChild(drop);
+    // 随机速度 + 随机延迟 + 横向风感漂移
+    var dur=500+Math.random()*260;
+    var delay=seq*46+Math.random()*110;
+    var drift=(Math.random()-0.5)*70;
+    maxEnd=Math.max(maxEnd,delay+dur);
+    drop.animate([
+      {transform:'translateY(-42vh) translateX('+(drift*0.7)+'px) scaleY(.7)',opacity:0},
+      {transform:'translateY(-13vh) translateX('+(drift*0.3)+'px) scaleY(1.05)',opacity:1},
+      {transform:'translateY(0) translateX(0) scaleY(1.1)',opacity:1}
+    ],{duration:dur,delay:delay,easing:'cubic-bezier(.45,0,.85,.4)',fill:'forwards'});
+    setTimeout((function(dropEl,cardEl,x,y){
+      return function(){
+        dropEl.remove();
+        cardEl.classList.add('revealed');
+        var sp=document.createElement('span');
+        sp.className='splash';
+        sp.style.left=x+'px';sp.style.top=y+'px';
+        grid.appendChild(sp);
+        var spSz=12+Math.random()*10;
+        sp.style.width=spSz+'px';sp.style.height=spSz+'px';sp.style.margin='-'+(spSz/2)+'px 0 0 -'+(spSz/2)+'px';
+        sp.animate([
+          {transform:'scale(.2)',opacity:.85},
+          {transform:'scale(2)',opacity:0}
+        ],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'});
+        setTimeout(function(){sp.remove();},620);
+      };
+    })(drop,card,x,y),delay+dur);
+  });
+  setTimeout(function(){grid.classList.remove('forming');},maxEnd+720);
+}
+function watchFormation(secId,panelGetter,once){
+  var el=document.getElementById(secId);
+  if(!el)return;
+  if(!('IntersectionObserver' in window)){panelGetter();return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){panelGetter();if(once)io.disconnect();}
+    });
+  },{threshold:.28});
+  io.observe(el);
+}
+watchFormation('series',function(){
+  var active=document.querySelector('.series-panel.active');
+  if(active)rainFormation(active);
+},true);
+watchFormation('collection',function(){
+  var sec=document.getElementById('collection');
+  if(sec&&!sec.classList.contains('forming'))rainFormation(sec);
+},false);
+/* 雨之星座：卡片灵动散落 + 金线串联 + 漂浮 */
+function seedRand(str){
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+  return function(){h=Math.imul(h^h>>>15,1|h);h^=h+Math.imul(h^h>>>7,61|h);return ((h^h>>>14)>>>0)/4294967296;}
+}
+function scatterPanel(panel){
+  var grid=panel.querySelector('.frag-grid');
+  if(!grid)return;
+  var links=grid.querySelectorAll('.frag-link');
+  if(!links.length)return;
+  // 移动端回退到单列
+  if(window.innerWidth<768){links.forEach(function(a){a.style.left='';a.style.top='';a.style.animation='';});grid.style.height='';grid.querySelectorAll('.constel-svg').forEach(function(s){s.remove();});return;}
+  var pid=panel.getAttribute('data-panel')||'s';
+  var rnd=seedRand(pid);
+  var W=grid.clientWidth||960;
+  var n=links.length;
+  var CW=240, CH=137;
+  var cols = n<=3 ? 3 : n<=4 ? 4 : n<=6 ? 4 : 4;
+  var rows = Math.ceil(n/cols);
+  var H = rows*(CH+88)+60;
+  grid.style.height=H+'px';
+  var cellW=(W-40)/cols, cellH=(H-70)/rows;
+  var pts=[];
+  // 打乱卡片分配到的网格单元，制造散落感
+  var slots=[];
+  for(var i=0;i<n;i++)slots.push(i);
+  for(var i=slots.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=slots[i];slots[i]=slots[j];slots[j]=t;}
+  for(var i=0;i<n;i++){
+    var s=slots[i];
+    var col=s%cols, row=Math.floor(s/cols);
+    // 奇偶行错位半个单元，制造灵动感
+    var offsetX=(row%2)*cellW*0.18;
+    var baseX=20+col*cellW+offsetX;
+    var baseY=50+row*cellH;
+    // 单元内大随机偏移（保证不越界不重叠）
+    var jx=rnd()*(cellW-CW-30);
+    var jy=rnd()*(cellH-CH-40);
+    var x=baseX+jx;
+    var y=baseY+jy;
+    x=Math.max(16,Math.min(W-CW-16,x));
+    y=Math.max(46,Math.min(H-CH-30,y));
+    pts[i]={x:x,y:y};
+  }
+  // 定位卡片
+  links.forEach(function(a,i){
+    if(!pts[i])return;
+    a.style.left=pts[i].x+'px';
+    a.style.top=pts[i].y+'px';
+    a.style.animationDelay=(-(rnd()*9))+'s';
+  });
+  // 画星座连线
+  var oldSvg=grid.querySelector('.constel-svg');
+  if(oldSvg)oldSvg.remove();
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','constel-svg');
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('preserveAspectRatio','none');
+  // 贪心最近邻：从左上角点出发，串成连续星轨，保证每张卡都连到
+  var visited=new Array(n).fill(false);
+  var order=[];
+  var cur=-1;
+  for(var i=0;i<n;i++){
+    if(!pts[i])continue;
+    if(cur<0 || pts[i].y<pts[cur].y || (pts[i].y===pts[cur].y && pts[i].x<pts[cur].x))cur=i;
+  }
+  if(cur>=0){visited[cur]=true;order.push(cur);}
+  while(order.length<n){
+    var last=order[order.length-1], best=-1, bd=Infinity;
+    for(var j=0;j<n;j++){
+      if(!pts[j]||visited[j])continue;
+      var dx=pts[j].x-pts[last].x, dy=pts[j].y-pts[last].y;
+      var d=dx*dx+dy*dy;
+      if(d<bd){bd=d;best=j;}
+    }
+    if(best<0)break;
+    visited[best]=true;order.push(best);
+  }
+  var segPaths=[];
+  var pathD='';
+  for(var k=0;k<order.length;k++){
+    var idx=order[k];
+    var px=pts[idx].x+CW/2, py=pts[idx].y+CH*0.3;
+    if(k===0)pathD+='M '+px+' '+py;
+    else{
+      var pidx=order[k-1];
+      var mx=(pts[pidx].x+CW/2+px)/2;
+      pathD+=' Q '+mx+' '+(Math.min(pts[pidx].y,pts[idx].y)-44)+' '+px+' '+py;
+    }
+  }
+  if(pathD){
+    var path=document.createElementNS(NS,'path');
+    path.setAttribute('d',pathD);
+    path.style.strokeDasharray='1800';
+    path.style.strokeDashoffset='1800';
+    path.style.opacity='0';
+    svg.appendChild(path);
+    // 等卡片全部展现后，连线自起点向终点描画渐显
+    var drawDelay=Math.min(2200, n*95+950);
+    setTimeout(function(){
+      path.style.transition='stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1), opacity .7s ease';
+      path.style.strokeDashoffset='0';
+      path.style.opacity='.3';
+    },drawDelay);
+  }
+  // 逐段连线（用于 hover 星座点亮）
+  for(var k=1;k<order.length;k++){
+    var a1=order[k-1], a2=order[k];
+    if(!pts[a1]||!pts[a2])continue;
+    var x1=pts[a1].x+CW/2, y1=pts[a1].y+CH*0.3;
+    var x2=pts[a2].x+CW/2, y2=pts[a2].y+CH*0.3;
+    var mx2=(x1+x2)/2;
+    var seg=document.createElementNS(NS,'path');
+    seg.setAttribute('class','constel-seg');
+    seg.setAttribute('data-a',a1);
+    seg.setAttribute('data-b',a2);
+    seg.setAttribute('d','M '+x1+' '+y1+' Q '+mx2+' '+(Math.min(pts[a1].y,pts[a2].y)-44)+' '+x2+' '+y2);
+    seg.style.stroke='#d4b660';
+    seg.style.strokeWidth='1.4';
+    seg.style.strokeLinecap='round';
+    seg.style.fill='none';
+    seg.style.opacity='0';
+    seg.style.strokeDasharray='240';
+    seg.style.strokeDashoffset='240';
+    svg.appendChild(seg);
+    segPaths.push(seg);
+  }
+  // 节点光点
+  var nodes=[];
+  for(var i=0;i<n;i++){
+    if(!pts[i])continue;
+    var cnode=document.createElementNS(NS,'circle');
+    cnode.setAttribute('class','c-node c-glow');
+    cnode.setAttribute('data-node',i);
+    cnode.setAttribute('cx',pts[i].x+CW/2);
+    cnode.setAttribute('cy',pts[i].y+CH*0.3);
+    cnode.setAttribute('r','3');
+    svg.appendChild(cnode);
+    nodes.push(cnode);
+  }
+  grid.appendChild(svg);
+  // 星座点亮：hover 卡片 → 节点亮起 + 相邻线段微光流动 + 其他卡微沉
+  links.forEach(function(a,i){
+    a.addEventListener('mouseenter',function(){
+      nodes.forEach(function(nd){
+        if(nd.getAttribute('data-node')==String(i)){nd.setAttribute('r','5');nd.style.opacity='1';nd.style.filter='drop-shadow(0 0 6px rgba(212,182,96,.9))';}
+        else{nd.style.opacity='.35';}
+      });
+      segPaths.forEach(function(sp){
+        var da=sp.getAttribute('data-a'),db=sp.getAttribute('data-b');
+        if(da==String(i)||db==String(i)){
+          sp.style.opacity='.8';
+          sp.style.transition='none';
+          sp.style.strokeDashoffset='240';
+          requestAnimationFrame(function(){requestAnimationFrame(function(){
+            sp.style.transition='stroke-dashoffset .9s ease';
+            sp.style.strokeDashoffset='0';
+          });});
+        }else{
+          sp.style.opacity='0';
+        }
+      });
+      links.forEach(function(b){
+        if(b!==a)b.style.opacity='.55';
+      });
+    });
+    a.addEventListener('mouseleave',function(){
+      nodes.forEach(function(nd){nd.setAttribute('r','3');nd.style.opacity='';nd.style.filter='';});
+      segPaths.forEach(function(sp){sp.style.opacity='0';sp.style.strokeDashoffset='240';});
+      links.forEach(function(b){b.style.opacity='';});
+    });
+  });
+}
+function scatterAll(){
+  document.querySelectorAll('.series-panel').forEach(function(p){
+    if(p.classList.contains('active'))scatterPanel(p);
+  });
+}
+setTimeout(function(){scatterAll();},120);
+window.addEventListener('resize',function(){scatterAll();});
+/* 顶部金色雨线滚动进度 */
+(function(){
+var bar=document.getElementById('rainProgress');
+if(!bar)return;
+function upd(){
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  if(h<=0){bar.style.width='0';return;}
+  var t=Math.min(1,Math.max(0,window.scrollY/h));
+  bar.style.width=(t*100)+'%';
+}
+window.addEventListener('scroll',upd,{passive:true});
+window.addEventListener('resize',upd,{passive:true});
+upd();
+})();
+/* D 卡片 3D 视差 */
+(function(){
+var els=document.querySelectorAll('.series-panel .frag-link');
+els.forEach(function(a){
+  var card=a.querySelector('.frag-card');
+  if(!card)return;
+  a.addEventListener('mousemove',function(e){
+    var r=a.getBoundingClientRect();
+    var cx=e.clientX-r.left, cy=e.clientY-r.top;
+    var rx=((cy/r.height)-.5)*-5;
+    var ry=((cx/r.width)-.5)*5;
+    card.style.transform='perspective(700px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+  });
+  a.addEventListener('mouseleave',function(){
+    card.style.transform='';
+  });
+});
+})();
+/* ══ Codex enrichment JS ══ */
+(function(){
+'use strict';
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.getElementById('rainTime'),wrap=root&&root.querySelector('.rt-img-wrap');
+/* 瓶展台交互：鼠标视差光晕 + 点击涟漪 + 触摸滑动 */
+(function(){
+if(!root||!wrap)return;
+var stage=wrap.querySelector('.re-bottle-stage');
+var bottle=stage?stage.querySelector('.re-series-bottle'):null;
+wrap.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||reduced)return;var r=wrap.getBoundingClientRect();root.style.setProperty('--re-mx',((e.clientX-r.left)/r.width-.5)*24+'px');root.style.setProperty('--re-my',((e.clientY-r.top)/r.height-.5)*18+'px')});
+wrap.addEventListener('pointerleave',function(){root.style.setProperty('--re-mx','0px');root.style.setProperty('--re-my','0px')});
+wrap.addEventListener('click',function(e){if(e.target.closest('button')||reduced)return;var r=wrap.getBoundingClientRect(),rp=document.createElement('i');rp.className='re-ripple';rp.style.left=(e.clientX-r.left)+'px';rp.style.top=(e.clientY-r.top)+'px';wrap.appendChild(rp);setTimeout(function(){rp.remove()},1000)});
+var touchX=0;wrap.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX},{passive:true});wrap.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>44){var ev=new CustomEvent('rainTouchSwipe',{detail:{dir:dx<0?1:-1}});root.dispatchEvent(ev)}},{passive:true});
+root.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('rtPrev').click()}if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('rtNext').click()}});
+root.addEventListener('rainTouchSwipe',function(e){if(e.detail.dir>0)document.getElementById('rtNext').click();else document.getElementById('rtPrev').click()});
+})();
+/* 臻品雨酿：镀金拱顶长廊 */
+(function(){
+var collection=document.getElementById('collection'),gallery=collection&&collection.nextElementSibling;
+if(gallery&&gallery.classList.contains('frag-grid')){
+  gallery.classList.add('re-collection-gallery');
+  /* 包 wrapper + 左右按钮 */
+  var gw=document.createElement('div');gw.className='re-gallery-wrap';
+  gallery.parentNode.insertBefore(gw,gallery);gw.appendChild(gallery);
+  var prevBtn=document.createElement('button');prevBtn.className='re-gallery-nav re-gallery-prev';prevBtn.setAttribute('aria-label','上一张');prevBtn.innerHTML='&#10094;';
+  var nextBtn=document.createElement('button');nextBtn.className='re-gallery-nav re-gallery-next';nextBtn.setAttribute('aria-label','下一张');nextBtn.innerHTML='&#10095;';
+  gw.appendChild(prevBtn);gw.appendChild(nextBtn);
+  prevBtn.addEventListener('click',function(){gallery.scrollBy({left:-430,behavior:'smooth'})});
+  nextBtn.addEventListener('click',function(){gallery.scrollBy({left:430,behavior:'smooth'})});
+  /* 按钮 fixed 精确贴在长廊两侧 */
+  function placeNav(){
+    var r=gallery.getBoundingClientRect();
+    var vh=window.innerHeight;
+    prevBtn.style.left=(r.left+14)+'px';
+    prevBtn.style.top=(r.top+r.height/2)+'px';
+    nextBtn.style.left=(r.right-14-nextBtn.offsetWidth)+'px';
+    nextBtn.style.top=(r.top+r.height/2)+'px';
+    var show=(r.top<vh&&r.bottom>0);
+    prevBtn.style.display=show?'flex':'none';
+    nextBtn.style.display=show?'flex':'none';
+  }
+  window.addEventListener('resize',placeNav);
+  (function navLoop(){placeNav();requestAnimationFrame(navLoop);})();
+  var vaultCards=Array.prototype.slice.call(gallery.querySelectorAll('.frag-link'));
+  vaultCards.forEach(function(card,i){card.style.setProperty('--vault-delay',(i*115)+'ms');card.classList.add(reduced?'re-vault-open':'re-vault-sealed')});
+  function focusVault(){
+    if(window.innerWidth<=768){vaultCards.forEach(function(c){c.classList.remove('is-center','is-near','is-far')});return}
+    prevBtn.disabled=gallery.scrollLeft<=8;
+    nextBtn.disabled=gallery.scrollLeft>=gallery.scrollWidth-gallery.clientWidth-8;
+    var gr=gallery.getBoundingClientRect(),center=gr.left+gr.width/2,rank=vaultCards.map(function(c){var r=c.getBoundingClientRect();return{card:c,d:Math.abs(r.left+r.width/2-center)}}).sort(function(a,b){return a.d-b.d});
+    rank.forEach(function(x,i){x.card.classList.toggle('is-center',i===0);x.card.classList.toggle('is-near',i===1);x.card.classList.toggle('is-far',i>1)});
+  }
+  if(!reduced&&'IntersectionObserver'in window){var vio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){vaultCards.forEach(function(c){c.classList.remove('re-vault-sealed');c.classList.add('re-vault-open')});vio.disconnect()}})},{threshold:.16});vio.observe(gallery)}
+  else vaultCards.forEach(function(c){c.classList.add('re-vault-open')});
+  var vaultRaf=0;gallery.addEventListener('scroll',function(){cancelAnimationFrame(vaultRaf);vaultRaf=requestAnimationFrame(focusVault)},{passive:true});
+  window.addEventListener('resize',function(){cancelAnimationFrame(vaultRaf);vaultRaf=requestAnimationFrame(focusVault)});
+  setTimeout(focusVault,180);
+}
+})();
+})();
 console.log("%c[RAIN] Perfume as Rain %c已就绪","color:#b8943e;font-size:1.1em","color:#b8a888");
 '''
 
@@ -1986,7 +2640,7 @@ def series_panel(pid, data, active=False):
 
 seasons_data = [
   ('01','Spring','春之生','橙花 · 佛手柑 · 绿叶','铃兰 · 白茶 · 蕨类','白麝香 · 雪松 · 泥土调'),
-  ('02','Summer','夏之长','薄荷 · 柑橘 · 杜松','茉莉 · 玫瑰 · 紫藤','檀木 · 麝香 · 琥珀'),
+  ('02','Summer','夏之长','无花果 · 杜松','茉莉 · 玫瑰 · 紫藤','檀木 · 麝香 · 琥珀'),
   ('03','Autumn','秋之收','桂花 · 红茶 · 佛手柑','鸢尾 · 纸莎草 · 沉香','安息香 · 香草 · 雪松'),
   ('04','Winter','冬之藏','焚香 · 榄香 · 醛香','没药 · 檀木 · 乳香','劳丹脂 · 皮革 · 琥珀'),
 ]
@@ -2030,6 +2684,7 @@ html = f'''<!DOCTYPE html>
 <style>{CSS}</style>
 </head>
 <body>
+<div id="rainProgress"></div>
 
 <!-- ENTRANCE -->
 <div class="entrance" id="entrance">
@@ -2072,11 +2727,6 @@ html = f'''<!DOCTYPE html>
 <li><a href="#series">雨的衍生</a></li>
 <li><a href="#collection">臻品雨酿</a></li>
 <li><a href="#quiz">寻雨之路</a></li>
-<li><a href="#phil">雨之思</a></li>
-<li><a href="#craft">雨的贮存指南</a></li>
-<li><a href="#founders">雨的观察日记</a></li>
-<li><a href="#newsletter">降雨预报</a></li>
-<li><a href="#simRain">模拟降雨</a></li>
 </ul>
 <button class="hamburger" id="hamburger" aria-label="菜单"><span></span><span></span><span></span></button>
 </nav>
@@ -2085,11 +2735,6 @@ html = f'''<!DOCTYPE html>
 <a href="#series">雨的衍生</a>
 <a href="#collection">臻品雨酿</a>
 <a href="#quiz">寻雨之路</a>
-<a href="#phil">雨之思</a>
-<a href="#craft">雨的贮存指南</a>
-<a href="#founders">雨的观察日记</a>
-<a href="#newsletter">降雨预报</a>
-<a href="#simRain">模拟降雨</a>
 </div>
 
 <!-- 雨幕 -->
@@ -2110,6 +2755,16 @@ html = f'''<!DOCTYPE html>
 <p class="hero-sub-en">PERFUME AS RAIN</p>
 <p class="hero-sub-cn">香水之雨</p>
 <p class="hero-line" id="heroLine"></p>
+<a class="hero-halls" href="gallery/?entry=rain">进入系列展馆 · SIX FLOATING HALLS<span class="arrow">→</span></a>
+<ul class="hero-hall-status" aria-label="六座系列展馆开放状态">
+<li class="hero-hall-badge" data-hall="sojourn" aria-label="01 驻足苦旅 已开放"><span>01</span><i aria-hidden="true"></i><em>驻足苦旅</em></li>
+<li class="hero-hall-badge" data-hall="world" aria-label="02 世界之色 已开放"><span>02</span><i aria-hidden="true"></i><em>世界之色</em></li>
+<li class="hero-hall-badge" data-hall="feast" aria-label="03 灵感盛宴 已开放"><span>03</span><i aria-hidden="true"></i><em>灵感盛宴</em></li>
+<li class="hero-hall-badge" data-hall="cosmos" aria-label="04 宙宇寰星 已开放"><span>04</span><i aria-hidden="true"></i><em>宙宇寰星</em></li>
+<li class="hero-hall-badge" data-hall="seasons" aria-label="05 四季所生 已开放"><span>05</span><i aria-hidden="true"></i><em>四季所生</em></li>
+<li class="hero-hall-badge" data-hall="after" aria-label="06 雨后 已开放"><span>06</span><i aria-hidden="true"></i><em>雨后</em></li>
+</ul>
+<p class="hero-halls-mobile-note">系列展馆建议使用桌面端体验</p>
 <div class="hero-hint" id="heroHint"><span>轻触任意处 · 聆听雨声</span></div>
 <div class="hero-scroll-wrap"><div class="hero-scroll-inner"><span>探索香气</span><div class="hero-scroll-line"></div></div></div>
 </section>
@@ -2118,7 +2773,7 @@ html = f'''<!DOCTYPE html>
 <div class="sec-label reveal"><p class="num">01</p><h2 class="title">眼前雨云</h2><p class="sec-en">The Clouds Before You</p></div>
 <section class="rain-time reveal" id="rainTime">
 <div class="rain-time-inner glass-panel" style="padding:2rem 2.5rem">
-<p class="rt-desc">每一秒，都有一滴雨在世界的<em>某处</em>落下。<br>眼前雨云——将六条雨线、四十一滴雨水，<br>在你眼前<em>逐帧滑过</em>。<br>左右切换寻找属于你的那一滴，<br>或让它找到你。</p>
+<p class="rt-desc">雨从未缺席。<br>六条雨线，四十一滴，<br>正从天际向你而来。</p>
 <div class="rt-img-wrap">
 <button class="rt-arrow rt-prev" id="rtPrev"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
 <img class="rt-img" id="rtImg" src="" alt="">
@@ -2144,7 +2799,7 @@ html = f'''<!DOCTYPE html>
 <p class="kicker">The Rain Derivatives</p>
 <h2 class="en-title">产品主题介绍</h2>
 <p class="cn-sub">Product Lines</p>
-<p class="desc">每一场雨都有自己的性格，不同种进入自己的方式。</p>
+<p class="desc">每一场雨，都有自己的性格。</p>
 </section>
 
 <div class="prod-area" id="prodArea">
@@ -2169,12 +2824,11 @@ html = f'''<!DOCTYPE html>
 <section class="section-divider reveal"><div class="section-divider-inner"></div></section>
 
 <div style="display:none" aria-hidden="true">
-{narrative_btn('sojourn')}
-{narrative_btn('world')}
-{narrative_btn('feast')}
-{narrative_btn('cosmos')}
-{narrative_btn('seasons')}
-{narrative_btn('after')}
+
+
+
+
+
 </div>
 
 <div class="narr-full-area" id="narrFullArea" style="display:none">
@@ -2185,20 +2839,18 @@ html = f'''<!DOCTYPE html>
 <div class="sec-label reveal"><p class="num">03</p><h2 class="title">臻品雨酿</h2></div>
 <section class="collection-hub reveal" id="collection">
 <p class="kicker">The Rain Collection</p>
-<p class="desc">每场雨落到深处，都会凝结出一滴最重的<em>精华</em>——它不会蒸发，只在你准备好承接它的那一刻落进你掌心。</p>
+<p class="desc">每场雨落到深处，都会凝成一滴<em>精华</em>，落进你掌心。</p>
 <p class="collection-rule">解锁条件：该主题系列拥有两件及以上作品</p>
 </section>
 
 <div class="frag-grid reveal">
-{collection_card("Figment")}
-{collection_card("Adorn")}
-{collection_card("Tonight")}
-{collection_card("Entropy")}
-{collection_card("Migration")}
-{collection_card("Renew")}
+{collection_card("Figment", "01")}
+{collection_card("Adorn", "02")}
+{collection_card("Tonight", "03")}
+{collection_card("Entropy", "04")}
+{collection_card("Migration", "05")}
+{collection_card("Renew", "06")}
 </div></div>
-
-{narrative_btn('collection', 'Narr')}
 
 <section class="section-divider reveal"><div class="section-divider-inner"></div></section>
 
@@ -2231,26 +2883,14 @@ html = f'''<!DOCTYPE html>
 <div class="sec-label reveal"><p class="num">05</p><h2 class="title">雨之思</h2><p class="sec-en">Reflections on Rain</p></div>
 <section class="phil" id="phil">
 <div class="phil-inner glass-panel reveal">
-<p class="phil-text">若今日<em>无雨</em>——<br>以我们的香气，为你下一场。<br>若今日<em>有雨</em>——<br>以我们的香气，为雨染上颜色。<br><br>我们不制造香水。<br>我们只是将雨停之后那一分钟的澄澈，<br>翻译成你皮肤上<em>可以呼吸</em>的诗。<br><br>有些气味不需要被认出——<br>它只需要被你在某个雨天偶然想起。<br>每一滴雨都是<em>重生</em>，<br>在你看不见的地方，它已经落下了。</p>
-</div>
-</section>
-
-<section class="section-divider reveal"><div class="section-divider-inner"></div></section>
-
-<!-- 06 · 雨的贮存指南 -->
-<div class="sec-label reveal"><p class="num">06</p><h2 class="title">雨的贮存指南</h2><p class="sec-en">How to Keep the Rain</p></div>
-<section class="craft reveal" id="craft">
-<div class="craft-grid">
-<div class="craft-card"><span class="num">01</span><h4>接雨 · 在雨滴落下的前一秒</h4><p>贮存雨水的最佳时机——<em>不是下眼前雨云，而是雨即将落下时</em>。空气里的湿度达到临界点，每一寸缝隙都充满了即将成为雨的水分子。在这一刻捕捉到的气息，保留了云层的冷冽和天空的记忆。<br><br>这就像<em>驻足苦旅·Blur</em>的白牡丹——还挂着晨露就被采下；像<em>世界之色·Respiration</em>的绿叶——揉碎之前已经记住了整片森林；像<em>雨后·Fall</em>的臭氧——闪电劈开空气后那一秒的干净。我们称之为<em>「云的前调」</em>——它还没来得及落地，就已经被保存下来。</p></div>
-<div class="craft-card"><span class="num">02</span><h4>藏雨 · 让时间做唯一容器</h4><p>收集到的雨水不能立刻封存——它需要<em>呼吸</em>。我们将其置于恒温玻璃容器中，在暗处静置 4–8 周。每一天，水分子都在重组。这不是等待——这是<em>一场无声的对话</em>，雨在讲述它从哪片云来、经过了多少米的高度。<br><br>这个阶段决定了香气的<em>中调</em>——是<em>灵感盛宴·Wait</em>里蜂蜜慢慢变甜的过程；是<em>驻足苦旅·Conflicts</em>里雪松从尖锐到柔软的转身；是<em>臻品雨酿·着我之境</em>里土耳其玫瑰从清晨等到黄昏的全部耐心。我们不能催促，只能旁听。</p></div>
-<div class="craft-card"><span class="num">03</span><h4>释雨 · 回到最初的形态</h4><p>封存雨水的最终目的——<em>不是占有，是让它重新蒸发</em>。经过五层微米级滤膜，去除一切杂质，却保留雨的一切记忆。最终的液体应如雨滴初落在叶片上那一刻——澄澈、透明、随时准备回到天空。<br><br>这是香气落在皮肤上的<em>尾调</em>——是<em>四季所生·冬藏</em>里檀木在体温中缓缓升起的暖意；是<em>灵感盛宴·Stay</em>里大米蒸熟后的朴素安心；是<em>雨后·Shatter</em>里泥土调渗入土地后成为明天某颗种子的一部分。我们不是一个香水品牌——我们是<em>雨的翻译者</em>。</p></div>
+<p class="phil-text">我们不制造香水。<br>我们只是把雨停之后那一分钟的澄澈，<br>翻译成你皮肤上<em>可以呼吸</em>的诗。</p>
 </div>
 </section>
 
 <section class="section-divider reveal"><div class="section-divider-inner"></div></section>
 
 <!-- 07 · 雨的观察日记 -->
-<div class="sec-label reveal"><p class="num">07</p><h2 class="title">雨的观察日记</h2></div>
+<div class="sec-label reveal"><p class="num">06</p><h2 class="title">雨的观察日记</h2></div>
 <section class="founders reveal" id="founders">
 <div class="founders-inner glass-panel">
 <p class="kicker">Diary of Rain</p>
@@ -2271,7 +2911,7 @@ html = f'''<!DOCTYPE html>
 <section class="section-divider reveal"><div class="section-divider-inner"></div></section>
 
 <!-- 08 · 降雨预报 -->
-<div class="sec-label reveal"><p class="num">08</p><h2 class="title">降雨预报</h2><p class="sec-en">Rain Forecast</p></div>
+<div class="sec-label reveal"><p class="num">07</p><h2 class="title">降雨预报</h2><p class="sec-en">Rain Forecast</p></div>
 <section class="newsletter reveal" id="newsletter"><div class="nl-inner glass-panel">
 <p class="kicker">Stay in the Rain</p>
 <p class="sub">新香发布、限定复刻、品牌叙事——来自 RAIN 的不定期来信。</p>
@@ -2283,11 +2923,11 @@ html = f'''<!DOCTYPE html>
 <section class="section-divider reveal"><div class="section-divider-inner"></div></section>
 
 <!-- 09 · 模拟降雨 -->
-<div class="sec-label reveal"><p class="num">09</p><h2 class="title">模拟降雨</h2><p class="sec-en">Simulate Rain</p></div>
-<section class="blend-studio" id="simRain">
+<div class="sec-label reveal hidden-sec"><p class="num">08</p><h2 class="title">模拟降雨</h2><p class="sec-en">Simulate Rain</p></div>
+<section class="blend-studio hidden-sec" id="simRain">
 <p class="blend-intro reveal">雨是天地间最古老的<em>调香师</em>——它将花香从枝头打落、将树脂从树皮泡出、将泥土的呼吸蒸成蒸汽。<br>在这里，我们开展<em>模拟降雨</em>测试。从十类香料中挑选你的原料，为每一味设定比例，<br>直到瓶中恰好是<em>百分之一百</em>——然后降下这场只属于你的雨。</p>
 <div class="blend-guide-inline reveal" id="blendGuideInline">
-<p class="blend-guide-text">点击香料分类在<em>全屏</em>中浏览并选择原料，系统将<em>智能</em>设定比例（首味30%、二三20%、四五15%，可手动调整）。总比例恰好<em>100%</em>时按下「降下这场雨」触发仪式。亦可点击「<em>弥留数码雨</em>」将配方保存为代码自动复制至剪贴板，或通过「<em>共淋数码雨</em>」输入他人分享的代码来重现那场雨。</p>
+<p class="blend-guide-text">点击香料分类在<em>全屏</em>中浏览并选择原料，系统将<em>智能</em>设定比例（首味30%、二三20%、四五15%，可手动调整）。总比例恰好<em>100%</em>时按下「降下这场雨」触发仪式。</p>
 </div>
 <div class="blend-wrap" id="blendWrap">
 <div class="blend-ingredient-table" id="blendCatContainer"></div>

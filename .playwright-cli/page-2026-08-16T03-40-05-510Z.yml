@@ -1,0 +1,12 @@
+- generic [active] [ref=e1]:
+  - link "← 返回漂浮总馆" [ref=e2] [cursor=pointer]:
+    - /url: ../index.html
+  - banner:
+    - generic: RAIN
+    - generic: HALL 05 · BORN OF SEASONS
+  - main [ref=e3]:
+    - region [ref=e4]:
+      - generic [ref=e10]:
+        - paragraph [ref=e11]: HALL 05 · BORN OF SEASONS
+        - heading "四季所生" [level=1] [ref=e12]
+        - paragraph [ref=e13]: 一只瓶，经过一年的时间。从萌芽、盛放、成熟，到把下一次生命藏入寂静。

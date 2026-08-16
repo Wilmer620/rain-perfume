@@ -1,0 +1,51 @@
+<style>
+  .styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+  .choice{overflow:hidden;border:1px solid rgba(183,148,74,.25);border-radius:14px;background:#fff;cursor:pointer;transition:.25s ease}
+  .choice:hover{transform:translateY(-3px);border-color:#b8943e;box-shadow:0 18px 45px rgba(76,58,26,.12)}
+  .choice.selected{outline:2px solid #b8943e;outline-offset:3px}
+  .scene{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 50% 0,#fffaf0,#eee3cf 68%,#ded0b5);font-family:Georgia,"Noto Serif SC",serif;color:#29251e}
+  .scene:before{content:"";position:absolute;left:5%;right:5%;top:70%;height:1px;background:linear-gradient(90deg,transparent,rgba(184,148,62,.75),transparent);box-shadow:0 7px 30px rgba(184,148,62,.13)}
+  .scene:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");pointer-events:none}
+  .logo{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;font-size:9px;letter-spacing:.58em}
+  .caption{position:absolute;left:50%;top:39px;transform:translateX(-50%);z-index:3;font:6px Arial;letter-spacing:.3em;color:#9a742c;white-space:nowrap}
+  .row{position:absolute;left:6%;right:6%;top:75px;bottom:15px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;perspective:650px}
+  .portal{position:relative;width:14%;height:78%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;transition:.2s ease}
+  .portal:nth-child(1),.portal:nth-child(6){height:66%;opacity:.76}.portal:nth-child(2),.portal:nth-child(5){height:73%;opacity:.88}
+  .portal img{width:36px;height:74px;object-fit:contain;filter:drop-shadow(0 9px 6px rgba(52,38,16,.2))}
+  .portal b{font-weight:400;font-size:7px;letter-spacing:.12em}.portal small{font:4px Arial;letter-spacing:.13em;color:#9a742c;margin-top:3px}
+  .arch .portal{border:1px solid rgba(154,116,44,.36);border-top-color:rgba(154,116,44,.7);background:linear-gradient(160deg,rgba(255,253,247,.88),rgba(228,211,180,.34));box-shadow:inset 0 0 22px rgba(255,255,255,.65),0 13px 22px rgba(58,43,16,.08);padding-top:12px}
+  .arch .portal:before{content:attr(data-no);position:absolute;left:6px;top:6px;font:4px Arial;color:#a57d2c;letter-spacing:.14em}
+  .arch .portal:nth-child(1){transform:rotateY(10deg)}.arch .portal:nth-child(6){transform:rotateY(-10deg)}
+  .glass{background:radial-gradient(circle at 50% 55%,#efe7d8,#d7c7a8)}
+  .glass .portal{justify-content:center;border:1px solid rgba(255,255,255,.75);background:linear-gradient(150deg,rgba(255,255,255,.46),rgba(184,148,62,.08));box-shadow:inset 0 0 24px rgba(255,255,255,.45),0 16px 34px rgba(56,41,14,.11);backdrop-filter:blur(7px)}
+  .glass .portal:after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(184,148,62,.22),transparent 70%);filter:blur(3px)}
+  .glass .portal img{width:43px;height:88px}.glass .portal b{margin-top:-6px;background:rgba(247,239,224,.72);padding:4px 6px}
+  .leaf .portal{align-items:flex-start;text-align:left;border-top:1px solid rgba(154,116,44,.55);border-bottom:1px solid rgba(154,116,44,.18);background:rgba(255,251,242,.55);padding:9px 7px}
+  .leaf .portal img{position:absolute;right:2px;bottom:1px;width:35px;height:71px;opacity:.87}.leaf .portal b{font-size:8px}.leaf .portal small{font-size:4px}.leaf .portal:before{content:attr(data-no);font:4px Arial;letter-spacing:.2em;color:#a37b2b;margin-bottom:8px}
+  .leaf .row{align-items:center}.leaf .portal:nth-child(odd){transform:translateY(-11px)}.leaf .portal:nth-child(even){transform:translateY(11px)}
+  .body{padding:16px 17px 18px}.body h3{margin:0 0 7px;font-size:16px}.body p{margin:0;color:#756c60;font-size:12px;line-height:1.65}.tag{display:inline-block;margin-top:11px;color:#9a742c;font-size:10px;letter-spacing:.1em}
+  @media(max-width:980px){.styles{grid-template-columns:1fr}.scene{aspect-ratio:16/8}}
+</style>
+
+<h2>金色地平线：卡片应该像什么？</h2>
+<p class="subtitle">空间方向已经确定。现在选择六座入口在地平线上的材质和性格。</p>
+
+<div class="styles">
+  <div class="choice" data-choice="architectural-portals" onclick="toggleSelect(this)">
+    <div class="scene arch"><div class="logo">RAIN</div><div class="caption">A HORIZON OF SIX HALLS</div><div class="row">
+      <div class="portal" data-no="01"><img src="http://localhost:3000/gallery/collectors/sojourn.png"><b>驻足苦旅</b><small>SOJOURN</small></div><div class="portal" data-no="02"><img src="http://localhost:3000/gallery/collectors/world.png"><b>世界之色</b><small>WORLD</small></div><div class="portal" data-no="03"><img src="http://localhost:3000/gallery/collectors/feast.png"><b>灵感盛宴</b><small>FEAST</small></div><div class="portal" data-no="04"><img src="http://localhost:3000/gallery/collectors/cosmos.png"><b>宙宇寰星</b><small>COSMOS</small></div><div class="portal" data-no="05"><img src="http://localhost:3000/gallery/collectors/seasons.png"><b>四季所生</b><small>SEASONS</small></div><div class="portal" data-no="06"><img src="http://localhost:3000/gallery/collectors/after.png"><b>雨后</b><small>AFTER</small></div>
+    </div></div><div class="body"><h3>B1 · 极细金框门廊</h3><p>每张卡片像一座克制的展馆立面。轮廓清楚、馆序明确，与“地平线”空间最一致。</p><span class="tag">推荐 · 建筑秩序</span></div>
+  </div>
+
+  <div class="choice" data-choice="glass-vitrines" onclick="toggleSelect(this)">
+    <div class="scene glass"><div class="logo">RAIN</div><div class="caption">A HORIZON OF SIX HALLS</div><div class="row">
+      <div class="portal" data-no="01"><img src="http://localhost:3000/gallery/collectors/sojourn.png"><b>驻足苦旅</b><small>SOJOURN</small></div><div class="portal" data-no="02"><img src="http://localhost:3000/gallery/collectors/world.png"><b>世界之色</b><small>WORLD</small></div><div class="portal" data-no="03"><img src="http://localhost:3000/gallery/collectors/feast.png"><b>灵感盛宴</b><small>FEAST</small></div><div class="portal" data-no="04"><img src="http://localhost:3000/gallery/collectors/cosmos.png"><b>宙宇寰星</b><small>COSMOS</small></div><div class="portal" data-no="05"><img src="http://localhost:3000/gallery/collectors/seasons.png"><b>四季所生</b><small>SEASONS</small></div><div class="portal" data-no="06"><img src="http://localhost:3000/gallery/collectors/after.png"><b>雨后</b><small>AFTER</small></div>
+    </div></div><div class="body"><h3>B2 · 透明玻璃橱窗</h3><p>产品更突出，光影更丰富，像六只悬浮陈列柜；代价是玻璃效果容易抢过瓶身。</p><span class="tag">产品感 / 光学感</span></div>
+  </div>
+
+  <div class="choice" data-choice="editorial-leaves" onclick="toggleSelect(this)">
+    <div class="scene leaf"><div class="logo">RAIN</div><div class="caption">A HORIZON OF SIX HALLS</div><div class="row">
+      <div class="portal" data-no="01"><img src="http://localhost:3000/gallery/collectors/sojourn.png"><b>驻足苦旅</b><small>SOJOURN</small></div><div class="portal" data-no="02"><img src="http://localhost:3000/gallery/collectors/world.png"><b>世界之色</b><small>WORLD</small></div><div class="portal" data-no="03"><img src="http://localhost:3000/gallery/collectors/feast.png"><b>灵感盛宴</b><small>FEAST</small></div><div class="portal" data-no="04"><img src="http://localhost:3000/gallery/collectors/cosmos.png"><b>宙宇寰星</b><small>COSMOS</small></div><div class="portal" data-no="05"><img src="http://localhost:3000/gallery/collectors/seasons.png"><b>四季所生</b><small>SEASONS</small></div><div class="portal" data-no="06"><img src="http://localhost:3000/gallery/collectors/after.png"><b>雨后</b><small>AFTER</small></div>
+    </div></div><div class="body"><h3>B3 · 浮动策展书页</h3><p>卡片更薄、更像展签与纸页，错落节奏轻盈；建筑感减弱，但更克制、更有编辑气质。</p><span class="tag">轻盈 / 编辑感</span></div>
+  </div>
+</div>

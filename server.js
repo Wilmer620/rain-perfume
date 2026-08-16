@@ -25,12 +25,20 @@ const MIME = {
 };
 
 function serveStatic(req, res) {
-  let filePath = path.join(__dirname, req.url === '/' ? 'index.html' : req.url);
+  // Strip query string (?v=...) before resolving the file path
+  const urlPath = (req.url || '/').split('?')[0];
+  let filePath = path.join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
   // Security: no directory traversal
   filePath = path.normalize(filePath);
   if (!filePath.startsWith(__dirname)) { res.writeHead(403); res.end('Forbidden'); return; }
 
-  const ext = path.extname(filePath).toLowerCase();
+  // Directory requests resolve to index.html so /gallery/cosmos/ works too
+  let ext = path.extname(filePath).toLowerCase();
+  if (!ext && fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, 'index.html');
+    ext = '.html';
+  }
+
   const mime = MIME[ext] || 'application/octet-stream';
 
   fs.readFile(filePath, (err, data) => {

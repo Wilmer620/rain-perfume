@@ -1,0 +1,42 @@
+<style>
+  .hybrids{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+  .hybrid{overflow:hidden;border:1px solid rgba(183,148,74,.25);border-radius:14px;background:#fff;cursor:pointer;transition:.25s ease}
+  .hybrid:hover{transform:translateY(-3px);border-color:#b8943e;box-shadow:0 18px 45px rgba(76,58,26,.12)}
+  .hybrid.selected{outline:2px solid #b8943e;outline-offset:3px}
+  .scene{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 50% 3%,#fffaf0 0,#f2e8d6 52%,#d9c9aa 100%);font-family:Georgia,"Noto Serif SC",serif;color:#29251e}
+  .scene:before{content:"";position:absolute;left:4%;right:4%;top:69%;height:1px;background:linear-gradient(90deg,transparent,rgba(184,148,62,.72),transparent);box-shadow:0 8px 31px rgba(184,148,62,.17)}
+  .scene:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");pointer-events:none}
+  .logo{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;font-size:10px;letter-spacing:.6em}
+  .sub{position:absolute;left:50%;top:42px;transform:translateX(-50%);z-index:5;font:6px Arial;letter-spacing:.28em;color:#9a742c;white-space:nowrap}
+  .row{position:absolute;left:5%;right:5%;top:77px;bottom:17px;z-index:3;display:flex;align-items:center;justify-content:space-between}
+  .portal{position:relative;width:14%;height:72%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.82);background:linear-gradient(148deg,rgba(255,255,255,.52),rgba(184,148,62,.075));box-shadow:inset 0 0 27px rgba(255,255,255,.58),0 17px 34px rgba(56,41,14,.12);backdrop-filter:blur(8px)}
+  .portal:before{content:attr(data-no);position:absolute;left:7px;top:7px;font:5px Arial;letter-spacing:.17em;color:#a17a2c}
+  .portal:after{content:"";position:absolute;left:12%;right:12%;bottom:-8px;height:11px;border-radius:50%;background:radial-gradient(ellipse,rgba(184,148,62,.24),transparent 72%);filter:blur(3px)}
+  .portal img{width:42px;height:88px;object-fit:contain;filter:drop-shadow(0 10px 7px rgba(53,39,16,.21))}
+  .portal b{margin-top:-7px;padding:4px 6px;background:rgba(247,239,224,.68);font-weight:400;font-size:8px;letter-spacing:.1em;white-space:nowrap}
+  .portal small{margin-top:3px;font:4px Arial;letter-spacing:.16em;color:#987226}
+  .gentle .portal:nth-child(odd){transform:translateY(-14px)}.gentle .portal:nth-child(even){transform:translateY(14px)}
+  .dramatic .portal:nth-child(1){transform:translateY(23px) scale(.9)}.dramatic .portal:nth-child(2){transform:translateY(-23px)}.dramatic .portal:nth-child(3){transform:translateY(10px) scale(1.04)}.dramatic .portal:nth-child(4){transform:translateY(-12px) scale(1.04)}.dramatic .portal:nth-child(5){transform:translateY(25px)}.dramatic .portal:nth-child(6){transform:translateY(-21px) scale(.9)}
+  .body{padding:16px 18px 19px}.body h3{margin:0 0 7px;font-size:16px}.body p{margin:0;color:#756c60;font-size:12px;line-height:1.65}.tag{display:inline-block;margin-top:10px;color:#9a742c;font-size:10px;letter-spacing:.1em}
+  .fix{margin-top:18px;padding:11px 14px;border-left:2px solid #b8943e;background:#f8f2e7;color:#716657;font-size:12px}
+  @media(max-width:980px){.hybrids{grid-template-columns:1fr}.scene{aspect-ratio:16/8}}
+</style>
+
+<h2>BC 混合：玻璃材质 × 策展节奏</h2>
+<p class="subtitle">已采用 B2 的透明玻璃橱窗，并用 B3 的上下错落替代整齐门廊。现在只需确定节奏幅度。</p>
+
+<div class="hybrids">
+  <div class="hybrid" data-choice="bc-gentle-wave" onclick="toggleSelect(this)">
+    <div class="scene gentle"><div class="logo">RAIN</div><div class="sub">A HORIZON OF SIX HALLS</div><div class="row">
+      <div class="portal" data-no="01"><img src="http://localhost:3000/gallery/collectors/sojourn.png"><b>驻足苦旅</b><small>SOJOURN</small></div><div class="portal" data-no="02"><img src="http://localhost:3000/gallery/collectors/world.png"><b>世界之色</b><small>WORLD</small></div><div class="portal" data-no="03"><img src="http://localhost:3000/gallery/collectors/feast.png"><b>灵感盛宴</b><small>FEAST</small></div><div class="portal" data-no="04"><img src="http://localhost:3000/gallery/collectors/cosmos.png"><b>宙宇寰星</b><small>COSMOS</small></div><div class="portal" data-no="05"><img src="http://localhost:3000/gallery/seasons/seasons-mother-recut-v2.png"><b>四季所生</b><small>SEASONS</small></div><div class="portal" data-no="06"><img src="http://localhost:3000/gallery/collectors/after.png"><b>雨后</b><small>AFTER</small></div>
+    </div></div><div class="body"><h3>BC1 · 轻缓波浪</h3><p>六馆交替上下 14px，地平线仍清楚，玻璃橱窗像被一阵很轻的风托起。</p><span class="tag">推荐 · 克制而有节奏</span></div>
+  </div>
+
+  <div class="hybrid" data-choice="bc-dramatic-rhythm" onclick="toggleSelect(this)">
+    <div class="scene dramatic"><div class="logo">RAIN</div><div class="sub">A HORIZON OF SIX HALLS</div><div class="row">
+      <div class="portal" data-no="01"><img src="http://localhost:3000/gallery/collectors/sojourn.png"><b>驻足苦旅</b><small>SOJOURN</small></div><div class="portal" data-no="02"><img src="http://localhost:3000/gallery/collectors/world.png"><b>世界之色</b><small>WORLD</small></div><div class="portal" data-no="03"><img src="http://localhost:3000/gallery/collectors/feast.png"><b>灵感盛宴</b><small>FEAST</small></div><div class="portal" data-no="04"><img src="http://localhost:3000/gallery/collectors/cosmos.png"><b>宙宇寰星</b><small>COSMOS</small></div><div class="portal" data-no="05"><img src="http://localhost:3000/gallery/seasons/seasons-mother-recut-v2.png"><b>四季所生</b><small>SEASONS</small></div><div class="portal" data-no="06"><img src="http://localhost:3000/gallery/collectors/after.png"><b>雨后</b><small>AFTER</small></div>
+    </div></div><div class="body"><h3>BC2 · 强策展节奏</h3><p>位移与尺度同时变化，画面更像当代策展图谱；个性更强，但地平线秩序会弱一些。</p><span class="tag">更自由 / 更艺术化</span></div>
+  </div>
+</div>
+
+<div class="fix">四季图片已修正为总馆当前正式资产：<strong>seasons/seasons-mother-recut-v2.png</strong>。</div>

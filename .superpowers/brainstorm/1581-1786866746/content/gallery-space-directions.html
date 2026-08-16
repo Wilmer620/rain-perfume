@@ -1,0 +1,60 @@
+<style>
+  .direction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+  .direction{overflow:hidden;border:1px solid rgba(183,148,74,.26);border-radius:14px;background:#fff;cursor:pointer;transition:.25s ease}
+  .direction:hover{transform:translateY(-3px);border-color:#b8943e;box-shadow:0 18px 45px rgba(76,58,26,.12)}
+  .direction.selected{outline:2px solid #b8943e;outline-offset:3px}
+  .preview{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f3ecdc;color:#2a241a;font-family:Georgia,"Noto Serif SC",serif}
+  .preview:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+  .mini-logo{position:absolute;left:50%;top:15px;transform:translateX(-50%);font-size:10px;letter-spacing:.55em;z-index:4}
+  .mini-title{position:absolute;left:50%;top:42px;transform:translateX(-50%);font-size:10px;letter-spacing:.12em;white-space:nowrap;z-index:4}
+  .body{padding:16px 17px 18px}.body h3{margin:0 0 7px;font-size:16px}.body p{margin:0;color:#756c60;font-size:12px;line-height:1.65}
+  .tag{display:inline-block;margin-top:11px;color:#9a742c;font-size:10px;letter-spacing:.1em}
+  .hall-card{position:absolute;display:flex;align-items:center;justify-content:center;border:1px solid rgba(173,133,48,.32);background:linear-gradient(145deg,rgba(255,253,247,.88),rgba(225,210,181,.42));box-shadow:0 12px 28px rgba(65,49,19,.09);font-size:8px;letter-spacing:.08em}
+  .hall-card img{width:24px;height:51px;object-fit:contain;margin-left:7px;filter:drop-shadow(0 8px 5px rgba(53,42,21,.18))}
+  .orbit .axis{position:absolute;left:50%;top:59%;width:190px;height:86px;border:1px solid rgba(173,133,48,.17);border-radius:50%;transform:translate(-50%,-50%)}
+  .orbit .core{position:absolute;left:50%;top:59%;width:52px;height:52px;border:1px solid rgba(173,133,48,.28);border-radius:50%;display:grid;place-items:center;transform:translate(-50%,-50%);font:6px Arial;letter-spacing:.15em;color:#a77b25}
+  .orbit .hall-card{width:82px;height:54px}
+  .orbit .c1{left:10%;top:27%;transform:rotateY(9deg)}.orbit .c2{left:38%;top:24%}.orbit .c3{right:10%;top:27%}.orbit .c4{left:11%;bottom:8%}.orbit .c5{left:39%;bottom:5%}.orbit .c6{right:11%;bottom:8%}
+  .horizon{background:linear-gradient(180deg,#f7f0e3,#e8dbc1)}
+  .horizon .beam{position:absolute;left:5%;right:5%;top:64%;height:1px;background:linear-gradient(90deg,transparent,#b8943e,transparent)}
+  .horizon .hall-card{top:35%;width:53px;height:107px;flex-direction:column;font-size:6px;transform-origin:50% 100%}
+  .horizon .hall-card img{width:24px;height:54px;margin:7px 0 0}.horizon .c1{left:8%;transform:perspective(250px) rotateY(14deg) scale(.82)}.horizon .c2{left:24%;transform:scale(.91)}.horizon .c3{left:40%;transform:scale(1.03)}.horizon .c4{left:56%;transform:scale(1.03)}.horizon .c5{left:72%;transform:scale(.91)}.horizon .c6{left:88%;transform:translateX(-100%) perspective(250px) rotateY(-14deg) scale(.82)}
+  .editorial{background:linear-gradient(120deg,#f6efe2,#eee1ca)}
+  .editorial .mini-title{left:24px;top:38px;transform:none;font-size:14px;line-height:1.45;white-space:normal}
+  .editorial .mini-logo{left:24px;transform:none}
+  .editorial .hall-card{width:82px;height:64px}
+  .editorial .c1{left:44%;top:13%;transform:rotate(-1deg)}.editorial .c2{right:8%;top:10%;transform:rotate(2deg)}.editorial .c3{left:37%;top:45%;transform:rotate(1deg)}.editorial .c4{right:15%;top:43%;transform:rotate(-2deg)}.editorial .c5{left:47%;bottom:5%;transform:rotate(-1deg)}.editorial .c6{right:3%;bottom:7%;transform:rotate(1deg)}
+  @media(max-width:980px){.direction-grid{grid-template-columns:1fr}.preview{aspect-ratio:16/8}}
+</style>
+
+<h2>总馆空间与卡片：选择一个主方向</h2>
+<p class="subtitle">三种方案都保留暖米金、留白、六馆入口和每馆瓶身提示；区别在于空间叙事。点击一张方案卡即可选择。</p>
+
+<div class="direction-grid">
+  <div class="direction" data-choice="orbit-gallery" onclick="toggleSelect(this)">
+    <div class="preview orbit">
+      <div class="mini-logo">RAIN</div><div class="mini-title">六座平行展馆</div><div class="axis"></div><div class="core">CHOOSE<br>ONE</div>
+      <div class="hall-card c1">苦旅<img src="http://localhost:3000/gallery/collectors/sojourn.png"></div><div class="hall-card c2">世界<img src="http://localhost:3000/gallery/collectors/world.png"></div><div class="hall-card c3">盛宴<img src="http://localhost:3000/gallery/collectors/feast.png"></div>
+      <div class="hall-card c4">宙宇<img src="http://localhost:3000/gallery/collectors/cosmos.png"></div><div class="hall-card c5">四季<img src="http://localhost:3000/gallery/collectors/seasons.png"></div><div class="hall-card c6">雨后<img src="http://localhost:3000/gallery/collectors/after.png"></div>
+    </div>
+    <div class="body"><h3>A · 椭圆回廊</h3><p>六馆环绕中央选择核，卡片具有前后层次与轻微透视。最接近“漂浮展馆”，但空间秩序更完整。</p><span class="tag">推荐 · 仪式感 / 空间感</span></div>
+  </div>
+
+  <div class="direction" data-choice="golden-horizon" onclick="toggleSelect(this)">
+    <div class="preview horizon">
+      <div class="mini-logo">RAIN</div><div class="mini-title">A HORIZON OF SIX HALLS</div><div class="beam"></div>
+      <div class="hall-card c1">苦旅<img src="http://localhost:3000/gallery/collectors/sojourn.png"></div><div class="hall-card c2">世界<img src="http://localhost:3000/gallery/collectors/world.png"></div><div class="hall-card c3">盛宴<img src="http://localhost:3000/gallery/collectors/feast.png"></div>
+      <div class="hall-card c4">宙宇<img src="http://localhost:3000/gallery/collectors/cosmos.png"></div><div class="hall-card c5">四季<img src="http://localhost:3000/gallery/collectors/seasons.png"></div><div class="hall-card c6">雨后<img src="http://localhost:3000/gallery/collectors/after.png"></div>
+    </div>
+    <div class="body"><h3>B · 金色地平线</h3><p>六馆成为一排高低错落的入口门廊，像远处建筑群。电影感强、方向明确，但卡片信息空间较窄。</p><span class="tag">电影感 / 建筑感</span></div>
+  </div>
+
+  <div class="direction" data-choice="curated-atlas" onclick="toggleSelect(this)">
+    <div class="preview editorial">
+      <div class="mini-logo">RAIN</div><div class="mini-title">选择一座<br>系列展馆</div>
+      <div class="hall-card c1">苦旅<img src="http://localhost:3000/gallery/collectors/sojourn.png"></div><div class="hall-card c2">世界<img src="http://localhost:3000/gallery/collectors/world.png"></div><div class="hall-card c3">盛宴<img src="http://localhost:3000/gallery/collectors/feast.png"></div>
+      <div class="hall-card c4">宙宇<img src="http://localhost:3000/gallery/collectors/cosmos.png"></div><div class="hall-card c5">四季<img src="http://localhost:3000/gallery/collectors/seasons.png"></div><div class="hall-card c6">雨后<img src="http://localhost:3000/gallery/collectors/after.png"></div>
+    </div>
+    <div class="body"><h3>C · 策展图谱</h3><p>标题成为左侧编辑页锚点，六馆卡片不对称排布。高级、现代、阅读清晰，但“平行漂浮”意象较弱。</p><span class="tag">编辑感 / 当代感</span></div>
+  </div>
+</div>
