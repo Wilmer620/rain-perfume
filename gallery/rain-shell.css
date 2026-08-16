@@ -15,3 +15,4 @@
 .rain-shell--cosmos{--rain-shell-ink:#f2eee7;--rain-shell-return:rgba(242,238,231,.64);--rain-shell-gold:#c5aa6c}
 .rain-shell--after{--rain-shell-ink:#eef4f0;--rain-shell-return:rgba(238,244,240,.66);--rain-shell-gold:#c6a664}
 @media(prefers-reduced-motion:reduce){.rain-shell-return,.rain-shell-return-arrow{transition:none!important}.rain-shell-return:hover .rain-shell-return-arrow,.rain-shell-return:focus-visible .rain-shell-return-arrow{transform:none}}
+@media(max-width:768px){.rain-shell{height:58px}.rain-shell-logo{top:12px;width:122px;height:30px}.rain-shell-return{right:14px;top:21px;font-size:9px;gap:6px}.rain-shell-hall-mark{display:none}}

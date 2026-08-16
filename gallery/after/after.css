@@ -405,3 +405,56 @@ noscript { position: fixed; z-index: 100; inset: 0; display: grid; place-items: 
   #rainDrop { display: none; }
   .rain-echo { stroke-dasharray: none; }
 }
+
+/* ── 移动端适配:舞台改纵向堆叠 ── */
+@media (max-width: 768px) {
+  html, body { height: auto; overflow: auto; }
+  body { min-width: 0; min-height: 0; }
+  .pavilion { min-width: 0; min-height: 0; height: auto; overflow: visible; }
+  .world { position: fixed; inset: 0; z-index: 0; }
+  .rain-map { display: none; }
+  .brand-bar { position: static; height: 64px; padding: 0 16px; }
+  .brand-mark { height: 56px; }
+  .rain-logo { width: 104px; height: 50px; }
+  .museum-back { font-size: 8px; gap: 8px; letter-spacing: .16em; }
+  .hall-index { font-size: 7px; }
+  .puddle { width: 84vw; min-width: 0; min-height: 76px; }
+  .journey-key { display: none; }
+
+  /* 状态层改为流式堆叠,仅当前模式显示 */
+  .intro-layer, .idle-layer, .detail-layer { display: none; position: relative; inset: auto; z-index: 30; min-height: calc(100vh - 64px); padding: 26px 20px 44px; }
+  [data-mode="intro"] .intro-layer { display: block; }
+  [data-mode="idle"] .idle-layer, [data-mode="focus"] .idle-layer { display: block; }
+  [data-mode="focus"] .detail-layer { display: block; }
+
+  .intro-copy { position: static; width: auto; }
+  .intro-copy h1 { font-size: 37px; }
+  .intro-en { font-size: 19px; }
+  .intro-line { margin-top: 26px; font-size: 12px; }
+  .intro-asset { position: static; width: 100%; max-width: 320px; height: 400px; margin: 30px auto 0; transform: none; }
+  .intro-progress { position: static; width: 100%; margin: 30px 0 0; }
+  .skip-intro { position: static; margin: 22px 0 0; }
+
+  .idle-heading { position: static; margin: 0 0 24px; }
+  .idle-heading h1 { font-size: 26px; }
+  .station { position: static; width: 100%; margin-bottom: 24px; }
+  .station-renew { transform: none; }
+  .station-renew .product-trigger { width: 100%; }
+  .product-trigger { width: 100%; display: flex; gap: 18px; align-items: center; }
+  .asset-slot { flex: 0 0 88px; margin: 0; }
+  .station-renew .station-label { position: static; margin-top: 12px; }
+  .station-label { margin-top: 0; }
+  .idle-hint { position: static; text-align: center; margin: 12px 0 0; transform: none; }
+  .replay-intro { position: static; display: block; margin-top: 18px; }
+
+  .detail-layer { padding: 0 0 40px; }
+  .detail-veil { display: none; }
+  .detail-card { position: static; width: auto; max-height: none; padding: 22px 4px 30px; overflow: visible; }
+  .detail-card h2 { font-size: 33px; }
+  .detail-en { font-size: 18px; }
+  .detail-notes { grid-template-columns: 1fr; }
+  .detail-note, .detail-note:nth-child(2), .detail-note:last-child { border-right: 0; border-bottom: 1px solid rgba(229, 237, 234, .1); padding: 13px 0; }
+  .detail-note:last-child { border-bottom: 0; }
+  .detail-asset { position: static; width: 150px; height: 280px; margin: 26px auto 0; }
+  [data-selected-product="renew"] .detail-card { left: auto; top: auto; }
+}

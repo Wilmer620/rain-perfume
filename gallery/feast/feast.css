@@ -671,3 +671,19 @@ button { font: inherit; }
 }
 
 .gallery-back{position:fixed;left:24px;bottom:24px;z-index:70;border:1px solid rgba(212,182,96,.38);border-radius:999px;background:rgba(23,16,14,.62);backdrop-filter:blur(12px);padding:10px 18px;color:rgba(248,239,224,.86);font:10px/1 "Noto Serif SC","Georgia",serif;letter-spacing:.14em;text-decoration:none;transition:.35s}.gallery-back:hover{background:rgba(212,182,96,.9);color:#17100e;transform:translateY(-2px)}
+
+/* ── 移动端适配:宴席环整体缩放,文字层全尺寸 ── */
+@media (max-width: 768px) {
+  html, body { height: auto; overflow: auto; }
+  body { min-width: 0; min-height: 0; }
+  .pavilion { min-width: 0; min-height: 0; height: auto; overflow: visible; }
+  .scene { position: fixed; }
+  .brand-heading { position: static; padding: 16px 18px 0; }
+  .brand-heading h1 span { font-size: 21px; }
+  .brand-heading h1 em { font-size: 13px; }
+  .entry-narrative { position: static; margin: 18px 18px 0; width: auto; }
+  .banquet-stage { position: relative; inset: auto; width: 100%; height: 290px; margin: 6px 0 0; transform: scale(min(.5, .085vw)); transform-origin: 50% 0; }
+  .detail-panel { position: fixed; inset: 0; overflow: auto; }
+  .detail-bottle-wrap { height: 42vh; }
+  .detail-bottle-wrap img { max-height: 42vh; max-width: 82vw; }
+}

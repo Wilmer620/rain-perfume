@@ -749,3 +749,20 @@ body[data-simulation-state="detail"] .museum-back { opacity: 0; pointer-events: 
 
 
 
+
+/* ── 移动端适配 ── */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; }
+  .river-heading { top: 6vh; }
+  .river-heading h2 { font-size: 24px; }
+  .river-system { width: min(88vw, 1120px); height: min(58vh, 710px); }
+  .station { width: clamp(88px, 24vw, 116px); height: clamp(128px, 34vw, 156px); }
+  .station img { height: clamp(104px, 29vw, 136px); }
+  .station-label { top: calc(50% + clamp(58px, 8vh, 80px)); }
+  .station-label b { font-size: 11px; }
+  .station-label small { font-size: 8px; }
+  .intro-copy h1 { font-size: clamp(40px, 15vw, 60px); }
+  .intro-lede { font-size: 12px; }
+  .closure h2, .detail-copy h2 { font-size: 30px; }
+  .season-compass { gap: 8px; font-size: 11px; }
+}

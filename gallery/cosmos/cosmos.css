@@ -747,3 +747,29 @@ body[data-product="entropy"] { background: radial-gradient(circle at 50% 54%, ok
   .product-stage.is-transitioning .product-image,
   .product-stage.is-transitioning .chapter-copy { transform: none; }
 }
+
+/* ── 移动端适配 ── */
+@media (max-width: 768px) {
+  html, body { overflow: auto; height: auto; }
+  body { min-width: 0; }
+  .museum-shell { min-width: 0; min-height: 100vh; height: auto; }
+  .pavilion { height: auto; }
+  .view { position: static; display: none; inset: auto; min-height: calc(100vh - 58px); padding: 20px 16px 40px; opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+  .mode-intro .intro-view, .mode-journey .journey-view, .mode-family .family-view, .mode-detail .detail-view { display: block; }
+  .time-well { top: 46%; opacity: .4; }
+  .product-stage { display: flex; flex-direction: column; gap: 22px; }
+  .journey-product { width: 100%; max-width: 300px; height: 44vh; margin: 0 auto; }
+  .chapter-copy { padding-left: 0; max-width: 100%; }
+  .chapter-copy h2 { font-size: 44px; }
+  .note-grid > div { grid-template-columns: 84px 1fr; }
+  .journey-controls { position: static; margin-top: 22px; }
+  .journey-progress { justify-self: auto; }
+  .family-heading { position: static; width: auto; transform: none; margin-bottom: 10px; }
+  .family-heading h2 { font-size: 30px; }
+  .family-well { position: static; height: 62vh; margin: 0 -6px; }
+  .family-instruction { display: none; }
+  .detail-layout { grid-template-columns: 1fr; padding: 14px 18px 30px; gap: 16px; overflow-y: auto; }
+  .detail-product { height: 38vh; }
+  .detail-copy { max-width: 100%; }
+  .museum-footer { position: static; padding: 12px 0 20px; text-align: center; }
+}

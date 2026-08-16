@@ -1,4 +1,4 @@
-@charset "UTF-8";
+﻿@charset "UTF-8";
 
 /* The collector is the fixed center. Five product-orbit layers fall around it. */
 .family-well {
@@ -286,4 +286,16 @@
   .family-product[data-product="bygone"] { left: 67%; top: 47%; opacity: 1; translate: 0; transform: translate(-50%, -50%); }
   .family-product[data-product="lightyear"] { left: 29%; top: 58%; opacity: 1; translate: 0; transform: translate(-50%, -50%); }
   .family-product[data-product="origin"] { left: 78%; top: 70%; opacity: 1; translate: 0; transform: translate(-50%, -50%); }
+}
+
+/* ── 移动端:缩小瓶距与瓶身,保持左右交替 ── */
+@media (max-width: 768px) {
+  .family-product[data-product="flash"] { --orbit-x: min(84px, 42vw); --orbit-neg-x: max(-84px, -42vw); width: 64px; height: 64px; }
+  .family-product[data-product="present"] { --orbit-x: min(100px, 42vw); --orbit-neg-x: max(-100px, -42vw); width: 70px; height: 70px; }
+  .family-product[data-product="bygone"] { --orbit-x: min(116px, 42vw); --orbit-neg-x: max(-116px, -42vw); width: 76px; height: 76px; }
+  .family-product[data-product="lightyear"] { --orbit-x: min(132px, 42vw); --orbit-neg-x: max(-132px, -42vw); width: 82px; height: 82px; }
+  .family-product[data-product="origin"] { --orbit-x: min(146px, 42vw); --orbit-neg-x: max(-146px, -42vw); width: 90px; height: 90px; }
+  .family-product[data-product="entropy"] { width: 138px; height: 138px; }
+  .family-label strong { font-size: 11px; }
+  .family-label span { font-size: 6px; }
 }
