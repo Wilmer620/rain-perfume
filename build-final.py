@@ -3039,15 +3039,20 @@ html = f'''<!DOCTYPE html>
 </html>'''
 
 output_path = os.path.join(D, 'index.html')
-with open(output_path, 'w', encoding='utf-8') as f:
-  f.write(html)
 
-print(f'Built: {output_path}')
-print(f'Size: {len(html)} chars')
-print(f'Sections: {html.count("<section")}')
-print(f'Cards: {html.count("frag-name-en")}')
-print(f'Tabs: {html.count("series-tab")}')
-print(f'Panels: {html.count("series-panel")}')
-print(f'Narrative btns: {html.count("narr-btn")}')
-print(f'Script tags: {html.count("<script>")} / {html.count("</script>")}')
-print('Done.')
+def main():
+  with open(output_path, 'w', encoding='utf-8') as f:
+    f.write(html)
+
+  print(f'Built: {output_path}')
+  print(f'Size: {len(html)} chars')
+  print(f'Sections: {html.count("<section")}')
+  print(f'Cards: {html.count("frag-name-en")}')
+  print(f'Tabs: {html.count("series-tab")}')
+  print(f'Panels: {html.count("series-panel")}')
+  print(f'Narrative btns: {html.count("narr-btn")}')
+  print(f'Script tags: {html.count("<script>")} / {html.count("</script>")}')
+  print('Done.')
+
+if __name__ == '__main__':
+  main()
