@@ -23,6 +23,15 @@
 .hero-rain{font-family:'Noto Serif SC',serif;font-style:italic;font-weight:300;font-size:clamp(.95rem,2vw,1.1rem);letter-spacing:.06em;color:var(--gold);margin-top:1.4rem}
 .hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.8rem}
 .hero-tag{font-family:'Inter','Noto Serif SC',sans-serif;font-size:.6rem;font-weight:500;letter-spacing:.08em;color:var(--ink3);padding:.4rem 1rem;border:1px solid rgba(184,148,62,.28);border-radius:999px;background:rgba(248,239,224,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* ══ 中央藏品台 · 瓶图 ══ */
+.detail-bottle-stage{--detail-tone:184,148,62;--detail-scale:1;--detail-enter-scale:.92;--detail-y:0px;position:relative;width:clamp(15rem,24vw,20rem);height:clamp(13.5rem,25vh,14.8rem);display:grid;place-items:center;margin:-.45rem auto 1.2rem;isolation:isolate}
+.detail-bottle-stage::before{content:'';position:absolute;z-index:-2;width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(var(--detail-tone),.2) 0,rgba(var(--detail-tone),.095) 34%,rgba(var(--detail-tone),0) 70%);filter:blur(7px);opacity:0;transform:scale(.8);animation:detail-halo-arrive .9s .08s cubic-bezier(.22,1,.36,1) forwards}
+.detail-bottle-stage::after{content:'';position:absolute;z-index:-1;left:50%;bottom:7%;width:58%;height:10%;border-radius:50%;background:radial-gradient(ellipse,rgba(var(--detail-tone),.2),rgba(var(--detail-tone),.055) 48%,transparent 74%);filter:blur(5px);transform:translateX(-50%);opacity:.86}
+.detail-bottle{position:relative;z-index:1;display:block;width:auto;height:clamp(10.4rem,19vh,11rem);object-fit:contain;opacity:0;transform:translate3d(0,var(--detail-y),0) scale(var(--detail-enter-scale));transform-origin:50% 72%;filter:drop-shadow(0 22px 18px rgba(48,35,17,.16)) drop-shadow(0 7px 5px rgba(var(--detail-tone),.08));will-change:transform,opacity;animation:detail-bottle-arrive .9s .12s cubic-bezier(.22,1,.36,1) forwards}
+.detail-bottle-stage.is-unavailable{display:none}
+@keyframes detail-bottle-arrive{0%{opacity:0;transform:translate3d(0,calc(var(--detail-y) + 18px),0) scale(var(--detail-enter-scale));filter:drop-shadow(0 8px 8px rgba(48,35,17,0)) blur(1.5px)}55%{opacity:1}100%{opacity:1;transform:translate3d(0,var(--detail-y),0) scale(var(--detail-scale));filter:drop-shadow(0 22px 18px rgba(48,35,17,.16)) drop-shadow(0 7px 5px rgba(var(--detail-tone),.08))}}
+@keyframes detail-halo-arrive{to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.detail-bottle,.detail-bottle-stage::before{animation:none!important}.detail-bottle{opacity:1;transform:translate3d(0,var(--detail-y),0) scale(var(--detail-scale))}.detail-bottle-stage::before{opacity:1;transform:scale(1)}}
 /* ══ 香调金字塔 ══ */
 .notes{position:relative;padding:clamp(3rem,6vh,4.5rem) 1.5rem;max-width:860px;margin:0 auto}
 .notes-eyebrow{text-align:center;font-family:'Inter',sans-serif;font-size:.52rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-d);opacity:.7;margin-bottom:1.6rem}
@@ -80,6 +89,9 @@
 .hero.collection .hero-cn{color:#e8d5a0}
 .hero.collection .hero-en{color:#d4b660}
 .hero.collection .hero-rain{color:rgba(212,182,96,.7)}
+.hero.collection .detail-bottle-stage::before{background:radial-gradient(circle,rgba(var(--detail-tone),.3) 0,rgba(212,182,96,.1) 38%,transparent 72%)}
+.hero.collection .detail-bottle-stage::after{background:radial-gradient(ellipse,rgba(212,182,96,.26),rgba(var(--detail-tone),.07) 50%,transparent 75%)}
+.hero.collection .detail-bottle{filter:drop-shadow(0 24px 20px rgba(0,0,0,.34)) drop-shadow(0 7px 8px rgba(var(--detail-tone),.12))}
 .hero.collection .hero-tag{color:#c9b98a;border-color:rgba(212,182,96,.32);background:rgba(30,24,14,.4)}
 </style></head>
 <body>
@@ -87,6 +99,7 @@
 <nav class="top-nav"><a href="../index.html" class="top-nav-brand"><svg viewBox="0 0 260 64" width="175" height="43" class="nav-logo-svg"><line x1="122" y1="4" x2="122" y2="18" stroke="currentColor" stroke-width=".7" stroke-linecap="round"/><line x1="130" y1="2" x2="130" y2="20" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/><line x1="138" y1="6" x2="138" y2="16" stroke="currentColor" stroke-width=".5" stroke-linecap="round"/><circle cx="130" cy="1" r=".8" fill="#b8943e"/><text x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10" fill="currentColor">RAIN</text><line x1="28" y1="43.5" x2="232" y2="43.5" stroke="#b8943e" stroke-width=".25" stroke-linecap="round"/><text x="130" y="53" text-anchor="middle" font-family="Inter,Helvetica Neue,sans-serif" font-weight="300" font-size="6" letter-spacing="6" fill="currentColor" opacity=".4">PERFUME AS RAIN</text><text x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="200" font-size="7" letter-spacing="4" fill="currentColor" opacity=".3">香水之雨</text></svg></a><ul class="top-nav-links"><li><a href="../index.html">首页</a></li><li><a href="../index.html#series">雨的衍生</a></li><li><a href="../index.html#collection">臻品雨酿</a></li><li><a href="../index.html#quiz">寻雨之路</a></li></ul></nav>
 <div class="hero">
 <p class="hero-kicker">世界之色</p>
+<figure class="detail-bottle-stage" aria-label="明日香水瓶" style="--detail-tone:79,126,104;--detail-scale:0.92;--detail-enter-scale:0.846;--detail-y:0px"><img class="detail-bottle" src="../gallery/world/world-colors-03.png" alt="明日香水瓶" loading="eager" decoding="async" fetchpriority="high" onerror="this.parentElement.classList.add('is-unavailable')"></figure>
 <h1 class="hero-cn">明日</h1>
 <p class="hero-en">Last Word</p>
 <div class="hero-gold"></div>

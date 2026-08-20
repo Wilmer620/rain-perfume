@@ -3,12 +3,14 @@
 数据源：直接从 build-final.py 导入（最可靠）
 模板：超大中文名 Hero + 香调金字塔(Ⅰ/Ⅱ/Ⅲ) + 书页注记式叙事 + 金字塔渐显
 """
-import re, os, importlib.util, types
+import json, re, os, importlib.util, types
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # ═══════════════════════════════════════════
 # 数据：从 build-final.py 导入
 # ═══════════════════════════════════════════
-spec = importlib.util.spec_from_file_location("bf", "build-final.py")
+spec = importlib.util.spec_from_file_location("bf", os.path.join(ROOT, "build-final.py"))
 bf = types.ModuleType("bf")
 spec.loader.exec_module(bf)
 
@@ -35,6 +37,19 @@ COLLECTION = ['Figment','Adorn','Tonight','Entropy','Migration','Renew']
 
 def _slug(en):
     return en.replace('&','and').replace(' ','-').replace("'",'').lower()
+
+def load_bottle_map():
+    """读取首页的唯一瓶图映射，避免详情页另建一份容易漂移的数据。"""
+    homepage_path = os.path.join(ROOT, 'index.html')
+    with open(homepage_path, 'r', encoding='utf-8') as f:
+        homepage = f.read()
+    match = re.search(r'<script id="perfumeBottleMap" type="application/json">([\s\S]*?)</script>', homepage)
+    if not match:
+        raise RuntimeError('index.html 中未找到 perfumeBottleMap')
+    bottle_map = json.loads(match.group(1))
+    if len(bottle_map) != 39:
+        raise RuntimeError(f'perfumeBottleMap 应为 39 款，实际为 {len(bottle_map)} 款')
+    return bottle_map
 
 def rain_tag(en, pid, cn):
     """从叙事提取雨落标签"""
@@ -97,6 +112,15 @@ CSS = '''<style>:root{--bg:#f8efe0;--bg2:#fbf3e4;--ink:#2a241a;--ink2:#5c5750;--
 .hero-rain{font-family:'Noto Serif SC',serif;font-style:italic;font-weight:300;font-size:clamp(.95rem,2vw,1.1rem);letter-spacing:.06em;color:var(--gold);margin-top:1.4rem}
 .hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.8rem}
 .hero-tag{font-family:'Inter','Noto Serif SC',sans-serif;font-size:.6rem;font-weight:500;letter-spacing:.08em;color:var(--ink3);padding:.4rem 1rem;border:1px solid rgba(184,148,62,.28);border-radius:999px;background:rgba(248,239,224,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* ══ 中央藏品台 · 瓶图 ══ */
+.detail-bottle-stage{--detail-tone:184,148,62;--detail-scale:1;--detail-enter-scale:.92;--detail-y:0px;position:relative;width:clamp(15rem,24vw,20rem);height:clamp(13.5rem,25vh,14.8rem);display:grid;place-items:center;margin:-.45rem auto 1.2rem;isolation:isolate}
+.detail-bottle-stage::before{content:'';position:absolute;z-index:-2;width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(var(--detail-tone),.2) 0,rgba(var(--detail-tone),.095) 34%,rgba(var(--detail-tone),0) 70%);filter:blur(7px);opacity:0;transform:scale(.8);animation:detail-halo-arrive .9s .08s cubic-bezier(.22,1,.36,1) forwards}
+.detail-bottle-stage::after{content:'';position:absolute;z-index:-1;left:50%;bottom:7%;width:58%;height:10%;border-radius:50%;background:radial-gradient(ellipse,rgba(var(--detail-tone),.2),rgba(var(--detail-tone),.055) 48%,transparent 74%);filter:blur(5px);transform:translateX(-50%);opacity:.86}
+.detail-bottle{position:relative;z-index:1;display:block;width:auto;height:clamp(10.4rem,19vh,11rem);object-fit:contain;opacity:0;transform:translate3d(0,var(--detail-y),0) scale(var(--detail-enter-scale));transform-origin:50% 72%;filter:drop-shadow(0 22px 18px rgba(48,35,17,.16)) drop-shadow(0 7px 5px rgba(var(--detail-tone),.08));will-change:transform,opacity;animation:detail-bottle-arrive .9s .12s cubic-bezier(.22,1,.36,1) forwards}
+.detail-bottle-stage.is-unavailable{display:none}
+@keyframes detail-bottle-arrive{0%{opacity:0;transform:translate3d(0,calc(var(--detail-y) + 18px),0) scale(var(--detail-enter-scale));filter:drop-shadow(0 8px 8px rgba(48,35,17,0)) blur(1.5px)}55%{opacity:1}100%{opacity:1;transform:translate3d(0,var(--detail-y),0) scale(var(--detail-scale));filter:drop-shadow(0 22px 18px rgba(48,35,17,.16)) drop-shadow(0 7px 5px rgba(var(--detail-tone),.08))}}
+@keyframes detail-halo-arrive{to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.detail-bottle,.detail-bottle-stage::before{animation:none!important}.detail-bottle{opacity:1;transform:translate3d(0,var(--detail-y),0) scale(var(--detail-scale))}.detail-bottle-stage::before{opacity:1;transform:scale(1)}}
 /* ══ 香调金字塔 ══ */
 .notes{position:relative;padding:clamp(3rem,6vh,4.5rem) 1.5rem;max-width:860px;margin:0 auto}
 .notes-eyebrow{text-align:center;font-family:'Inter',sans-serif;font-size:.52rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-d);opacity:.7;margin-bottom:1.6rem}
@@ -154,6 +178,9 @@ CSS = '''<style>:root{--bg:#f8efe0;--bg2:#fbf3e4;--ink:#2a241a;--ink2:#5c5750;--
 .hero.collection .hero-cn{color:#e8d5a0}
 .hero.collection .hero-en{color:#d4b660}
 .hero.collection .hero-rain{color:rgba(212,182,96,.7)}
+.hero.collection .detail-bottle-stage::before{background:radial-gradient(circle,rgba(var(--detail-tone),.3) 0,rgba(212,182,96,.1) 38%,transparent 72%)}
+.hero.collection .detail-bottle-stage::after{background:radial-gradient(ellipse,rgba(212,182,96,.26),rgba(var(--detail-tone),.07) 50%,transparent 75%)}
+.hero.collection .detail-bottle{filter:drop-shadow(0 24px 20px rgba(0,0,0,.34)) drop-shadow(0 7px 8px rgba(var(--detail-tone),.12))}
 .hero.collection .hero-tag{color:#c9b98a;border-color:rgba(212,182,96,.32);background:rgba(30,24,14,.4)}
 </style>'''
 
@@ -218,6 +245,17 @@ def build_products():
             chips=chips_html(cn),
             is_collection=True,
         ))
+    bottle_map = load_bottle_map()
+    missing = []
+    for product in products:
+        key = product.get('en_slug', product['en'])
+        bottle = bottle_map.get(key)
+        if not bottle:
+            missing.append(key)
+        else:
+            product['bottle'] = bottle
+    if missing:
+        raise RuntimeError('瓶图映射缺失: ' + ', '.join(missing))
     return products
 
 def gen_page(p):
@@ -252,6 +290,16 @@ def gen_page(p):
     ret_href = f"../index.html#{p['anchor']}"
     onclk_ret = f"onclick=\"try{{sessionStorage.setItem('_lastPanel','{p['panel']}')}}catch(e){{}}\""
 
+    bottle = p['bottle']
+    bottle_scale = float(bottle['scale'])
+    bottle_enter_scale = round(bottle_scale * .92, 3)
+    bottle_html = (f'<figure class="detail-bottle-stage" aria-label="{bottle["alt"]}" '
+                   f'style="--detail-tone:{bottle["tone"]};--detail-scale:{bottle_scale};'
+                   f'--detail-enter-scale:{bottle_enter_scale};--detail-y:{bottle["y"]}px">'
+                   f'<img class="detail-bottle" src="../{bottle["src"]}" alt="{bottle["alt"]}" '
+                   f'loading="eager" decoding="async" fetchpriority="high" '
+                   f"onerror=\"this.parentElement.classList.add('is-unavailable')\"></figure>")
+
     # 叙事包装为 <p>（若没有）
     narr = p['narrative']
     if not narr.startswith('<p'):
@@ -267,6 +315,7 @@ def gen_page(p):
 {NAV}
 <div class="{hero_cls}">
 <p class="hero-kicker">{kicker}</p>
+{bottle_html}
 <h1 class="hero-cn">{p['cn']}</h1>
 <p class="hero-en">{p['en']}</p>
 <div class="hero-gold"></div>
@@ -285,14 +334,19 @@ def gen_page(p):
 </body></html>'''
 
 PRODUCTS = build_products()
-print(f"组装产品数据: {len(PRODUCTS)} 款")
 
-ok = 0
-for p in PRODUCTS:
-    slug = _slug(p.get('en_slug', p['en']))
-    path = os.path.join('perfume', slug + '.html')
-    with open(path, 'w', encoding='utf-8') as f:
-        f.write(gen_page(p))
-    ok += 1
+def main():
+    print(f"组装产品数据: {len(PRODUCTS)} 款")
+    perfume_dir = os.path.join(ROOT, 'perfume')
+    os.makedirs(perfume_dir, exist_ok=True)
+    ok = 0
+    for p in PRODUCTS:
+        slug = _slug(p.get('en_slug', p['en']))
+        path = os.path.join(perfume_dir, slug + '.html')
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(gen_page(p))
+        ok += 1
+    print(f"生成详情页: {ok}/39")
 
-print(f"生成详情页: {ok}/39")
+if __name__ == '__main__':
+    main()
