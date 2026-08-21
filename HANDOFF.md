@@ -30,3 +30,14 @@
 - 七款与典藏详情均无内容裁切；页面错误 0；控制台错误 0。
 - 验收图尺寸：普通/典藏各 1440×900，拼图 1440×450。
 - 下一步仅需用户验收，无待执行技术步骤。
+
+## 2026-08-21 Read Audit
+
+- 只读阅读入口：首页 `index.html`、系列展馆 `gallery/?entry=rain`、详情页 `perfume/blur.html`。
+- 使用技能：Impeccable、Apple Design、Frontend Design、Web Interface Guidelines、Review Animations、Playwright。
+- 体验结论：品牌叙事、暖米金视觉、雨意象与系列/详情/测香路径一致；这是体验型品牌站，不是标准电商首页。
+- 浏览器证据：首页有 SVG `height="auto"` console error；详情页有 `/favicon.ico` 404。
+- 只读发现：动态订阅失败仍显示成功；日记卡片为 click-only div；订阅输入缺少 label/name/autocomplete，异步消息缺少 aria-live；源码大量使用 `transition:all`，且缺少完整 focus-visible 覆盖。
+- Impeccable detector 已运行，但因缺少 htmlparser2/css-select/css-tree/domutils 降级为 regex，结果为 undercount；side-tab/Inter/破折号命中包含品牌刻意设计的可能误报。
+- 截图：`C:\Users\Ara\rain-website\output\playwright\rain-home-read.png`。
+- 本轮未修改网站源代码；后续若修复，必须改 `build-final.py` 后重建产物。

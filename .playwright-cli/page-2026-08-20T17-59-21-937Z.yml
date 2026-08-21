@@ -1,0 +1,89 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - link [ref=e3] [cursor=pointer]:
+      - /url: ../index.html
+      - img [ref=e4]:
+        - generic [ref=e6]: RAIN
+        - generic [ref=e7]: PERFUME AS RAIN
+        - generic [ref=e8]: 香水之雨
+    - list [ref=e9]:
+      - listitem [ref=e10]:
+        - link "首页" [ref=e11] [cursor=pointer]:
+          - /url: ../index.html
+      - listitem [ref=e12]:
+        - link "雨的衍生" [ref=e13] [cursor=pointer]:
+          - /url: ../index.html#series
+      - listitem [ref=e14]:
+        - link "臻品雨酿" [ref=e15] [cursor=pointer]:
+          - /url: ../index.html#collection
+      - listitem [ref=e16]:
+        - link "寻雨之路" [ref=e17] [cursor=pointer]:
+          - /url: ../index.html#quiz
+  - generic [ref=e18]:
+    - paragraph [ref=e19]: 驻足苦旅
+    - heading "花非花·雾非雾" [level=1] [ref=e20]
+    - paragraph [ref=e21]: Blur
+    - paragraph [ref=e23]: 雨，落在雾中若隐若现的花蕊。
+    - generic [ref=e24]:
+      - generic [ref=e25]: 花香调
+      - generic [ref=e26]: 驻足苦旅
+      - generic [ref=e27]: NO.01
+  - generic [ref=e28]:
+    - generic [ref=e29]: Fragrance Notes · 香调
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]: Ⅰ
+        - generic [ref=e33]:
+          - generic [ref=e34]: 前调
+          - generic [ref=e35]: Top Note
+        - generic [ref=e37]: 雨滴坠落的一瞬，清冽上扬。白牡丹 · 梨 · 薄雾
+      - generic [ref=e38]:
+        - generic [ref=e39]: Ⅱ
+        - generic [ref=e40]:
+          - generic [ref=e41]: 中调
+          - generic [ref=e42]: Heart Note
+        - generic [ref=e44]: 雨雾在指尖温润弥漫。茉莉 · 桂花 · 蚕丝
+      - generic [ref=e45]:
+        - generic [ref=e46]: Ⅲ
+        - generic [ref=e47]:
+          - generic [ref=e48]: 尾调
+          - generic [ref=e49]: Base Note
+        - generic [ref=e51]: 雨水渗入泥土，留下悠长余韵。白麝香 · 降龙涎香醚 · 金色木
+  - generic [ref=e52]:
+    - text: “
+    - paragraph [ref=e54]:
+      - emphasis [ref=e55]: 雨，落在雾中若隐若现的花蕊。
+      - text: 「花非花，雾非雾。夜半来，天明去。」白居易在千年前就在问——你看见的是一朵花，走近却
+      - emphasis [ref=e56]: 不是花
+      - text: ；雾散了就看清了？雾后面
+      - emphasis [ref=e57]: 还是雾
+      - text: 。Blur 不负责给你答案——它只教你换一种方式
+      - emphasis [ref=e58]: 辨认
+      - text: 。前调的梨与白牡丹像一层薄纱——眼睛分不清花与非花的时候，
+      - emphasis [ref=e59]: 鼻子
+      - text: 反而开始工作；中调的桂花穿过雾的香气像一场不请自来的
+      - emphasis [ref=e60]: 雨
+      - text: ——把花与非花的边界洗得
+      - emphasis [ref=e61]: 透明
+      - text: ；尾调的白麝香什么都不证明——它只是在那里，像误会蒸发之后空气里剩下的
+      - emphasis [ref=e62]: 干净
+      - text: 。花是心的
+      - emphasis [ref=e63]: 倒影
+      - text: ，雾是心的
+      - emphasis [ref=e64]: 距离
+      - text: 。一场雨淋下来——你才发现，所谓花与非花，不过是你敢不敢
+      - emphasis [ref=e65]: 用心
+      - text: 去碰另一颗心。
+  - generic [ref=e66]:
+    - generic [ref=e67]: 香料解析
+    - button "展开香料解析" [ref=e68] [cursor=pointer]
+  - generic [ref=e69]:
+    - generic [ref=e70]: 巡回 · 驻足苦旅
+    - generic [ref=e71]:
+      - link "← 碎地霜" [ref=e72] [cursor=pointer]:
+        - /url: shatter.html
+      - link "结 →" [ref=e73] [cursor=pointer]:
+        - /url: conflicts.html
+  - link "← 返回雨的衍生" [ref=e75] [cursor=pointer]:
+    - /url: ../index.html#series
+  - paragraph [ref=e77]: RAIN · Perfume as Rain

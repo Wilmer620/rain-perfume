@@ -1,0 +1,7 @@
+[     718ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:0
+[  101186ms] [ERROR] Error: <svg> attribute height: Expected length, "auto". @ http://localhost:3000/index.html#series:1500
+[  102043ms] [LOG] %c[RAIN] Perfume as Rain %c已就绪 color:#b8943e;font-size:1.1em color:#b8a888 @ http://localhost:3000/index.html:2872
+[  113453ms] [ERROR] Error: <svg> attribute height: Expected length, "auto". @ http://localhost:3000/index.html#series:1500
+[  113689ms] [LOG] %c[RAIN] Perfume as Rain %c已就绪 color:#b8943e;font-size:1.1em color:#b8a888 @ http://localhost:3000/index.html:2872
+[  151836ms] [ERROR] Error: <svg> attribute height: Expected length, "auto". @ http://localhost:3000/index.html#series:1500
+[  152494ms] [LOG] %c[RAIN] Perfume as Rain %c已就绪 color:#b8943e;font-size:1.1em color:#b8a888 @ http://localhost:3000/index.html:2872
