@@ -1,4 +1,0 @@
-[     531ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:0
-[   72437ms] [WARNING] Blocked aria-hidden on an element because its descendant retained focus. The focus must not be hidden from assistive technology users. Avoid using aria-hidden on a focused element or its ancestor. Consider using the inert attribute instead, which will also prevent focus. For more details, see the aria-hidden section of the WAI-ARIA specification at https://w3c.github.io/aria/#aria-hidden.
-Element with focus: <button.world-intro-skip#skipWorldIntro>
-Ancestor with aria-hidden: <section.world-intro is-finished#worldIntro> @ http://localhost:3000/gallery/world/:0

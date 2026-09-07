@@ -1,8 +1,48 @@
+# ── 依赖与运行时数据 ──
 node_modules/
 data/
-*.ps1
-check-imgs.ps1
-fix-js.py
-quiz-new.js
-lt-url.txt
+.venv*/
+__pycache__/
+*.pyc
+
+# ── Codex 开发残留 ──
 .worktrees/
+.superpowers/
+.bgremoval/
+.connection-stage/
+.playwright-cli/
+work/
+outputs/
+output/
+*.patch
+
+# ── 已废弃的旧展馆(内容已并入 gallery 六馆) ──
+after-pavilion/
+cosmos-pavilion/
+feast-pavilion/
+
+# ── 开发脚本与临时文件 ──
+*.ps1
+*.mjs
+*.py
+*.sh
+~$*
+_srv-*.log
+_check.js
+mask_current.png
+gallery-css-new.css
+gallery-index-new.html
+detail-bottle-layout-options.html
+waiting-detail-bottles.html
+
+# ── 备份与历史文档 ──
+index-*-backup.html
+index-pre-*.html
+index.beige-backup.html
+index.merged.html
+index.new.html
+*.md
+
+test-results/
+tests/
+detail-audit.playwright.js

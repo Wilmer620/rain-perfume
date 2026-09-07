@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>香水推荐 — RAIN</title><base target="_top"><meta name="description" content="从记忆与气味偏好出发，寻找适合你的 RAIN 香水。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-family='serif' font-size='30'%3ER%3C/text%3E%3C/svg%3E"><link rel="preload" href="assets/sans-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/source-han-sans-cn.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=quiet-rain"><script src="catalog.js" defer></script><script src="app.js?v=quiet-rain" defer></script></head><body>
+<a href="#finder" target="_self" class="skip-link">跳转至正文</a>
+<header class="site-header">
+<button class="header-menu" id="open-menu" aria-label="打开目录"><span class="menu-lines" aria-hidden="true"></span><span>目录</span></button>
+<a class="brand" href="../index.html" aria-label="RAIN 首页"><svg viewBox="0 0 260 64" width="175" height="43" class="nav-logo-svg">
+
+<line x1="122" y1="4" x2="122" y2="18" stroke="currentColor" stroke-width=".7" stroke-linecap="round"/>
+
+<line x1="130" y1="2" x2="130" y2="20" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
+
+<line x1="138" y1="6" x2="138" y2="16" stroke="currentColor" stroke-width=".5" stroke-linecap="round"/>
+
+<circle cx="130" cy="1" r=".8" fill="#b8943e"/>
+
+<text x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10" fill="currentColor">RAIN</text>
+
+<line x1="28" y1="43.5" x2="232" y2="43.5" stroke="#b8943e" stroke-width=".25" stroke-linecap="round"/>
+
+<text x="130" y="53" text-anchor="middle" font-family="Inter,Helvetica Neue,sans-serif" font-weight="300" font-size="6" letter-spacing="6" fill="currentColor" opacity=".4">PERFUME AS RAIN</text>
+
+<text x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="200" font-size="7" letter-spacing="4" fill="currentColor" opacity=".3">香水之雨</text>
+
+</svg></a>
+<nav class="header-links" aria-label="RAIN 导航"><a href="../index.html#rainTime">眼前雨云</a><a href="../index.html#rainSeason">雨季</a><a href="./" aria-current="page" target="_self">香水推荐</a></nav>
+<button id="open-saved" class="header-saved">我的收藏 <span class="saved-number" id="saved-count">0</span></button></header>
+<main id="finder" class="finder" aria-label="RAIN 香水推荐">
+<nav class="journey-progress" aria-label="探索阶段"><span data-journey="intro" aria-current="step"><small>01</small>开始</span><i aria-hidden="true"></i><span data-journey="conversation"><small>02</small>对话</span><i aria-hidden="true"></i><span data-journey="results"><small>03</small>香气</span></nav>
+<div id="background" class="background rain-background" aria-hidden="true"><div class="rain-stream"><i class="rain-drop"></i><i class="rain-ripple"></i></div><div class="rain-stream"><i class="rain-drop"></i><i class="rain-ripple"></i></div><div class="rain-stream"><i class="rain-drop"></i><i class="rain-ripple"></i></div></div>
+<button id="sound-toggle" class="utility sound-toggle" aria-label="关闭语音" aria-pressed="false" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9.5 2 5 5.5H1v7h4L9.5 16V2Z" stroke="currentColor"/><path class="sound-waves" d="M12 5.5c2 2 2 5 0 7m2-9c3.5 3.5 3.5 7.5 0 11" stroke="currentColor"/></svg></button>
+<button id="motion-toggle" class="utility motion-toggle" aria-label="减少动态效果" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor"/><circle cx="10" cy="5.5" r="1.25" fill="currentColor"/><path d="m5.5 8 4.5 1 4.5-1M10 9v3m0-1.5-2 5m2-5 2 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+<section id="intro" class="intro-panel" aria-labelledby="intro-title"><div class="intro-text"><span class="eyebrow">RAIN · 香水推荐</span><h1 id="intro-title">寻找你的香气</h1><p class="intro-chinese">从一段记忆，或一种偏好开始。</p></div><div class="intro-bottom"><button id="start" class="start-button">开始探索</button><p class="ai-note">由 AI 引导，你的回答将发送至 RAIN 的 AI 服务。</p></div></section>
+<section id="conversation" class="conversation-panel" hidden aria-label="香水对话"><div class="conversation-inner"><div class="question-copy"><h2 id="question" class="question" aria-live="polite" aria-describedby="question-subtitle" tabindex="-1"></h2><p id="question-subtitle" class="question-subtitle" lang="en" hidden></p></div><form id="memory-form" class="memory-form"><div id="voice-method" class="voice-method"><button id="speak" type="button" class="speak-button"><span class="icon-circle white-circle"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" aria-hidden="true"><rect x="7" y="2" width="6" height="10" rx="3" stroke="currentColor"/><path d="M4 8v2a6 6 0 0 0 12 0V8M10 16v3M7 19h6" stroke="currentColor"/></svg></span><span id="speak-label">点击说话</span></button><button type="button" id="open-keyboard" class="icon-circle dark-circle big-circle" aria-label="输入文字"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M3 3h14v11H7l-4 3V3Z" stroke="currentColor"/><path d="M6 6h8M6 9h6" stroke="currentColor"/></svg></button></div><div id="text-method" class="text-method" hidden><button type="button" id="close-keyboard" class="icon-circle dark-circle big-circle" aria-label="返回语音输入"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="m1 1 10 10M11 1 1 11" stroke="currentColor"/></svg></button><div class="text-wrapper"><label class="sr-only" for="memory">你的回答</label><textarea id="memory" name="message" placeholder="聊聊一段记忆，或你喜欢的气味…" rows="1" maxlength="2000"></textarea><button id="send" type="submit" class="send-button" aria-label="发送" disabled><svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true"><path d="M5 11V1M1 5l4-4 4 4" stroke="currentColor"/></svg></button></div></div><p id="input-error" class="input-error" role="alert" hidden></p></form></div></section>
+<section id="loading" class="loading-panel" hidden aria-label="正在为你寻找香气" aria-busy="true"><div class="loading-strokes" aria-hidden="true"><i></i><i></i><i></i></div><span class="loading-brand" aria-hidden="true"><svg viewBox="0 0 260 64" width="175" height="43" class="nav-logo-svg">
+
+<line x1="122" y1="4" x2="122" y2="18" stroke="currentColor" stroke-width=".7" stroke-linecap="round"/>
+
+<line x1="130" y1="2" x2="130" y2="20" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
+
+<line x1="138" y1="6" x2="138" y2="16" stroke="currentColor" stroke-width=".5" stroke-linecap="round"/>
+
+<circle cx="130" cy="1" r=".8" fill="#b8943e"/>
+
+<text x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10" fill="currentColor">RAIN</text>
+
+<line x1="28" y1="43.5" x2="232" y2="43.5" stroke="#b8943e" stroke-width=".25" stroke-linecap="round"/>
+
+<text x="130" y="53" text-anchor="middle" font-family="Inter,Helvetica Neue,sans-serif" font-weight="300" font-size="6" letter-spacing="6" fill="currentColor" opacity=".4">PERFUME AS RAIN</text>
+
+<text x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="200" font-size="7" letter-spacing="4" fill="currentColor" opacity=".3">香水之雨</text>
+
+</svg></span><p id="loading-caption" class="loading-caption" role="status">正在聆听你的故事…</p><button id="resume-request" class="resume-request" hidden>继续对话</button><button id="cancel-request" class="cancel-request">返回对话</button></section>
+<section id="conclusion" class="conclusion-panel" hidden><div class="question-copy"><h2 id="conclusion-text" class="question" aria-describedby="conclusion-subtitle"></h2><p id="conclusion-subtitle" class="question-subtitle" lang="en" hidden></p></div><button id="discover" class="start-button">查看推荐</button></section>
+<section id="results" class="results-panel" hidden aria-label="为你推荐的三款 RAIN 香水">
+<div class="results-heading"><div><p class="eyebrow">RAIN · 香水推荐</p><h2 id="result-name">你的香水之选</h2><p class="results-intro">三款香水，供你慢慢了解。</p></div><div class="result-navigation"><button id="previous" aria-label="上一款香水">←</button><span id="result-counter" aria-live="polite">01 / 03</span><button id="next" aria-label="下一款香水">→</button></div></div>
+<div id="result-dots" class="recommendation-grid" role="tablist" aria-label="选择香水"></div>
+<div id="result-body" role="tabpanel" tabindex="0"></div>
+<footer class="result-footer"><span>香水之雨</span><a href="../index.html#rainTime">探索全部香水 ↗</a><button id="restart-result">重新探索 ↺</button></footer>
+</section>
+</main>
+<dialog id="menu-dialog" aria-labelledby="menu-title"><button class="dialog-close" aria-label="关闭目录">×</button>
+<p class="eyebrow">RAIN</p><h2 id="menu-title">探索 RAIN</h2>
+<nav class="directory" aria-label="RAIN 目录"><a href="../index.html#rainTime"><span class="directory-number">01</span><span>眼前雨云<small>全部香水</small></span><span aria-hidden="true">↗</span></a><a href="../index.html#rainSeason"><span class="directory-number">02</span><span>雨季<small>季度上新与秀场</small></span><span aria-hidden="true">↗</span></a><button id="restart-menu"><span class="directory-number">03</span><span>香水推荐<small>寻找适合你的香气</small></span><span aria-hidden="true">↺</span></button></nav>
+<p class="directory-foot">香水之雨</p></dialog>
+<dialog id="saved-dialog" aria-labelledby="saved-title"><button class="dialog-close" aria-label="关闭收藏">×</button><h2 id="saved-title">我的收藏</h2><div id="saved-list"></div></dialog>
+<div id="toast" role="status" class="toast"></div>
+</body></html>

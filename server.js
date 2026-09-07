@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
+const handleFinder = require('./fragrance-finder/server.cjs').createFinderHandler();
 
 const PORT = 3000;
 const DATA_DIR = path.join(__dirname, 'data');
@@ -25,25 +26,23 @@ const MIME = {
 };
 
 function serveStatic(req, res) {
-  // Strip query string (?v=...) before resolving the file path
-  const urlPath = (req.url || '/').split('?')[0];
-  let filePath = path.join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
+  const parsed = url.parse(req.url, true);
+  let pathname = parsed.pathname;
+  try { pathname = decodeURIComponent(pathname); } catch (e) { res.writeHead(400); res.end('Bad Request'); return; }
+  if (pathname === '/') pathname = '/index.html';
+  if (pathname.endsWith('/')) pathname += 'index.html';
+  let filePath = path.join(__dirname, pathname);
   // Security: no directory traversal
   filePath = path.normalize(filePath);
-  if (!filePath.startsWith(__dirname)) { res.writeHead(403); res.end('Forbidden'); return; }
+  if (!filePath.startsWith(__dirname + path.sep) && filePath !== __dirname) { res.writeHead(403); res.end('Forbidden'); return; }
 
-  // Directory requests resolve to index.html so /gallery/cosmos/ works too
-  let ext = path.extname(filePath).toLowerCase();
-  if (!ext && fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(filePath, 'index.html');
-    ext = '.html';
-  }
-
+  const ext = path.extname(filePath).toLowerCase();
   const mime = MIME[ext] || 'application/octet-stream';
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
       if (err.code === 'ENOENT') { res.writeHead(404); res.end('Not Found'); return; }
+      if (err.code === 'EISDIR') { res.writeHead(404); res.end('Not Found'); return; }
       res.writeHead(500); res.end('Server Error');
       return;
     }
@@ -108,6 +107,7 @@ function checkAdminAuth(req) {
 }
 
 const server = http.createServer((req, res) => {
+  if (handleFinder(req, res)) return;
   const parsed = url.parse(req.url, true);
   if (req.method === 'POST' && parsed.pathname === '/api/subscribe') {
     handleSubscribe(req, res);
