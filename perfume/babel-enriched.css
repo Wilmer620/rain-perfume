@@ -1,0 +1,51 @@
+/* Babel pilot: original bottle, a continuous scent still life, an editorial ending. */
+body[data-babel-enriched]{--babel-stone:#e7e3da;--babel-slate:#60676a}
+body[data-babel-enriched] .hero.sj-product-hero{padding-top:112px;padding-bottom:32px;min-height:744px;gap:40px}
+body[data-babel-enriched] .sj-detail-copy{padding-left:0}
+.babel-details{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:360px;margin-top:40px}
+.babel-details figure{margin:0;min-width:0}
+.babel-detail-window{height:132px;position:relative;overflow:hidden;background:linear-gradient(135deg,#e9e5db,#f3eee5)}
+.babel-detail-window img{position:absolute;width:480px;height:auto;max-width:none;left:50%;transform:translateX(-50%)}
+.babel-detail-cap img{top:-100px}
+.babel-detail-base img{width:1100px;top:-965px}
+.babel-details figcaption{padding-top:12px;font-size:11px;letter-spacing:.04em;color:var(--ink2)}
+.babel-details figcaption span{display:block;font:8px/1.8 Inter,sans-serif;letter-spacing:.12em;color:var(--journal-muted);margin-top:4px}
+body[data-babel-enriched] .scent-chapters{margin-bottom:48px;padding:20px 0}
+body[data-babel-enriched] .scent-story{column-gap:64px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+body[data-babel-enriched] .story-visual img{aspect-ratio:6/5;object-fit:cover}
+body[data-babel-enriched] .narr-heading{padding-top:8px}
+body[data-babel-enriched] .narr-text{font-size:14px}
+body[data-babel-enriched] .notes{padding-top:72px;padding-bottom:48px}
+body[data-babel-enriched] .composition-heading{padding-bottom:28px;margin-bottom:32px}
+.babel-materials{margin:0 0 32px}
+.babel-materials>img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+.babel-materials figcaption{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--journal-rule);font-size:11px;letter-spacing:.06em;color:var(--ink2)}
+.babel-materials figcaption [lang=en]{font:9px/1.8 Inter,sans-serif;letter-spacing:.12em;color:var(--journal-muted)}
+body[data-babel-enriched] .pyramid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;max-width:none}
+body[data-babel-enriched] .nb{margin-top:0;padding-left:20px;border-left:1px solid var(--journal-rule)}
+body[data-babel-enriched] .nb::before{display:none}
+body[data-babel-enriched] .nb-index{font-size:28px;top:0;opacity:.22}
+body[data-babel-enriched] .nb-stage{margin-bottom:12px}
+body[data-babel-enriched] .nb-stage .zh{font-size:16px}
+body[data-babel-enriched] .note-figure{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+body[data-babel-enriched] .scent-image{flex:0 0 84px;width:84px;aspect-ratio:1;mask-image:none;mix-blend-mode:multiply}
+body[data-babel-enriched] .note-figure figcaption{display:block;border:0;padding:0;margin:0;font-size:18px}
+body[data-babel-enriched] .note-figure figcaption span{display:block;font-size:8px;margin-top:4px}
+body[data-babel-enriched] .nb-note{font-size:12px}
+body[data-babel-enriched] .note-mood{min-height:0;display:block}
+body[data-babel-enriched] .note-list{display:block;padding-top:8px;margin-top:4px;font-size:10px}
+body[data-babel-enriched] .chips{padding-top:32px;padding-bottom:40px}
+.babel-journal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-width:1296px;width:calc(100% - 144px);margin:0 auto 48px;background:var(--babel-stone)}
+.babel-journal-image{display:block;overflow:hidden;min-width:0}
+.babel-journal-image img{display:block;width:100%;height:332px;object-fit:cover;object-position:50% 30%;transition:transform .7s ease}
+.babel-journal-image:hover img{transform:scale(1.025)}
+.babel-journal-copy{padding:40px 48px;align-self:center}
+.babel-overline{font:9px/1.8 Inter,sans-serif;letter-spacing:.16em;color:var(--babel-slate);margin-bottom:22px}
+.babel-journal-copy h2{font:400 27px/1.6 'Noto Serif SC',serif;letter-spacing:.035em}
+.babel-journal-en{font:11px/1.8 Inter,sans-serif;color:var(--journal-muted);margin:8px 0 24px}
+.babel-journal-copy>p:not([class]){font-size:11px;letter-spacing:.06em;color:var(--ink2)}
+.babel-journal-link{display:block;width:max-content;max-width:100%;font-size:12px;color:var(--ink);margin-top:22px;padding-bottom:8px;border-bottom:1px solid var(--journal-rule)}
+.babel-journal-link>span{margin-left:32px;color:var(--gold-d)}
+.babel-journal-link small{display:block;font:8px/1.8 Inter,sans-serif;color:var(--journal-muted);letter-spacing:.12em;margin-top:5px}
+.babel-journal a:focus-visible{outline:2px solid var(--gold-d);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.babel-journal-image img{transition:none}}

@@ -1,0 +1,36 @@
+/* Detail-page editorial content only. Original RAIN mark and bottle viewer are untouched. */
+body[data-editorial] .notes{max-width:1140px;padding:76px 24px 58px}
+body[data-editorial] .notes-eyebrow{font-size:10px;letter-spacing:.2em;margin-bottom:38px;opacity:1}
+body[data-editorial] .pyramid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:40px;align-items:stretch}
+body[data-editorial] .pyramid::before{display:none}
+body[data-editorial] .nb{width:100%;padding:0 0 22px;background:none;border:0;border-bottom:1px solid rgba(109,88,59,.18);border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:1;transform:none}
+body[data-editorial] .nb:hover{transform:none;box-shadow:none}
+body[data-editorial] .nb-index{top:0;right:0;font-size:26px;font-weight:400;opacity:.3}
+body[data-editorial] .nb-stage{margin-bottom:20px;gap:12px}
+body[data-editorial] .nb-stage .zh{font-size:17px;font-weight:400}
+body[data-editorial] .nb-stage .en{font-size:12px}
+body[data-editorial] .nb-rule{display:none}
+body[data-editorial] .note-figure{margin:0 0 20px}
+body[data-editorial] .scent-image{width:100%;aspect-ratio:9/8;background-image:var(--scent-atlas);background-size:400% 300%;background-position:var(--scent-x) var(--scent-y);background-repeat:no-repeat;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 76%,transparent 91%)}
+body[data-editorial] .note-figure figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-family:'Noto Serif SC',serif;font-size:13px;color:var(--ink)}
+body[data-editorial] .note-figure figcaption span{font-size:10px;color:var(--ink2);letter-spacing:.1em}
+body[data-editorial] .nb-note{font-size:13px;line-height:1.95;letter-spacing:.015em}
+body[data-editorial] .note-mood{display:block;min-height:52px;color:var(--ink2)}
+body[data-editorial] .note-list{display:block;margin-top:14px;color:var(--ink);font-size:12px;line-height:2}
+body[data-editorial] .narr{max-width:1140px;padding:58px 24px 66px;display:grid;grid-template-columns:1fr 1.65fr;gap:80px}
+body[data-editorial] .narr::before,body[data-editorial] .narr-text::before{display:none}
+body[data-editorial] .editorial-eyebrow{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.14em;color:var(--gold-d);margin:0 0 24px}
+body[data-editorial] .narr-heading h2{font-family:'Noto Serif SC',serif;font-size:28px;line-height:1.65;font-weight:400;letter-spacing:.03em;text-wrap:balance}
+body[data-editorial] .narr-text{font-size:15px;line-height:2.2;letter-spacing:.025em;color:var(--ink2)}
+body[data-editorial] .narr-text p{margin-bottom:24px;text-align:justify}
+body[data-editorial] .narr-text p:first-of-type::first-letter{float:none;font-family:inherit;font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit;padding:0}
+body[data-editorial] .chips{max-width:1140px;padding:40px 24px 60px;margin:0 auto;border-top:1px solid rgba(109,88,59,.16)}
+body[data-editorial] .chips-label{font-family:'Noto Serif SC',serif;font-size:19px;font-weight:400;letter-spacing:.08em;text-align:left;color:var(--ink);opacity:1;margin-bottom:12px}
+body[data-editorial] .chips-label span{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.13em;color:var(--gold-d);margin-left:24px}
+body[data-editorial] .ingredient-caption{font-size:12px;color:var(--ink2);margin:0 0 24px;letter-spacing:.025em}
+body[data-editorial] .chips-toggle{margin:0 0 28px;padding:10px 0;border:0;border-bottom:1px solid rgba(109,88,59,.35);border-radius:0;font-size:12px;letter-spacing:.08em;background:none;color:var(--ink2)}
+body[data-editorial] .chips-toggle:focus-visible{outline:2px solid var(--gold-d);outline-offset:6px}
+body[data-editorial] .chips-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 40px}
+body[data-editorial] .chip{padding:0 0 20px;background:none;border:0;border-bottom:1px solid rgba(109,88,59,.12);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-editorial] .chip-name{font-size:14px;font-weight:400;margin-bottom:9px}
+body[data-editorial] .chip-desc{font-size:12px;line-height:1.95;opacity:1}

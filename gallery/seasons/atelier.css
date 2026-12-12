@@ -1,0 +1,139 @@
+/* Desktop exhibition art direction; the shared RAIN signature remains untouched. */
+:root {
+  color-scheme: light;
+  --ink: #f7f1e6;
+  --mist: #302c25;
+  --muted: #776e61;
+  --hairline: #c9bfad80;
+}
+body { background: #f7f1e6; color: #302c25; }
+.rain-shell--seasons {
+  --rain-shell-ink: #302c25;
+  --rain-shell-return: #766c5e;
+  --rain-shell-gold: #ad9160;
+}
+.rain-shell::after {
+  content: ""; position: absolute; left: 32px; right: 32px; bottom: 0;
+  border-bottom: 1px solid #b8a98c38;
+}
+.ambient, .season-field, .grain { display: none; }
+button:focus-visible, a:focus-visible {
+  outline: 1px solid #8b7246; outline-offset: 6px; box-shadow: none;
+}
+.eyebrow, .river-heading p, .closure > p:first-of-type, .detail-number { color: #80735f; }
+.intro { background: radial-gradient(ellipse at 74% 51%, #ece4d2, transparent 55%); }
+.intro h1 { font-size: 100px; line-height: 1.05; letter-spacing: .08em; text-shadow: none; }
+.intro h1 span:last-child { color: #302c25; }
+.intro-lede { color: #796f61; font-size: 14px; }
+.intro-mark { border-color: #b3a17d60; box-shadow: none; }
+.intro-mark::before { border-width: 1px; border-color: #b3a17d38; filter: none; }
+.intro-mark span { background: #a48b5c; box-shadow: 0 0 12px #a48b5c35; }
+.river-heading { top: 111px; left: 38px; transform: none; text-align: left; }
+.river-heading h2 { font-size: 28px; letter-spacing: .12em; }
+.river-heading p { font-size: 8px; letter-spacing: .28em; margin-bottom: 12px; }
+.river-system {
+  top: calc(50% + 35px); width: min(68vw, 980px);
+  height: calc(100vh - 390px); max-height: 520px;
+}
+.river-shadow { stroke: #a9926222; stroke-width: 16px; transform: translateY(5px); }
+.river-depth, .river-front-depth { stroke: #b5a47c22; stroke-width: 12px; transform: translateY(3px); opacity: .7; }
+.river-surface, .river-front-surface {
+  stroke: #bcab8238; stroke-width: 7px; opacity: .65;
+  filter: none; mix-blend-mode: normal;
+}
+.river-inner-light, .river-front-inner-light { stroke: #ab9362; stroke-width: .75px; opacity: .5; transform: none; }
+.river-glint { stroke: #8f784d; opacity: .45; stroke-width: 1px; }
+.wave-crest { color: #9c8050; }
+.rain-ring { stroke-width: .9px; filter: none; }
+.station { width: 178px; height: 184px; }
+.station img { height: min(22vh, 200px); filter: drop-shadow(0 14px 10px #7e6a3a22); }
+.station.is-active img { filter: drop-shadow(0 14px 12px #7e6a3a32); }
+.station-aura, .station.is-active .station-aura { opacity: 0; }
+.station-label { top: calc(50% + 78px); text-shadow: none; }
+.station-label b { font-size: 14px; letter-spacing: .12em; }
+.station-label small { color: #736650; opacity: 1; font-size: 8px; letter-spacing: .17em; margin-top: 8px; }
+.station-spring { top: 0; left: 50%; transform: translate(-50%, -50%); }
+.station-summer { top: 50%; right: 10%; transform: translate(50%, -50%); }
+.station-autumn { bottom: 0; left: 50%; transform: translate(-50%, 50%); }
+.station-winter { top: 50%; left: 10%; transform: translate(-50%, -50%); }
+.station-collection { width: 210px; height: 250px; top: 50%; transform: translate(-50%, -50%); }
+.station-collection img, .cycle-complete .station-collection img,
+.station-collection:is(:hover, :focus-visible) img {
+  height: 200px; opacity: 1; filter: drop-shadow(0 15px 12px #7e6a3a24);
+}
+.station-collection .station-label, .cycle-complete .station-collection .station-label { opacity: 1; top: calc(50% + 83px); }
+.collection-ripple { border-color: #baa77950; width: 83%; opacity: .4; }
+.season-compass { display: none; }
+.river-caption {
+  position: absolute; left: 38px; bottom: 23px; margin: 0;
+  font-size: 11px; letter-spacing: .12em; color: #756c5d;
+}
+.river-caption span { display: block; margin-top: 8px; font: 8px Arial, sans-serif; letter-spacing: .2em; color: #8d806c; }
+.detail { background: #f7f1e6; }
+.detail::after {
+  content: ""; position: absolute; top: 82px; bottom: 0; left: 46%; right: 0;
+  background: #ede6da; z-index: -1;
+}
+.detail-copy {
+  left: 7vw; top: calc(50% + 32px); width: 31vw;
+  max-width: 460px; transform: translateY(-50%);
+}
+.detail-number { font-size: 9px; letter-spacing: .22em; margin-bottom: 26px; }
+.detail-copy h2 { font-size: 52px; line-height: 1.22; letter-spacing: .055em; }
+.detail[data-season="collection"] .detail-copy h2 { font-size: 44px; }
+.detail-en { font: 10px Arial, sans-serif; letter-spacing: .23em; color: #776b57; opacity: 1; margin: 17px 0 36px; }
+.detail-story { color: #665d51; font-size: 14px; letter-spacing: .045em; line-height: 2.15; margin-bottom: 32px; }
+.notes { border-color: #bcaf9870; }
+.notes div { grid-template-columns: 80px 1fr; gap: 15px; padding: 14px 0; }
+.notes dt { color: #88775b; font-size: 8px; letter-spacing: .14em; }
+.notes dd { font-size: 12px; letter-spacing: .045em; color: #51483c; }
+.detail-scene {
+  position: absolute; top: 104px; bottom: 47px; right: calc(27vw - (100vh - 151px) * .375);
+  width: calc((100vh - 151px) * .75); max-width: 49vw; margin: 0;
+}
+.detail-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detail-scene figcaption {
+  position: absolute; top: calc(100% + 13px); left: 0; right: 0;
+  display: flex; justify-content: space-between; color: #7c6e59;
+  font: 8px Arial, sans-serif; letter-spacing: .13em;
+}
+.detail-route { top: auto; bottom: 36px; left: 7vw; transform: none; gap: 7px; }
+.detail-route span { background: #c6b99f; width: 23px; height: 1px; opacity: .5; }
+.detail-route span.is-active { background: #8c7041; opacity: 1; box-shadow: none; }
+.detail-back { position: absolute; top: 109px; left: 7vw; color: #796c56; font-size: 11px; letter-spacing: .08em; }
+.detail-back:hover { color: #302c25; }
+.detail-auto { left: 7vw; right: auto; bottom: 51px; margin: 0; color: #8b7d65; font-size: 9px; letter-spacing: .12em; }
+.closure { background: #f7f1e6ed; }
+.closure-rings i { border-color: #b8a47644; }
+@media (prefers-reduced-motion: reduce) {
+  .river-view, .intro, .detail { animation: none; }
+  .station img { transition: none; }
+}
+
+/* Five original-note arrangements share one image; white blends into the ivory paper. */
+.aroma-background {
+ position: absolute; z-index: 1; left: 39vw; top: 145px;
+ width: 17vw; height: 34vw; max-height: calc(100vh - 210px);
+ background-image: url("ingredients-white.webp"); background-repeat: no-repeat;
+ background-size: 500% 100%; background-position: 0% 50%;
+ mix-blend-mode: multiply; opacity: .56; pointer-events: none;
+ mask-image: linear-gradient(transparent, #000 3%, #000 97%, transparent);
+}
+.detail[data-season="summer"] .aroma-background { background-position-x: 25%; }
+.detail[data-season="autumn"] .aroma-background { background-position-x: 50%; }
+.detail[data-season="winter"] .aroma-background { background-position-x: 75%; }
+.detail[data-season="collection"] .aroma-background { background-position-x: 100%; }
+.detail-scene { z-index: 2; }
+.detail-copy { z-index: 3; }
+
+/* A second, softer botanical layer extends the composition into the lower margin. */
+.aroma-echo {
+ position: absolute; z-index: 1; pointer-events: none; left: -6vw; top: 57vh;
+ width: 28vw; height: 56vw; opacity: .14; mix-blend-mode: multiply;
+ background: url("ingredients-white.webp") 0% 0% / 500% 100% no-repeat;
+ mask-image: linear-gradient(90deg, #000, #000 32%, transparent 96%);
+}
+.detail[data-season="summer"] .aroma-echo { background-position-x: 25%; }
+.detail[data-season="autumn"] .aroma-echo { background-position-x: 50%; }
+.detail[data-season="winter"] .aroma-echo { background-position-x: 75%; }
+.detail[data-season="collection"] .aroma-echo { background-position-x: 100%; }

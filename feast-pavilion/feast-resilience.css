@@ -1,0 +1,57 @@
+.scene.background-failed .scene-image,
+.collector-host.collector-failed .collector-bottle,
+.collector-host.mask-failed .host-mask,
+.banquet-seat.seat-failed img,
+.detail-bottle-wrap.seat-failed img,
+img.asset-failed {
+  display: none;
+}
+
+.pavilion.background-failed {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(143, 66, 43, .54), transparent 35%),
+    linear-gradient(145deg, #100a09, #351510 54%, #0d0908);
+}
+
+.collector-host.collector-failed::after {
+  content: "TONIGHT, ONLY I REMAIN";
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 250px;
+  padding: 74px 18px;
+  border: 1px solid rgba(184, 148, 62, .42);
+  border-radius: 50%;
+  color: var(--gold-light);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  font: 500 11px/1.5 Inter, sans-serif;
+  letter-spacing: .18em;
+}
+
+.banquet-seat.seat-failed::after,
+.detail-bottle-wrap.seat-failed::after {
+  content: "RAIN";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 118px;
+  border: 1px solid rgba(212, 182, 96, .48);
+  border-radius: 42% 42% 24% 24%;
+  color: var(--gold-light);
+  transform: translate(-50%, -50%);
+  font: 500 11px/1 Georgia, serif;
+  letter-spacing: .24em;
+}
+
+.detail-bottle-wrap.seat-failed { position: relative; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rain-field { opacity: .2; }
+  .ambient-particle { animation: none !important; opacity: .12; }
+  .drag-hint::after { content: " · 静态模式"; }
+  .host-mask { transform: translateX(-50%) !important; }
+}

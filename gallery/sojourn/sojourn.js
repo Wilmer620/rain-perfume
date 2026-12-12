@@ -1,650 +1,75 @@
-const products = [
-  {
-    en: "Blur", cn: "花非花 · 雾非雾", kicker: "第一站 · 失焦之地", motion: "blur",
-    file: "sojourn-01-blur.png", accent: "#cbb98f",
-    story: "看不清的时候，雾替你保留了继续前行的理由。停在这里，不必急着辨认远方；轮廓消失以后，感官才开始记住光。",
-    art: "磨砂白玻璃被一层晨雾覆住，半透明蚕丝绕过瓶颈。极淡米白的液体把光揉成柔软的边缘，让瓶身像一页尚未显影的旅途底片。",
-    notes: { top: "白牡丹 · 梨 · 薄雾", heart: "茉莉 · 桂花 · 蚕丝", base: "白麝香 · 金色木" },
-    inscription: "雾并不遮路，它只是让你用更慢的速度看见。",
-    x: "12%", y: "76%", mx: "27%", my: "12%", depth: .78
-  },
-  {
-    en: "Conflicts", cn: "结", kicker: "第二站 · 绳结之间", motion: "conflicts",
-    file: "sojourn-02-conflicts.png", accent: "#9a5b31",
-    story: "没有解开的绳结，也可以成为下一段路的坐标。你不必抹平相反的力量；拉扯本身，会慢慢显出关系的形状。",
-    art: "深琥珀液体像陈年烈酒沉在厚玻璃里，皮革绳在瓶颈打成半解的结。暖侧光让结的投影落入瓶身，仿佛冲突拥有自己的年轮。",
-    notes: { top: "小豆蔻 · 黑胡椒", heart: "雪松 · 丁香 · 劳丹脂", base: "沉香 · 皮革 · 桦木焦油" },
-    inscription: "有些结不是为了打开，而是提醒两端仍彼此相连。",
-    x: "27%", y: "71%", mx: "70%", my: "24%", depth: .9
-  },
-  {
-    en: "Flirt", cn: "风骚", kicker: "第三站 · 颜色误认", motion: "flirt",
-    file: "sojourn-03-flirt.png", accent: "#d28b68",
-    story: "被误解的颜色，在雨里重新认领自己的名字。轻盈不是逃避，明艳也不是取悦；它们只是生命拒绝沉默的方式。",
-    art: "玫瑰金液体贴着透明玻璃泛起花瓣般的暖光，一缕红丝停在瓶口。瓶中细密的金色脉络像花瓣裂纹，把亲密与锋芒留在同一层表面。",
-    notes: { top: "粉红胡椒 · 藏红花", heart: "五月玫瑰 · 牡丹", base: "麝香 · 檀木 · 香草" },
-    inscription: "不闭合的花瓣，才给风留下进出的地方。",
-    x: "35%", y: "57%", mx: "28%", my: "36%", depth: .82
-  },
-  {
-    en: "Babel", cn: "摩登巅", kicker: "第四站 · 回声高塔", motion: "babel",
-    file: "sojourn-04-babel.png", accent: "#87919a",
-    story: "站到最高处，才听见距离本身发出的回声。城市把语言垒得很高，而真正被理解的瞬间，往往发生在沉默落下之后。",
-    art: "冷灰蓝液体被竖直玻璃纹切成一格格幕墙，瓶身像一座克制的微型高塔。清冷顶光沿直线下坠，把金属、水泥与雨后的天空叠在一起。",
-    notes: { top: "杜松 · 柠檬 · 金属调", heart: "雪松 · 鸢尾", base: "麝香 · 琥珀 · 水泥调" },
-    inscription: "高度制造回声，停驻才让回声找到听者。",
-    x: "51%", y: "61%", mx: "72%", my: "48%", depth: 1
-  },
-  {
-    en: "Breach", cn: "围城", kicker: "第五站 · 墙的记忆", motion: "breach",
-    file: "sojourn-05-breach.png", accent: "#a86537",
-    story: "雨沿裂缝渗入，墙开始记得它曾经不是墙。防守保护过你，也困住过你；一道微光足以让边界重新成为门。",
-    art: "暖褐偏紫的液体深得像烟墨，瓶身中央被一条细金裂纹贯穿。光从缝隙内部渗出，两侧仍保留暗影，让破损成为唯一的出口。",
-    notes: { top: "焚香 · 榄香", heart: "玫瑰 · 没药 · 广藿香", base: "乳香 · 檀木 · 安息香" },
-    inscription: "墙第一次承认光，是在它出现裂缝的时候。",
-    x: "59%", y: "46%", mx: "27%", my: "60%", depth: 1.08
-  },
-  {
-    en: "Adieu", cn: "再别", kicker: "第六站 · 湿润站台", motion: "adieu",
-    file: "sojourn-06-adieu.png", accent: "#c49657",
-    story: "离开不是消失，是把长影留在仍然湿润的站台。告别让时间有了方向，也让那些来不及说完的话，变成往后路上的微光。",
-    art: "淡茶色玻璃夹着一页泛黄纸莎草，像被雨水晕开的车票或旧信。黄昏侧逆光穿过液体，把纸影和瓶影一起拉向看不见的远处。",
-    notes: { top: "佛手柑 · 红茶 · 柠檬", heart: "鸢尾 · 纸莎草", base: "雪松 · 香草 · 麝香" },
-    inscription: "列车带走名字，站台替你保留最后一次回望。",
-    x: "72%", y: "33%", mx: "71%", my: "72%", depth: .92
-  },
-  {
-    en: "Iris", cn: "瞳孔", kicker: "第七站 · 闭眼之后", motion: "iris",
-    file: "sojourn-07-iris.png", accent: "#665086",
-    story: "闭上眼以后，残像反而成为最清楚的方向。凝视不只发生在眼前；那些进入身体的颜色，会在黑暗里继续发光。",
-    art: "深紫液体由蓝向紫沉落，同心圆纹在瓶身中央聚成虹膜，金色瞳仁保持一点不动的亮。细光从中心射出，让瓶子像正在安静地回望。",
-    notes: { top: "胡萝卜籽 · 醛香", heart: "鸢尾 · 含羞草 · 紫罗兰", base: "麝香 · 檀木 · 琥珀种子" },
-    inscription: "当世界熄灯，瞳孔才把内部的星图展开。",
-    x: "84%", y: "29%", mx: "27%", my: "84%", depth: 1.03
-  },
-  {
-    en: "Sun&Moon", cn: "日月煎", kicker: "第八站 · 同一束光", motion: "sun-moon",
-    file: "sojourn-08-sun-and-moon.png", accent: "#d49a27",
-    story: "用最慢的火，把走过的日与夜熬成同一束光。抵达并非旅程终点，而是终于能同时容纳明亮与阴影。",
-    art: "半金半黑的渐变玻璃像日月在瓶中交界，暗金液体带着纸莎草般的细纹。顶部光晕与底部暗影缓慢相融，仿佛时间正在低温煎煮。",
-    notes: { top: "当归 · 苦橙叶", heart: "没药 · 纸莎草 · 沉香", base: "安息香 · 檀木 · 琥珀" },
-    inscription: "日与月从不相遇，却共同完成一整天的光。",
-    x: "89%", y: "51%", mx: "71%", my: "96%", depth: .84
-  }
-];
+const PRODUCTS = Object.freeze([
+  Object.freeze({number:'01',en:'Blur',cn:'花非花·雾非雾',motion:'blur',file:'sojourn-01-blur.webp',accent:'#b9ae8f',opening:'雨，落在雾中若隐若现的花蕊。',narrativeHtml:`<em>雨，落在雾中若隐若现的花蕊。</em><br><br>「花非花，雾非雾。夜半来，天明去。」白居易在千年前就在问——你看见的是一朵花，走近却<em>不是花</em>；雾散了就看清了？雾后面<em>还是雾</em>。Blur 不负责给你答案——它只教你换一种方式<em>辨认</em>。前调的梨与白牡丹像一层薄纱——眼睛分不清花与非花的时候，鼻子反而开始工作；中调的桂花穿过雾的香气像一场不请自来的雨——把花与非花的边界洗得透明；尾调的白麝香什么都不证明——它只是在那里，像误会蒸发之后空气里剩下的干净。花是心的倒影，雾是心的距离。一场雨淋下来——你才发现，所谓花与非花，不过是你敢不敢用心去碰另一颗心。`,vessel:'磨砂白玻璃蒙雾，瓶颈缠半透明蚕丝，柔光穿雾面。',notes:{top:'白牡丹 · 梨 · 薄雾',heart:'茉莉 · 桂花 · 蚕丝',base:'白麝香 · 降龙涎香醚 · 金色木'},x:'8%',y:'81%',depth:.78}),
+  Object.freeze({number:'02',en:'Conflicts',cn:'结',motion:'conflicts',file:'sojourn-02-conflicts.webp',accent:'#8e5e3c',opening:'雨，落在两颗心纠缠的结。',narrativeHtml:`<em>雨，落在两颗心纠缠的结。</em><br><br>两个人面对面站着。她没有寄出那封信，你没有说出那句话——这些没说出口的东西自己生了根，在你们之间长成一片藤蔓，最后在喉咙上打了一个结。但雨不问原因——它只负责淋。Conflicts 的前调小豆蔻与黑胡椒是藤蔓裂开那一瞬，像争执终于冲出口；中调雪松与丁香是雨渗进结的纤维，把紧绷的距离泡成柔软的缝隙；尾调的沉香与桦木焦油是藤蔓被雨水泡透之后，从喉咙上滑下来，在你们之间铺成一条可以慢慢走的路。雨不问你「怎么了」，雨只问「你在吗」。而她在——站在对面，眼里和你的眼里是同一场雨。`,vessel:'深琥珀玻璃，瓶身缠真实皮革绳打半解结，暖光侧影。',notes:{top:'小豆蔻 · 黑胡椒 · 佛手柑',heart:'雪松 · 丁香 · 劳丹脂',base:'沉香 · 皮革 · 桦木焦油'},x:'22%',y:'70%',depth:.9}),
+  Object.freeze({number:'03',en:'Flirt',cn:'风骚',motion:'flirt',file:'sojourn-03-flirt.webp',accent:'#b86f62',opening:'雨，落在那天汨罗江的水面。',narrativeHtml:`<em>雨，落在那天汨罗江的水面。</em><br><br>风骚——这两个字来自《诗经》的「国风」与屈原的「离骚」。两千三百年前，屈原站在汨罗江边——他一生忠贞，却被放逐；一生清醒，却被当做疯子。Flirt 的藏红花前调像他不肯低头的第一句——金属感与蜂蜜甜交织，是一句低声说了很久才说出口的不；五月玫瑰的中调是他被误解的那些年——香气浓而不艳，近而不逼，像一个人独自守着清白却无人理解；檀木与香草的尾调是他沉入江中之后水面上最后一道波纹——不是屈服，是把自己还给了更大的清白。当雨落下来——落在汨罗江上，落在每一个不被理解的人肩上——你才看清：风骚从来不是给别人看的。它是自己对自己的认领。`,vessel:'玫瑰金渐变，内壁金色裂纹如花瓣脉络，瓶口系红丝线。',notes:{top:'粉红胡椒 · 佛手柑 · 藏红花',heart:'五月玫瑰 · 牡丹 · 紫罗兰',base:'麝香 · 檀木 · 香草'},x:'35%',y:'57%',depth:.84}),
+  Object.freeze({number:'04',en:'Babel',cn:'摩登巅',motion:'babel',file:'sojourn-04-babel.webp',accent:'#7f8d94',opening:'雨，落在摩登世界伫立的巴别塔顶端。',narrativeHtml:`<em>雨，落在摩登世界伫立的巴别塔顶端。</em><br><br>巴别塔从未倒塌——它只是被不断重建。每一座摩天大楼都是一座新的巴别：每增高一米，就离地面远了一米。Babel 的杜松与柠檬前调像塔顶的冷风——清澈到没有一丝安慰；雪松中调是贯穿所有时代的结构本身——巴比伦的石砖和今天的玻璃幕墙是同一种轮廓；水泥与琥珀的尾调很诚实——有些高度，不建在神域，而建在孤独上。通天不是惩罚——是选择独自承受最高的寂静。`,vessel:'冷灰蓝直棱柱（摩天楼形），玻璃幕墙竖纹，清冷顶光金属反光。',notes:{top:'杜松 · 柠檬 · 金属调',heart:'雪松 · 鸢尾 · 紫罗兰叶',base:'麝香 · 琥珀 · 水泥调'},x:'49%',y:'63%',depth:1}),
+  Object.freeze({number:'05',en:'Breach',cn:'围城',motion:'breach',file:'sojourn-05-breach.webp',accent:'#a56b3e',opening:'雨，落在两座孤城之间没有交汇的墙。',narrativeHtml:`<em>雨，落在两座孤城之间没有交汇的墙。</em><br><br>围城不是石头砌的——是沉默砌的。每一句咽回去的话、每一次打了又删的字，都是一块砖。你们成了两座相邻的孤城——近到能听见彼此关灯，远到谁也不肯先敲门。但雨不敲门——它直接翻墙。Breach 的前调焚香与榄香是两座城同时升起的烟，在低空缠绕到分不出彼此；中调玫瑰与没药是同一场雨落在两座城的瓦片上——雨没有立场，它同时打湿你的信和他的电话；尾调的乳香与安息香，是雨停之后第一扇被推开的门——门后的人发现对方也站在门口。这个时代给了我们一万种不接触的理由，但雨不经过这些——它直接落在你的皮肤上，也落在他的皮肤上。你身上的冷就是他的冷，他肩上的水痕就是你的水痕。围城不是被推倒的——是被同一滴雨穿透的。人一生会和八万人擦肩，但只有一起淋过雨的人，才算真的遇见了。`,vessel:'暖褐玻璃，瓶身一道细金裂纹透微光，似烟似墨。',notes:{top:'焚香 · 榄香 · 佛手柑',heart:'玫瑰 · 没药 · 广藿香',base:'乳香 · 檀木 · 安息香'},x:'61%',y:'49%',depth:1.07}),
+  Object.freeze({number:'06',en:'Adieu',cn:'再别',motion:'adieu',file:'sojourn-06-adieu.webp',accent:'#b58c55',opening:'雨，落在只剩一人的月台。',narrativeHtml:`<em>雨，落在只剩一人的月台。</em><br><br>也许这一次就是最后一次了。你不会知道——他也不知道。Adieu 的佛手柑与红茶前调像火车站凌晨的冷空气——两个人站在月台上，谁也不敢先问「还会再见吗」；鸢尾与纸莎草的中调是一封写不到尽头的信——告别的话写了又划掉，因为没有一个词能装下永远不见的重量；雪松与麝香的尾调是火车开走之后——站台空了，铁轨延伸到很远很远的地方，空气里最后的震动在问：这是我们在这个世界上，一起淋过的最后一场雨吗？人生中的大多数离别都不是戏剧性的——只是一个人上了车，另一个人没有回头。但 Adieu 替你说出了那句咽回去的话：如果这是最后一场雨——让我记住你身上的温度。`,vessel:'淡茶色透明瓶，夹泛黄纸莎草（车票／信纸），字迹被雨晕开。',notes:{top:'佛手柑 · 红茶 · 柠檬',heart:'鸢尾 · 纸莎草 · 紫罗兰',base:'雪松 · 香草 · 麝香'},x:'72%',y:'32%',depth:.93}),
+  Object.freeze({number:'07',en:'Iris',cn:'瞳孔',motion:'iris',file:'sojourn-07-iris.webp',accent:'#705985',opening:'雨，落在瞳孔最深的那一层颜色。',narrativeHtml:`<em>雨，落在瞳孔最深的那一层颜色。</em><br><br>瞳孔不是一面镜子——它是一盏灯。你心里想看见什么颜色，你的瞳孔就会把世界折射成什么颜色。Iris 的胡萝卜籽与醛香前调像黎明第一道光穿过瞳孔——不是光找到了眼睛，是眼睛选择了光；鸢尾与含羞草的中调是你注视世界的滤镜——你带着爱意看，世界就偏粉；你带着寂静看，世界就偏蓝；而琥珀种子的尾调——是闭上眼之后，留在视网膜上的残像。残像从来不会骗人——那是瞳孔被雨水冲刷之后，你内心真正想要的颜色。`,vessel:'深紫玻璃，虹膜同心圆纹理＋金色瞳仁，细光从瞳仁射出。',notes:{top:'胡萝卜籽 · 醛香 · 柑橘',heart:'鸢尾 · 含羞草 · 紫罗兰',base:'麝香 · 檀木 · 琥珀种子'},x:'84%',y:'27%',depth:1.02}),
+  Object.freeze({number:'08',en:'Sun&Moon',cn:'日月煎',motion:'sun-moon',file:'sojourn-08-sun-and-moon.webp',accent:'#c3953e',opening:'雨，落在日月流转的火焰。',narrativeHtml:`<em>雨，落在日月流转的火焰。</em><br><br>时间不是河流——是慢火。日出和月升被你同时放在一个容器里，用最小的火慢慢熬到分不清哪些是光芒、哪些是暗影。Sun&Moon 的当归在根部回甘，像一段走了很久才理解的路；没药的沉静中调如深夜独坐——不是为了等什么，只是为了被时间经过；安息香的尾调把所有煎熬过的日夜封存成一个圆。当雨落下来——落在炉火上，落在盖子上的水汽里——你才明白：煎熬不是惩罚，是淬炼。每一滴雨都在让你的火焰烧得更清晰。`,vessel:'半金半黑渐变（上金下黑日月同辉），细纸莎草纹理。',notes:{top:'当归 · 苦橙叶 · 佛手柑',heart:'没药 · 纸莎草 · 沉香',base:'安息香 · 檀木 · 琥珀'},x:'90%',y:'49%',depth:.86})
+]);
 
-const collectorProduct = {
-  en: "The Fable I Tell Myself",
-  cn: "我故臆想",
-  kicker: "典藏终点 · 被时间重写的故事",
-  file: "sojourn-collector-the-fable-i-tell-myself.png",
-  accent: "#b88435",
-  story: "我们一路讲述自己，也被这些讲述塑造成今日的模样。走到雨路尽头，才发现所谓故我，不过是被时间反复改写、仍愿意相信的一则寓言。",
-  art: "深棕黑厚玻璃像一本合上的旧书，金色书脊线贯穿瓶身；陈旧琥珀金液体如被时间重写的故事。瓶盖上方的曲折青铜飘带，将被反复讲述的自我寓言具象化。",
-  notes: {
-    top: "当归 · 没药 · 粉红胡椒",
-    heart: "鸢尾 · 紫罗兰 · 纸莎草",
-    base: "檀木 · 香草 · 安息香"
-  },
-  inscription: "我所相信的自己，也许只是一路讲给自己的故事。"
-};
+const COLLECTOR = Object.freeze({number:'典藏',en:'The Fable I Tell Myself',cn:'我故臆想',motion:'collector',file:'sojourn-collector-the-fable-i-tell-myself.webp',accent:'#b88435',opening:'记忆从不负责记录——它负责重新安排。',narrativeHtml:`记忆从不负责记录——它负责<em>重新安排</em>。不是你回到了某个过去的时刻，是你带着现在全部的重量，把那个时刻<em>重写了一遍</em>。我故臆想取的正是这种精致的再造：一件从未发生的事、一句从未说出口的话、一个从未存在过的夜晚——但在你的叙述里，它们比真实还要<em>不可动摇</em>。它是关于「讲述」的香气——你如何讲述自己，你便如何成为自己。`,vessel:'深棕黑玻璃如合上的旧书，金书脊线贯穿，陈旧琥珀金液体。',notes:{top:'当归·没药·粉红胡椒',heart:'鸢尾·紫罗兰·纸莎草',base:'檀木·香草·安息香'}});
+const TOUR_TIMING = Object.freeze({ settle: 800, dwell: 5400, travel: 1100 });
+const ROUTE_STOPS = Object.freeze([0,.145,.285,.425,.565,.705,.845,1]);
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion=motionQuery.matches;
+motionQuery.addEventListener('change',event=>{reducedMotion=event.matches});
+const bottlePath = file => `../../images/sojourn/${file}`;
 
-const body = document.body;
-if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-window.scrollTo(0, 0);
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const bottlePath = (file) => `../../images/sojourn/${file}`;
-const journeyBottle = document.getElementById("journeyBottle");
-const journeyWrap = document.querySelector(".journey-bottle-wrap");
-const journeyKicker = document.getElementById("journeyKicker");
-const journeyTitle = document.getElementById("journeyTitle");
-const journeyText = document.getElementById("journeyText");
-const journeyIndex = document.getElementById("journeyIndex");
-const journeyNumber = document.getElementById("journeyNumber");
-const journeyProgress = document.getElementById("journeyProgress");
-const focusPanel = document.getElementById("focusPanel");
-const archiveStation = document.getElementById("archiveStation");
-let journeyTimers = [];
-let focusIndex = 0;
-let previousFocus = null;
-let focusKind = "product";
-let silkController = null;
-const visitedStations = new Set();
-const routeStops = [0, 0.145, 0.285, 0.425, 0.565, 0.705, 0.845, 1];
-
-const motionLayers = {
-  blur: `
-    <i class="motion-fog motion-fog--a"></i>
-    <i class="motion-fog motion-fog--b"></i>
-    <i class="motion-focus-ring"></i>`,
-  conflicts: `
-    <i class="motion-thread motion-thread--left"></i>
-    <i class="motion-thread motion-thread--right"></i>
-    <b class="motion-knot"><i></i></b>`,
-  flirt: `
-    <svg class="motion-svg motion-flirt" viewBox="0 0 240 360">
-      <path class="flirt-petal flirt-petal--a" pathLength="100" d="M112 288 C28 231 37 120 116 72 C197 119 199 225 112 288"></path>
-      <path class="flirt-petal flirt-petal--b" pathLength="100" d="M113 286 C57 226 69 155 118 112 C170 158 166 232 113 286"></path>
-      <circle class="flirt-bead" r="3"><animateMotion dur="8s" repeatCount="indefinite" path="M112 288 C28 231 37 120 116 72 C197 119 199 225 112 288"></animateMotion></circle>
-    </svg>`,
-  babel: `
-    <i class="babel-rain babel-rain--1"></i><i class="babel-rain babel-rain--2"></i>
-    <i class="babel-rain babel-rain--3"></i><i class="babel-rain babel-rain--4"></i>
-    <i class="babel-rain babel-rain--5"></i><i class="babel-horizon"></i>`,
-  breach: `
-    <svg class="motion-svg motion-breach" viewBox="0 0 240 360">
-      <path class="breach-shadow" d="M129 38 L119 91 L128 133 L113 177 L122 222 L106 270 L113 330"></path>
-      <path class="breach-light" pathLength="100" d="M129 38 L119 91 L128 133 L113 177 L122 222 L106 270 L113 330"></path>
-    </svg>`,
-  adieu: `
-    <i class="adieu-shadow"></i>
-    <i class="adieu-ticket"><b></b></i>
-    <i class="adieu-ink"></i>`,
-  iris: `
-    <i class="iris-ring iris-ring--outer"></i>
-    <i class="iris-ring iris-ring--middle"></i>
-    <i class="iris-ring iris-ring--inner"></i>
-    <b class="iris-pupil"></b>`,
-  "sun-moon": `
-    <i class="celestial-disc celestial-disc--sun"></i>
-    <i class="celestial-disc celestial-disc--moon"></i>
-    <b class="celestial-corona"></b>`
-};
-
-function createMotionScene(product, compact = false) {
-  const modifier = compact ? " motion-scene--compact" : "";
-  return `<span class="motion-scene motion-scene--${product.motion}${modifier}" data-scene="${product.motion}" aria-hidden="true">${motionLayers[product.motion]}</span>`;
-}
-
-function applyProductMotion(product) {
-  focusPanel.dataset.product = product.motion;
-  document.getElementById("focusMotionScene").innerHTML = createMotionScene(product);
-}
-
-function setAmbientPaused(paused) {
-  body.classList.toggle("ambient-paused", paused);
-  document.querySelectorAll(".journey-route, .overview-route").forEach((route) => {
-    if (paused) route.pauseAnimations?.();
-    else route.unpauseAnimations?.();
-  });
-}
-
-function setMode(mode) {
-  body.dataset.mode = mode;
-  const journeyRoute = document.querySelector(".journey-route");
-  const overviewRoute = document.querySelector(".overview-route");
-  if (mode === "journey") {
-    journeyRoute?.unpauseAnimations?.();
-    overviewRoute?.pauseAnimations?.();
-  } else if (mode === "overview") {
-    journeyRoute?.pauseAnimations?.();
-    overviewRoute?.unpauseAnimations?.();
-  } else {
-    journeyRoute?.pauseAnimations?.();
-    overviewRoute?.pauseAnimations?.();
-  }
-  silkController?.onMode(mode);
-}
-
-function clearJourneyTimers() {
-  journeyTimers.forEach(window.clearTimeout);
-  journeyTimers = [];
-}
-
-function showJourneyStop(index, instant = false) {
-  const product = products[index];
-  const commit = () => {
-    document.documentElement.style.setProperty("--active-accent", product.accent);
-    document.documentElement.style.setProperty("--route-progress", `${((index + 1) / products.length) * 100}`);
-    journeyWrap.dataset.product = product.motion;
-    document.getElementById("journeyMotionScene").innerHTML = createMotionScene(product);
-    journeyBottle.src = bottlePath(product.file);
-    journeyBottle.alt = `${product.en} 香水瓶`;
-    journeyKicker.textContent = product.kicker;
-    journeyTitle.textContent = product.en;
-    journeyText.textContent = product.story;
-    journeyIndex.textContent = String(index + 1).padStart(2, "0");
-    journeyNumber.textContent = String(index + 1).padStart(2, "0");
-    journeyProgress.style.width = `${((index + 1) / products.length) * 100}%`;
-    journeyWrap.classList.remove("is-changing");
+function motionMarkup(product, compact=false){
+  const m={
+    blur:'<i class="motion-fog fog-a"></i><i class="motion-fog fog-b"></i><i class="motion-silk silk-a"></i><i class="motion-silk silk-b"></i><i class="motion-peony peony-a"></i><i class="motion-peony peony-b"></i>',
+    conflicts:'<i class="motion-leather-cord cord-a"></i><i class="motion-leather-cord cord-b"></i><b class="motion-knot"></b><i class="motion-spice-seed seed-a"></i><i class="motion-spice-seed seed-b"></i><i class="motion-spice-seed seed-c"></i>',
+    flirt:'<svg class="motion-saffron-thread" viewBox="0 0 220 300"><path d="M110 252 C35 202 46 92 111 51 C178 93 185 202 110 252"></path><path d="M110 248 C69 199 75 124 112 91 C151 128 151 204 110 248"></path></svg><i class="motion-spice-seed seed-a"></i>',
+    babel:'<i class="motion-glass-rain rain-a"></i><i class="motion-glass-rain rain-b"></i><i class="motion-glass-rain rain-c"></i><i class="motion-glass-rain rain-d"></i><i class="motion-metal-glint"></i>',
+    breach:'<i class="motion-incense smoke-a"></i><i class="motion-incense smoke-b"></i><svg class="motion-gold-breach" viewBox="0 0 220 300"><path d="M121 26 L109 78 L121 117 L103 161 L115 205 L99 268"></path></svg>',
+    adieu:'<i class="motion-ticket"><b></b></i><i class="motion-ink-bloom"></i><i class="motion-tea-steam steam-a"></i><i class="motion-tea-steam steam-b"></i>',
+    iris:'<i class="motion-iris-ring iris-outer"></i><i class="motion-iris-ring iris-middle"></i><i class="motion-iris-ring iris-inner"></i><b class="motion-gold-pupil"></b>',
+    'sun-moon':'<i class="motion-eclipse eclipse-sun"></i><i class="motion-eclipse eclipse-moon"></i><i class="motion-papyrus-grain"></i>'
   };
-  if (instant) return commit();
-  journeyWrap.classList.add("is-changing");
-  window.setTimeout(commit, 250);
+  return `<span class="motion-scene motion-scene--${product.motion}${compact?' is-compact':''}" aria-hidden="true">${m[product.motion]||''}</span>`;
 }
 
-function startJourney() {
-  clearJourneyTimers();
-  window.scrollTo(0, 0);
-  setMode("journey");
-  showJourneyStop(0, true);
-  if (reducedMotion) {
-    journeyTimers.push(window.setTimeout(finishJourney, 1200));
-    return;
-  }
-  products.slice(1).forEach((_, offset) => {
-    journeyTimers.push(window.setTimeout(() => showJourneyStop(offset + 1), 1250 * (offset + 1)));
-  });
-  journeyTimers.push(window.setTimeout(finishJourney, 1250 * products.length + 550));
+function renderStations(){
+  const root=document.getElementById('stations'); root.innerHTML='';
+  PRODUCTS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='station';b.dataset.product=p.motion;b.style.cssText=`--x:${p.x};--y:${p.y};--depth:${p.depth};--accent:${p.accent}`;b.setAttribute('role','listitem');b.setAttribute('aria-label',`查看 ${p.cn}，${p.en}`);b.innerHTML=`${motionMarkup(p,true)}<img src="${bottlePath(p.file)}" alt="${p.cn} 香水瓶"><span class="station-label"><b>${p.number} · ${p.en}</b><small>${p.cn}</small></span>`;b.addEventListener('click',()=>focusProduct(i));root.appendChild(b)});
 }
+function renderChapter(index){const p=PRODUCTS[index];document.documentElement.style.setProperty('--active-accent',p.accent);document.getElementById('chapterNumber').textContent=p.number;document.getElementById('chapterEnglish').textContent=p.en;document.getElementById('chapterChinese').textContent=p.cn;document.getElementById('chapterOpening').textContent=p.opening;document.getElementById('chapterTop').textContent=p.notes.top;document.getElementById('chapterHeart').textContent=p.notes.heart;document.getElementById('chapterBase').textContent=p.notes.base;document.querySelectorAll('.station').forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-current',i===index?'true':'false')});document.body.dataset.activeStation=String(index+1)}
+function renderAfterimages(visited,current,complete=false){const root=document.getElementById('stationTraces');root.innerHTML='';visited.forEach(i=>{if(i===current&&!complete)return;const p=PRODUCTS[i];const t=document.createElement('i');t.className=`station-trace trace-${p.motion}`;t.style.cssText=`--x:${p.x};--y:${p.y};--accent:${p.accent}`;t.innerHTML=`<b>${p.number}</b>`;root.appendChild(t)})}
 
-function finishJourney() {
-  clearJourneyTimers();
-  document.activeElement?.blur();
-  setMode("overview");
-  requestAnimationFrame(() => {
-    window.scrollTo(0, 0);
-    document.getElementById("routeHandle")?.focus({ preventScroll: true });
-  });
-  window.setTimeout(() => window.scrollTo(0, 0), 80);
-}
+let routeLength=0;
+function setRouteProgress(progress){const path=document.getElementById('routeWetProgress'),route=document.getElementById('autoRoute'),drop=document.getElementById('routeDrop'),stage=document.querySelector('.route-stage');if(!routeLength)routeLength=path.getTotalLength();const value=Math.max(0,Math.min(1,progress));path.style.strokeDashoffset=String(100-value*100);const point=path.getPointAtLength(routeLength*value),ctm=route.getScreenCTM();if(!ctm)return;const screen=new DOMPoint(point.x,point.y).matrixTransform(ctm),rect=stage.getBoundingClientRect(),x=screen.x-rect.left,y=screen.y-rect.top;drop.style.left=`${x}px`;drop.style.top=`${y}px`;stage.style.setProperty('--reveal-x',`${x}px`);stage.style.setProperty('--reveal-y',`${y}px`)}
 
-function renderFocus(product, { count, isCollector = false } = {}) {
-  if (focusPanel.hidden) previousFocus = document.activeElement;
-  focusKind = isCollector ? "collector" : "product";
-  focusPanel.classList.toggle("is-collector", isCollector);
-  focusPanel.dataset.product = isCollector ? "collector" : product.motion;
-  document.documentElement.style.setProperty("--active-accent", product.accent);
-  const bottle = document.getElementById("focusBottle");
-  bottle.src = bottlePath(product.file);
-  bottle.alt = `${product.cn || product.en} 香水瓶`;
-  document.getElementById("focusCount").textContent = count;
-  document.getElementById("focusKicker").textContent = product.kicker;
-  document.getElementById("focusTitle").textContent = product.en;
-  document.getElementById("focusChinese").textContent = product.cn;
-  document.getElementById("focusStory").textContent = product.story;
-  document.getElementById("focusArtText").textContent = product.art;
-  document.getElementById("focusTop").textContent = product.notes.top;
-  document.getElementById("focusHeart").textContent = product.notes.heart;
-  document.getElementById("focusBase").textContent = product.notes.base;
-  document.getElementById("focusNote").textContent = product.inscription;
-  document.getElementById("focusMotionScene").innerHTML = isCollector ? "" : createMotionScene(product);
-  focusPanel.hidden = false;
-  body.classList.add("focus-open");
-  requestAnimationFrame(() => {
-    focusPanel.classList.add("is-visible");
-    document.getElementById("focusClose").focus();
-  });
-}
+let controller,focusIndex=0,focusKind='product',previousFocus=null;
+function renderFocus(p,count,isCollector=false){previousFocus=document.activeElement;focusKind=isCollector?'collector':'product';const panel=document.getElementById('focusPanel');panel.classList.toggle('is-collector',isCollector);panel.dataset.product=p.motion;document.getElementById('focusCount').textContent=count;document.getElementById('focusKicker').textContent=isCollector?'COLLECTOR’S EDITION · 驻足苦旅终章':`SOJOURN · STATION ${p.number}`;document.getElementById('focusTitle').textContent=p.en;document.getElementById('focusChinese').textContent=p.cn;document.getElementById('focusStory').innerHTML=p.narrativeHtml;document.getElementById('focusTop').textContent=p.notes.top;document.getElementById('focusHeart').textContent=p.notes.heart;document.getElementById('focusBase').textContent=p.notes.base;document.getElementById('focusArtText').textContent=p.vessel;document.getElementById('focusMotionScene').innerHTML=isCollector?'':motionMarkup(p);const img=document.getElementById('focusBottle');img.src=bottlePath(p.file);img.alt=`${p.cn} 香水瓶`;panel.hidden=false;requestAnimationFrame(()=>{panel.classList.add('is-visible');document.getElementById('focusClose').focus()})}
+function focusProduct(index){focusIndex=(index+PRODUCTS.length)%PRODUCTS.length;controller?.openFocus(focusIndex);renderFocus(PRODUCTS[focusIndex],`${PRODUCTS[focusIndex].number} / 08`)}
+function focusCollector(){controller?.openFocus(-1);renderFocus(COLLECTOR,'COLLECTOR’S EDITION',true)}
+function resetFocus(){const panel=document.getElementById('focusPanel');panel.classList.remove('is-visible');setTimeout(()=>{panel.hidden=true;controller?.closeFocus();previousFocus?.focus({preventScroll:true})},reducedMotion?0:420)}
 
-function focusProduct(index) {
-  focusIndex = (index + products.length) % products.length;
-  renderFocus(products[focusIndex], {
-    count: `${String(focusIndex + 1).padStart(2, "0")} / 08`
-  });
-}
-
-function focusCollector() {
-  renderFocus(collectorProduct, { count: "COLLECTOR'S EDITION", isCollector: true });
-}
-
-function resetFocus() {
-  focusPanel.classList.remove("is-visible");
-  window.setTimeout(() => {
-    focusPanel.hidden = true;
-    body.classList.remove("focus-open");
-    previousFocus?.focus({ preventScroll: true });
-  }, reducedMotion ? 0 : 650);
-}
-
-function buildStations() {
-  const stationRoot = document.getElementById("stations");
-  products.forEach((product, index) => {
-    const station = document.createElement("button");
-    station.type = "button";
-    station.className = "station";
-    station.dataset.product = product.motion;
-    station.setAttribute("role", "listitem");
-    station.setAttribute("aria-label", `查看 ${product.en}，${product.cn}`);
-    station.style.cssText = `--x:${product.x};--y:${product.y};--mx:${product.mx};--my:${product.my};--depth:${product.depth};--delay:${index * .09}s`;
-    station.innerHTML = `${createMotionScene(product, true)}<img src="${bottlePath(product.file)}" alt=""><span class="station-label"><b>${String(index + 1).padStart(2, "0")} · ${product.en}</b><span>${product.cn}</span></span>`;
-    station.addEventListener("pointerenter", () => {
-      if (body.dataset.mode === "overview" && !silkController?.dragging) snapToStation(index, { markVisited: false });
-    });
-    station.addEventListener("focus", () => {
-      if (body.dataset.mode === "overview") snapToStation(index, { markVisited: false });
-    });
-    station.addEventListener("click", () => {
-      activateStation(index, { markVisited: true });
-      focusProduct(index);
-    });
-    station.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        focusProduct(index);
-      }
-    });
-    stationRoot.appendChild(station);
-  });
-}
-
-function nearestStop(progress) {
-  return routeStops.reduce((best, stop, index) => (
-    Math.abs(stop - progress) < Math.abs(routeStops[best] - progress) ? index : best
-  ), 0);
-}
-
-function refreshRouteSamples() {
-  if (!silkController) return;
-  const { guide, svg } = silkController;
-  const length = guide.getTotalLength();
-  const ctm = svg.getScreenCTM();
-  if (!ctm) return;
-  silkController.length = length;
-  silkController.samples = Array.from({ length: 97 }, (_, index) => {
-    const progress = index / 96;
-    const point = guide.getPointAtLength(length * progress);
-    const screen = new DOMPoint(point.x, point.y).matrixTransform(ctm);
-    return { x: point.x, y: point.y, screenX: screen.x, screenY: screen.y, progress };
-  });
-}
-
-function projectPointerToRoute(clientX, clientY) {
-  if (!silkController?.samples.length) return { progress: 0, point: { x: 0, y: 0 }, local: { x: 0, y: 0 } };
-  let nearest = silkController.samples[0];
-  let nearestDistance = Infinity;
-  silkController.samples.forEach((sample) => {
-    const dx = sample.screenX - clientX;
-    const dy = sample.screenY - clientY;
-    const distance = dx * dx + dy * dy;
-    if (distance < nearestDistance) {
-      nearest = sample;
-      nearestDistance = distance;
+class AutoTourController{
+  constructor(){this.index=0;this.phase='settle';this.visited=new Set([0]);this.timer=0;this.raf=0;this.deadline=0;this.remaining=TOUR_TIMING.dwell;this.userPaused=false;this.phaseBeforeFocus='dwell'}
+  destroyTimer(){clearTimeout(this.timer);this.timer=0;cancelAnimationFrame(this.raf);this.raf=0}
+  updateStatus(text){document.getElementById('tourStatus').textContent=text;document.body.dataset.tourPhase=this.phase}
+  show(index){this.index=index;this.visited.add(index);renderChapter(index);
+    if(!reducedMotion){
+      const drop=document.getElementById('routeDrop');
+      drop.animate([{scale:'1.22 .75'},{scale:'.95 1.08',offset:.38},{scale:'1'}],{duration:610,easing:'ease-out'});
+      document.querySelectorAll('#stationChapter > *').forEach((el,i)=>el.animate(
+        [{translate:'-8px 0',opacity:.15},{translate:'0 0',opacity:1}],
+        {duration:680,delay:65*i,easing:'cubic-bezier(.17,.71,.2,1)',fill:'backwards'}));
     }
-  });
-  const inverse = silkController.svg.getScreenCTM()?.inverse();
-  const local = inverse
-    ? new DOMPoint(clientX, clientY).matrixTransform(inverse)
-    : { x: nearest.x, y: nearest.y };
-  return { progress: nearest.progress, point: nearest, local };
+    setRouteProgress(ROUTE_STOPS[index]);renderAfterimages(this.visited,index,this.phase==='complete');this.updateStatus(index===7&&this.phase==='complete'?'八次驻足，已经写成一条雨路':`雨滴正在第${index+1}站驻足`)}
+  schedule(ms=this.remaining){this.destroyTimer();this.remaining=ms;this.deadline=performance.now()+ms;this.timer=setTimeout(()=>this.travelNext(),ms)}
+  start({reset=false}={}){this.destroyTimer();if(reset){this.index=0;this.visited=new Set([0]);this.userPaused=false;this.remaining=TOUR_TIMING.dwell;document.body.classList.remove('tour-complete')}this.phase='dwell';this.show(this.index);this.schedule(TOUR_TIMING.dwell);this.syncToggle()}
+  pause(reason='user'){if(this.phase==='complete'||this.phase==='focus')return;if(this.phase==='dwell')this.remaining=Math.max(0,this.deadline-performance.now());this.destroyTimer();this.phase='paused';if(reason==='user')this.userPaused=true;this.updateStatus(`旅程停在第${this.index+1}站`);this.syncToggle()}
+  resume(){if(this.phase!=='paused')return;this.userPaused=false;this.phase='dwell';this.updateStatus(`雨滴正在第${this.index+1}站驻足`);this.schedule(this.remaining||TOUR_TIMING.dwell);this.syncToggle()}
+  travelNext(){if(this.index>=7)return this.complete();this.destroyTimer();const from=ROUTE_STOPS[this.index],to=ROUTE_STOPS[this.index+1],started=performance.now();this.phase='travel';this.updateStatus(`雨滴正前往第${this.index+2}站`);const frame=now=>{const t=reducedMotion?1:Math.min(1,(now-started)/TOUR_TIMING.travel),e=t*t*(3-2*t);setRouteProgress(from+(to-from)*e);if(t<1)this.raf=requestAnimationFrame(frame);else{this.index+=1;this.phase='dwell';this.remaining=TOUR_TIMING.dwell;this.show(this.index);this.schedule()}};this.raf=requestAnimationFrame(frame)}
+  complete(){this.destroyTimer();this.index=7;this.phase='complete';this.visited.add(7);document.body.classList.add('tour-complete');this.show(7);renderAfterimages(this.visited,7,true);this.syncToggle()}
+  openFocus(){this.phaseBeforeFocus=this.phase;if(this.phase==='dwell')this.remaining=Math.max(0,this.deadline-performance.now());this.destroyTimer();this.phase='focus';document.body.dataset.tourPhase='focus'}
+  closeFocus(){if(this.phase!=='focus')return;if(this.phaseBeforeFocus==='complete')return this.complete();if(this.userPaused||this.phaseBeforeFocus==='paused'){this.phase='paused';this.syncToggle();return}this.phase='dwell';this.schedule(this.remaining||TOUR_TIMING.dwell);this.syncToggle()}
+  syncToggle(){const b=document.getElementById('tourToggle'),paused=this.phase==='paused';b.textContent=paused?'继续旅程':'暂停旅程';b.setAttribute('aria-pressed',paused?'true':'false');b.disabled=this.phase==='complete'}
 }
 
-function updateCartography(point, activeIndex) {
-  const map = document.getElementById("routeCartography");
-  if (!map || !point) return;
-  map.style.setProperty("--reveal-x", `${(point.x / 1200 * 100).toFixed(2)}%`);
-  map.style.setProperty("--reveal-y", `${(point.y / 760 * 100).toFixed(2)}%`);
-  map.dataset.activeStation = String(activeIndex + 1);
-  map.querySelectorAll("[data-map-station]").forEach((stamp, index) => {
-    stamp.classList.toggle("is-active", index === activeIndex);
-    stamp.classList.toggle("is-visited", visitedStations.has(index));
-  });
-}
-function activateStation(index, { markVisited = false } = {}) {
-  if (!silkController) return;
-  const safeIndex = Math.max(0, Math.min(products.length - 1, index));
-  const product = products[safeIndex];
-  silkController.activeIndex = safeIndex;
-  body.dataset.activeStation = String(safeIndex + 1);
-  document.querySelectorAll(".station").forEach((station, stationIndex) => {
-    station.classList.toggle("is-active", stationIndex === safeIndex);
-    station.setAttribute("aria-current", stationIndex === safeIndex ? "true" : "false");
-  });
-  document.documentElement.style.setProperty("--active-accent", product.accent);
-  silkController.handle.setAttribute("aria-valuenow", String(safeIndex + 1));
-  silkController.handle.setAttribute("aria-valuetext", `${product.kicker}，${product.en}，${product.cn}`);
-  silkController.previewNumber.textContent = `${String(safeIndex + 1).padStart(2, "0")} / 08`;
-  silkController.previewTitle.textContent = product.en;
-  silkController.previewChinese.textContent = product.cn;
-  if (markVisited) visitedStations.add(safeIndex);
-  document.querySelectorAll(".station").forEach((station, stationIndex) => {
-    station.classList.toggle("is-visited", visitedStations.has(stationIndex));
-  });
-  if (visitedStations.size === products.length) {
-    silkController.stage.classList.add("route-complete");
-    archiveStation.classList.add("is-unlocked");
-    archiveStation.setAttribute("aria-disabled", "false");
-    archiveStation.setAttribute("aria-label", "典藏终点已显现，查看我故臆想");
-    document.getElementById("archiveStatus").textContent = "典藏终点 · 我故臆想";
-    silkController.hint.innerHTML = "<span aria-hidden=\"true\">✦</span> 八次驻足，已经缝成一条属于你的雨路";
-  } else {
-    silkController.hint.innerHTML = `<span aria-hidden="true">↔</span> ${product.kicker} · 松开雨滴即可驻足`;
-  }
-  if (silkController.length > 0) {
-    const mapPoint = silkController.guide.getPointAtLength(silkController.length * silkController.progress);
-    updateCartography(mapPoint, safeIndex);
-  }
-}
-
-function setRouteProgress(progress, { rawPointer = null, markVisited = false } = {}) {
-  if (!silkController) return;
-  const value = Math.max(0, Math.min(1, progress));
-  silkController.progress = value;
-  silkController.handleShell.classList.toggle("is-near-end", value > .78);
-  silkController.wet.style.strokeDashoffset = String(100 - value * 100);
-  silkController.stage.style.setProperty("--route-progress", String(value));
-  const point = silkController.guide.getPointAtLength(silkController.length * value);
-  updateCartography(point, silkController.activeIndex);
-  const ctm = silkController.svg.getScreenCTM();
-  if (ctm) {
-    const screen = new DOMPoint(point.x, point.y).matrixTransform(ctm);
-    const rect = silkController.stage.getBoundingClientRect();
-    let x = screen.x;
-    let y = screen.y;
-    if (rawPointer && !reducedMotion) {
-      const dx = rawPointer.clientX - screen.x;
-      const dy = rawPointer.clientY - screen.y;
-      const distance = Math.hypot(dx, dy) || 1;
-      const pull = Math.min(56, distance);
-      x += dx / distance * pull;
-      y += dy / distance * pull;
-    }
-    silkController.handleShell.style.left = `${x - rect.left}px`;
-    silkController.handleShell.style.top = `${y - rect.top}px`;
-  }
-  activateStation(nearestStop(value), { markVisited });
-}
-
-function renderSilkTension(clientX, clientY) {
-  if (!silkController || reducedMotion) return;
-  const projection = projectPointerToRoute(clientX, clientY);
-  const routePoint = projection.point;
-  let pullX = projection.local.x - routePoint.x;
-  let pullY = projection.local.y - routePoint.y;
-  const pullLength = Math.hypot(pullX, pullY) || 1;
-  const limit = Math.min(78, pullLength);
-  pullX = pullX / pullLength * limit;
-  pullY = pullY / pullLength * limit;
-
-  const buildPath = (strandOffset, irregularity) => silkController.samples.map((sample, index, samples) => {
-    const distance = Math.abs(sample.progress - projection.progress);
-    const influence = distance < .13 ? Math.pow(Math.cos(distance / .13 * Math.PI / 2), 2) : 0;
-    const previous = samples[Math.max(0, index - 1)];
-    const next = samples[Math.min(samples.length - 1, index + 1)];
-    const tangentX = next.x - previous.x;
-    const tangentY = next.y - previous.y;
-    const tangentLength = Math.hypot(tangentX, tangentY) || 1;
-    const normalX = -tangentY / tangentLength;
-    const normalY = tangentX / tangentLength;
-    const fiber = strandOffset + Math.sin(index * 1.73) * irregularity;
-    const x = sample.x + pullX * influence + normalX * fiber;
-    const y = sample.y + pullY * influence + normalY * fiber;
-    return `${index ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(" ");
-
-  silkController.strandShadow.setAttribute("d", buildPath(5, 1.2));
-  silkController.strandBody.setAttribute("d", buildPath(0, .8));
-  silkController.strandGlint.setAttribute("d", buildPath(-3, .55));
-  silkController.wet.setAttribute("d", buildPath(0, .35));
-}
-
-function resetSilkTension() {
-  if (!silkController) return;
-  [silkController.strandShadow, silkController.strandBody, silkController.strandGlint, silkController.wet]
-    .forEach((strand) => strand.setAttribute("d", silkController.basePath));
-}
-
-function snapToStation(index, { markVisited = true, userInitiated = false } = {}) {
-  if (!silkController) return;
-  const safeIndex = Math.max(0, Math.min(products.length - 1, index));
-  if (userInitiated) silkController.cancelIdle();
-  silkController.stage.classList.add("is-snapping");
-  resetSilkTension();
-  setRouteProgress(routeStops[safeIndex], { markVisited });
-  window.setTimeout(() => silkController?.stage.classList.remove("is-snapping"), reducedMotion ? 0 : 520);
-}
-
-function createSilkController() {
-  const stage = document.getElementById("silkStage");
-  const svg = document.getElementById("interactiveRoute");
-  const guide = document.getElementById("routeGuide");
-  const handle = document.getElementById("routeHandle");
-  const routeHit = document.getElementById("routeHit");
-  if (!stage || !svg || !guide || !handle || !routeHit) return null;
-
-  const state = {
-    stage,
-    svg,
-    guide,
-    handle,
-    routeHit,
-    wet: document.getElementById("routeWet"),
-    strandShadow: document.getElementById("silkStrandShadow"),
-    strandBody: document.getElementById("silkStrandBody"),
-    strandGlint: document.getElementById("silkStrandGlint"),
-    handleShell: document.getElementById("routeHandleShell"),
-    previewNumber: document.getElementById("routePreviewNumber"),
-    previewTitle: document.getElementById("routePreviewTitle"),
-    previewChinese: document.getElementById("routePreviewChinese"),
-    hint: document.getElementById("routeHint"),
-    basePath: guide.getAttribute("d"),
-    samples: [],
-    length: 0,
-    progress: 0,
-    activeIndex: 0,
-    dragging: false,
-    pointerId: null,
-    idleTimer: 0,
-    userEngaged: false,
-    cancelIdle() {
-      this.userEngaged = true;
-      window.clearTimeout(this.idleTimer);
-      this.stage.classList.remove("is-idle-tour");
-    },
-    scheduleIdle() {
-      window.clearTimeout(this.idleTimer);
-      if (reducedMotion || this.userEngaged || body.dataset.mode !== "overview") return;
-      this.idleTimer = window.setTimeout(() => {
-        if (body.dataset.mode !== "overview" || this.userEngaged) return;
-        this.stage.classList.add("is-idle-tour");
-        const next = Math.min(2, this.activeIndex + 1);
-        snapToStation(next, { markVisited: false });
-        this.idleTimer = window.setTimeout(() => this.stage.classList.remove("is-idle-tour"), 2200);
-      }, 2400);
-    },
-    onMode(mode) {
-      if (mode === "overview") {
-        requestAnimationFrame(() => {
-          refreshRouteSamples();
-          setRouteProgress(this.progress, { markVisited: false });
-          this.scheduleIdle();
-        });
-      } else {
-        window.clearTimeout(this.idleTimer);
-      }
-    }
-  };
-  silkController = state;
-  refreshRouteSamples();
-  activateStation(0, { markVisited: true });
-  setRouteProgress(0, { markVisited: false });
-
-  const beginDrag = (event) => {
-    if (body.dataset.mode !== "overview") return;
-    event.preventDefault();
-    state.cancelIdle();
-    state.dragging = true;
-    state.pointerId = event.pointerId;
-    stage.classList.add("is-dragging");
-    handle.setPointerCapture?.(event.pointerId);
-    const projection = projectPointerToRoute(event.clientX, event.clientY);
-    setRouteProgress(projection.progress, { rawPointer: event, markVisited: true });
-    renderSilkTension(event.clientX, event.clientY);
-  };
-  const moveDrag = (event) => {
-    if (!state.dragging || event.pointerId !== state.pointerId) return;
-    event.preventDefault();
-    const projection = projectPointerToRoute(event.clientX, event.clientY);
-    setRouteProgress(projection.progress, { rawPointer: event, markVisited: true });
-    renderSilkTension(event.clientX, event.clientY);
-  };
-  const endDrag = (event) => {
-    if (!state.dragging || event.pointerId !== state.pointerId) return;
-    state.dragging = false;
-    state.pointerId = null;
-    stage.classList.remove("is-dragging");
-    handle.releasePointerCapture?.(event.pointerId);
-    snapToStation(nearestStop(state.progress), { markVisited: true });
-  };
-
-  handle.addEventListener("pointerdown", beginDrag);
-  routeHit.addEventListener("pointerdown", beginDrag);
-  window.addEventListener("pointermove", moveDrag, { passive: false });
-  window.addEventListener("pointerup", endDrag);
-  window.addEventListener("pointercancel", endDrag);
-  handle.addEventListener("keydown", (event) => {
-    const keyMap = {
-      ArrowRight: Math.min(products.length - 1, state.activeIndex + 1),
-      ArrowDown: Math.min(products.length - 1, state.activeIndex + 1),
-      ArrowLeft: Math.max(0, state.activeIndex - 1),
-      ArrowUp: Math.max(0, state.activeIndex - 1),
-      Home: 0,
-      End: products.length - 1
-    };
-    if (event.key in keyMap) {
-      event.preventDefault();
-      snapToStation(keyMap[event.key], { markVisited: true, userInitiated: true });
-    }
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      state.cancelIdle();
-      focusProduct(state.activeIndex);
-    }
-  });
-  archiveStation.addEventListener("click", () => {
-    state.cancelIdle();
-    focusCollector();
-  });
-  document.getElementById("archiveBottle").addEventListener("error", () => {
-    archiveStation.classList.add("is-image-missing");
-  });
-  document.getElementById("focusBottle").addEventListener("error", () => {
-    focusPanel.classList.add("is-image-missing");
-  });
-  document.getElementById("focusBottle").addEventListener("load", () => {
-    focusPanel.classList.remove("is-image-missing");
-  });
-  window.addEventListener("resize", () => {
-    refreshRouteSamples();
-    setRouteProgress(state.progress, { markVisited: false });
-  });
-  return state;
-}
-
-document.getElementById("enterJourney").addEventListener("click", startJourney);
-document.getElementById("skipJourney").addEventListener("click", finishJourney);
-document.getElementById("replayJourney").addEventListener("click", startJourney);
-document.getElementById("focusClose").addEventListener("click", resetFocus);
-function stepFocusedProduct(delta) {
-  if (focusKind === "product") focusProduct(focusIndex + delta);
-}
-
-document.getElementById("focusPrev").addEventListener("click", () => stepFocusedProduct(-1));
-document.getElementById("focusNext").addEventListener("click", () => stepFocusedProduct(1));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !focusPanel.hidden) resetFocus();
-  if (focusPanel.hidden) return;
-  if (focusKind === "collector") return;
-  if (event.key === "ArrowLeft") focusProduct(focusIndex - 1);
-  if (event.key === "ArrowRight") focusProduct(focusIndex + 1);
-});
-document.addEventListener("visibilitychange", () => setAmbientPaused(document.hidden));
-
-buildStations();
-createSilkController();
-
-if (reducedMotion) {
-  setMode("overview");
-} else {
-  setMode("intro");
-}
+function init(){renderStations();controller=new AutoTourController();renderChapter(0);requestAnimationFrame(()=>{setRouteProgress(0);controller.timer=setTimeout(()=>controller.start(),TOUR_TIMING.settle)});document.getElementById('tourToggle').addEventListener('click',()=>controller.phase==='paused'?controller.resume():controller.pause());document.getElementById('tourReplay').addEventListener('click',()=>controller.start({reset:true}));document.getElementById('collectorStation').addEventListener('click',focusCollector);document.getElementById('focusClose').addEventListener('click',resetFocus);document.getElementById('focusPrev').addEventListener('click',()=>{if(focusKind==='product')focusProduct(focusIndex-1)});document.getElementById('focusNext').addEventListener('click',()=>{if(focusKind==='product')focusProduct(focusIndex+1)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('focusPanel').hidden)resetFocus()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&controller.phase==='dwell')controller.pause('visibility');else if(!document.hidden&&controller.phase==='paused'&&!controller.userPaused)controller.resume()});addEventListener('resize',()=>setRouteProgress(ROUTE_STOPS[controller.index]));document.querySelectorAll('#focusBottle,#collectorBottle,.station img').forEach(img=>img.addEventListener('error',()=>img.closest('button,.focus-art')?.classList.add('is-image-missing')));window.__sojourn={controller,PRODUCTS,COLLECTOR,setStation(i){controller.destroyTimer();controller.phase='paused';controller.index=i;controller.visited.add(i);controller.show(i);controller.syncToggle()},complete(){controller.complete()},focusProduct,focusCollector,resetFocus}}
+init();

@@ -1,0 +1,28 @@
+/* Small reading and image controls, shared by the existing fragrance pages. */
+.pf-reading-enhanced .top-nav::after{content:'';position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--gold-d);transform:scaleX(var(--pf-progress,0));transform-origin:left;pointer-events:none}
+body.pf-reading-enhanced .scent-chapters{position:sticky;top:var(--pf-nav-height,82px);z-index:120;background:#f7f1e6f2;backdrop-filter:blur(12px);padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--journal-rule)}
+body.pf-reading-enhanced .scent-chapters a[aria-current=location]{color:var(--gold-d);border-bottom-color:var(--gold-d)}
+body.pf-reading-enhanced :is(#scent-story,#composition,#ingredients-title){scroll-margin-top:calc(var(--pf-nav-height,82px) + 100px)}
+.pf-image-trigger{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;text-align:inherit;color:inherit}
+.pf-image-trigger>img{display:block;width:100%;height:auto}
+body[data-perfume-enriched] .pf-materials>.pf-image-trigger>img{aspect-ratio:3/1;object-fit:cover}
+.pf-zoom-hint{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:30px;height:30px;background:#f7f1e6dc;border:1px solid #73695840;border-radius:50%;color:#564b3b;font:16px/1 Georgia,serif;opacity:.75;transition:opacity .2s ease,transform .2s ease}
+.pf-image-trigger:hover .pf-zoom-hint,.pf-image-trigger:focus-visible .pf-zoom-hint{opacity:1;transform:scale(1.08)}
+.pf-image-trigger:focus-visible{outline:2px solid var(--gold-d);outline-offset:5px}
+.pf-image-dialog{position:fixed;inset:0;width:min(1360px,calc(100vw - 64px));height:calc(100vh - 64px);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid #a99b8455;background:#f7f1e6;color:#2a241a;overflow:hidden}
+.pf-image-dialog::backdrop{background:#201e1bcc;backdrop-filter:blur(8px)}
+.pf-image-head{height:86px;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:16px 32px;border-bottom:1px solid #8e806133}
+.pf-image-head p{font:400 14px/1.7 'Noto Serif SC',serif;max-width:900px}
+.pf-image-head small{font:8px/1.8 Inter,sans-serif;letter-spacing:.14em;color:#887b68}
+.pf-image-dialog button{font:11px/1.6 Inter,'Noto Serif SC',sans-serif;letter-spacing:.06em;background:none;color:#514637;border:0;cursor:pointer;padding:10px 12px}
+.pf-image-dialog button:hover{color:var(--gold-d)}
+.pf-image-dialog button:disabled{opacity:.3;cursor:default}
+.pf-image-dialog button:focus-visible{outline:1px solid #866723;outline-offset:2px}
+.pf-image-head button{white-space:nowrap}.pf-image-head button span{font:24px Georgia,serif;margin-left:14px}
+.pf-image-stage{position:relative;height:calc(100% - 158px);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:#eeeadf;touch-action:none}
+.pf-image-stage img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none}
+.pf-image-stage.is-zoomed{cursor:grab}.pf-image-stage.is-zoomed:active{cursor:grabbing}
+.pf-image-foot{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:8px 32px;border-top:1px solid #8e806133}
+.pf-image-tools{display:flex;align-items:center;gap:8px}.pf-image-tools button{min-width:40px}
+.pf-image-foot [data-count]{font:10px/1.8 Inter,sans-serif;color:#837663;letter-spacing:.13em}
+@media(prefers-reduced-motion:reduce){.pf-zoom-hint{transition:none}body.pf-reading-enhanced{scroll-behavior:auto}html:has(.pf-reading-enhanced){scroll-behavior:auto}}

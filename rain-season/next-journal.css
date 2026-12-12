@@ -1,0 +1,17 @@
+/* Desktop editorial additions; the existing logo and shared typefaces remain authoritative. */
+.next-issue .lead-story{grid-template-columns:1.22fr 1fr;background:#eee9df}
+.next-issue .lead-story>.lead-copy{padding:44px 60px}
+.next-issue .lead-story>div>.scene{height:100%}
+.next-issue .lead-story>div>.scene img{height:660px;object-fit:cover}
+.next-issue .lead-copy h2{font-size:39px}
+.next-issue .lead-copy .en-name{font-size:16px}
+.next-issue .inspiration{padding-top:85px;padding-bottom:85px}
+.next-issue .serial-pair{gap:54px}
+.next-issue .serial-copy h3{margin-top:23px}
+.next-issue .same-month{max-width:1240px;margin:0 auto 55px;padding:25px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.next-issue .same-month span{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.next-issue .same-month a{font-size:13px;border-bottom:1px solid var(--line)}
+.next-issue .issue-pagination{margin-top:10px}
+.october-2026 .lead-story{background:#eee5d8}
+.spring-2026 .lead-story{background:#efe9e2}
+.june-2026 .lead-story{background:#eae9dc}

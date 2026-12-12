@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>草木间 · Between Leaf and Wood — RAIN | 香水之雨</title>
+<style>:root{--bg:#f8efe0;--bg2:#fbf3e4;--ink:#2a241a;--ink2:#5c5750;--ink3:#8a857b;--gold:#b8943e;--gold-l:#d4b660;--gold-d:#8b691e}*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;font-size:16px}body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}a{text-decoration:none}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(248,239,224,.6);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid rgba(184,148,62,.08)}
+.top-nav-brand{display:flex;align-items:center;color:var(--ink);transition:color .4s}.top-nav-brand:hover{color:var(--gold)}
+.nav-logo-svg{flex-shrink:0}
+.top-nav-links{display:flex;gap:2rem;list-style:none}
+.top-nav-links a{color:var(--ink3);font-family:'Inter',sans-serif;font-size:.58rem;letter-spacing:.2em;transition:color .4s;position:relative}
+.top-nav-links a:hover{color:var(--gold)}
+.top-nav-links a::after{content:'';position:absolute;bottom:-5px;left:50%;width:3px;height:3px;border-radius:50%;background:var(--gold);transform:translateX(-50%) scale(0);transition:transform .35s}
+.top-nav-links a:hover::after{transform:translateX(-50%) scale(1)}
+@media(max-width:768px){.top-nav{padding:.9rem 1.2rem}.top-nav-links{display:none}.nav-logo-svg{width:120px;height:29px}}
+/* ══ Hero ══ */
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(6.5rem,14vh,9rem) 1.5rem clamp(6rem,14vh,8rem);background:radial-gradient(58% 44% at 72% 18%,rgba(212,182,96,.1),transparent 62%),radial-gradient(46% 38% at 26% 68%,rgba(184,148,62,.08),transparent 60%),var(--bg)}
+.hero::before{content:'';position:absolute;top:0;left:50%;width:1px;height:clamp(3rem,10vh,6rem);background:linear-gradient(180deg,var(--gold-l),rgba(212,182,96,0));opacity:.65;transform:translateX(-50%)}
+.hero-kicker{display:inline-flex;align-items:center;gap:.9rem;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-d);margin-bottom:clamp(1.6rem,4vh,2.4rem)}
+.hero-kicker::before,.hero-kicker::after{content:'';width:2rem;height:1px;background:var(--gold-l);opacity:.8}
+.hero-cn{font-family:'Noto Serif SC',serif;font-weight:600;font-size:clamp(2.2rem,7vw,3.2rem);letter-spacing:.08em;line-height:1.05;color:var(--ink)}
+.hero-en{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:.05em;color:var(--gold-d);opacity:.72;margin-top:.9rem}
+.hero-gold{width:3rem;height:1px;background:var(--gold);opacity:.7;margin:1.9rem auto 0}
+.hero-rain{font-family:'Noto Serif SC',serif;font-style:italic;font-weight:300;font-size:clamp(.95rem,2vw,1.1rem);letter-spacing:.06em;color:var(--gold);margin-top:1.4rem}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.8rem}
+.hero-tag{font-family:'Inter','Noto Serif SC',sans-serif;font-size:.6rem;font-weight:500;letter-spacing:.08em;color:var(--ink3);padding:.4rem 1rem;border:1px solid rgba(184,148,62,.28);border-radius:999px;background:rgba(248,239,224,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* ══ 香调金字塔 ══ */
+.notes{position:relative;padding:clamp(3rem,6vh,4.5rem) 1.5rem;max-width:860px;margin:0 auto}
+.notes-eyebrow{text-align:center;font-family:'Inter',sans-serif;font-size:.52rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-d);opacity:.7;margin-bottom:1.6rem}
+.pyramid{position:relative;max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.pyramid::before{content:'';position:absolute;left:50%;top:24px;bottom:24px;width:1px;transform:translateX(-50%) scaleY(0);transform-origin:top;background:linear-gradient(to bottom,var(--gold-l),var(--gold) 45%,var(--gold-d));opacity:.3;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+.pyramid.draw-line::before{transform:translateX(-50%) scaleY(1)}
+.nb{position:relative;width:var(--w,70%);padding:1.9rem 2rem 1.6rem;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(248,239,224,.3));backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);border:1px solid rgba(184,148,62,.18);box-shadow:0 16px 40px -22px rgba(139,105,30,.26);opacity:0;transform:translateX(var(--from,0)) translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1),border-color .45s,box-shadow .45s}
+.nb--top{--from:-44px}.nb--heart{--from:0}.nb--base{--from:44px}
+.nb.reveal-note{opacity:1;transform:translateX(0) translateY(0)}
+.nb:hover{transform:translateY(-3px);border-color:rgba(184,148,62,.4);box-shadow:0 24px 50px -24px rgba(139,105,30,.34)}
+.nb--top{--w:58%}.nb--heart{--w:78%}.nb--base{--w:100%}
+.nb-index{position:absolute;top:.9rem;right:1.3rem;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:3rem;line-height:1;color:var(--gold);opacity:.18;transition:opacity .45s,color .45s,transform .45s;user-select:none}
+.nb:hover .nb-index{opacity:.8;color:var(--gold-d);transform:translateY(-2px)}
+.nb-stage{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.6rem}
+.nb-stage .zh{font-family:'Noto Serif SC',serif;font-weight:600;font-size:1.05rem;letter-spacing:.06em;color:var(--ink)}
+.nb-stage .en{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:.72rem;letter-spacing:.16em;color:var(--gold-d);opacity:.75}
+.nb-rule{width:2.4rem;height:1px;background:var(--gold);opacity:.45;margin-bottom:1rem}
+.nb-note{font-family:'Noto Serif SC',serif;font-size:.68rem;line-height:1.9;letter-spacing:.03em;color:var(--ink2)}
+@media(max-width:640px){.pyramid::before{display:none}.nb,.nb--top,.nb--heart,.nb--base{--w:100%!important}.nb-index{font-size:2.4rem}}
+/* ══ 叙事 · 书页注记 ══ */
+.narr{position:relative;max-width:46rem;margin:0 auto;padding:clamp(3rem,7vh,5rem) 2rem clamp(3.5rem,8vh,5.5rem) 5rem}
+.narr::before{content:'\201C';display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:4.5rem;line-height:.5;color:var(--gold-l);opacity:.8;margin-left:-.4rem;margin-bottom:2rem;user-select:none}
+.narr-text{position:relative;font-family:'Noto Serif SC',serif;font-size:.74rem;line-height:2.3;letter-spacing:.02em;color:var(--ink2)}
+.narr-text::before{content:'';position:absolute;top:.5em;bottom:.5em;left:-2.2rem;width:1px;background:linear-gradient(to bottom,transparent,var(--gold) 18%,var(--gold-d) 82%,transparent)}
+.narr-text em{font-style:normal;color:var(--gold-d);background:linear-gradient(to top,rgba(212,182,96,.16),rgba(212,182,96,.16) 42%,transparent 42%);padding:0 .1em}
+.narr-text p{margin:0 0 1.7em}.narr-text p:last-child{margin-bottom:0}
+.narr-text p:first-of-type::first-letter{float:left;font-family:'Cormorant Garamond','Noto Serif SC',Georgia,serif;font-size:3rem;line-height:1;font-weight:500;color:var(--gold);padding:.05em .15em 0 0}
+@media(max-width:560px){.narr{padding:2.5rem 1.2rem 3rem 3rem}.narr-text{font-size:.68rem;line-height:2.2}.narr-text::before{left:-1.4rem}.narr-text p:first-of-type::first-letter{font-size:2.4rem}}
+/* ══ 香料解析（折叠） ══ */
+.chips{max-width:880px;margin:0 auto 2rem;padding:0 1.5rem}
+.chips-label{text-align:center;font-family:'Inter',sans-serif;font-size:.5rem;letter-spacing:.4em;color:var(--gold-d);text-transform:uppercase;margin-bottom:1rem;opacity:.7}
+.chips-toggle{display:block;margin:0 auto 1rem;font-family:'Inter',sans-serif;font-size:.52rem;letter-spacing:.3em;color:var(--gold-d);text-transform:uppercase;background:rgba(255,253,250,.3);border:1px solid rgba(184,148,62,.16);border-radius:100px;padding:.5rem 1.7rem;cursor:pointer;transition:.3s}
+.chips-toggle:hover{border-color:var(--gold);background:rgba(184,148,62,.06)}
+.chips-grid{display:none;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.6rem}
+.chips-grid.open{display:grid}
+.chip{padding:.7rem .9rem;background:rgba(255,253,250,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(184,148,62,.06);border-radius:10px;transition:.25s}
+.chip:hover{border-color:rgba(184,148,62,.16);background:rgba(255,253,250,.45)}
+.chip-name{font-family:'Noto Serif SC',serif;font-size:.56rem;color:var(--ink);font-weight:500;margin-bottom:.15rem}
+.chip-desc{font-family:'Noto Serif SC',serif;font-size:.48rem;color:var(--ink2);line-height:1.8;opacity:.7}
+/* ══ 巡回导航 ══ */
+.snav{max-width:860px;margin:2.5rem auto .5rem;padding:0 1.5rem;text-align:center}
+.snav-label{font-family:'Inter',sans-serif;font-size:.5rem;letter-spacing:.4em;color:var(--gold-d);text-transform:uppercase;margin-bottom:1.1rem;opacity:.7}
+.snav-pn{display:flex;justify-content:center;gap:1.1rem}
+.snav-pn a{font-family:'Noto Serif SC',serif;font-size:.62rem;color:var(--gold);padding:.55rem 1.6rem;border:1px solid rgba(184,148,62,.16);border-radius:100px;background:rgba(255,253,250,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.3s}
+.snav-pn a:hover{background:rgba(184,148,62,.06);border-color:var(--gold);color:var(--gold-d)}
+.ret{text-align:center;margin:1.8rem 0 3rem}
+.ret a{font-family:'Noto Serif SC',serif;font-size:.62rem;color:var(--gold);padding:.55rem 2rem;border:1px solid rgba(184,148,62,.12);border-radius:100px;background:rgba(255,253,250,.3);transition:.3s}
+.ret a:hover{background:rgba(184,148,62,.06);border-color:var(--gold)}
+.rain-c{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12}
+.ft{padding:2rem 1.5rem;text-align:center;border-top:1px solid rgba(184,148,62,.04)}
+.ft-text{font-size:.48rem;color:var(--ink3);opacity:.25;letter-spacing:.05em}
+/* ══ 典藏深色 Hero ══ */
+.hero.collection{background:radial-gradient(58% 44% at 72% 18%,rgba(212,182,96,.14),transparent 62%),linear-gradient(168deg,#2e271a,#241d11 46%,#181207)}
+.hero.collection .hero-kicker{color:#d4b660}
+.hero.collection .hero-cn{color:#e8d5a0}
+.hero.collection .hero-en{color:#d4b660}
+.hero.collection .hero-rain{color:rgba(212,182,96,.7)}
+.hero.collection .hero-tag{color:#c9b98a;border-color:rgba(212,182,96,.32);background:rgba(30,24,14,.4)}
+/* Fragrance detail: original introduction beside the interactive bottle. */
+.hero.sj-product-hero{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(440px,1.2fr);gap:48px;align-items:center;text-align:left;max-width:1440px;margin:0 auto;padding:100px 72px 50px;min-height:750px}
+.sj-detail-copy{position:relative;z-index:1;padding-left:24px}
+.sj-detail-copy .hero-gold{margin-left:0}.sj-detail-copy .hero-tags{justify-content:flex-start}
+.sj-detail-view{position:relative;min-width:0;height:600px;margin:0;background:radial-gradient(ellipse at 50% 43%,#fffdf970,#f4ead500 74%);isolation:isolate}
+.sj-static{--bottle-height:355px;position:absolute;inset:0;overflow:hidden}
+.sj-static img{position:absolute;top:46%;left:50%;max-width:none;width:calc(var(--bottle-height)*var(--asset-w));height:calc(var(--bottle-height)*var(--asset-h));margin-left:calc(var(--bottle-height)*var(--asset-x));margin-top:calc(var(--bottle-height)*var(--asset-y));filter:drop-shadow(0 14px 10px #3b2b1928)}
+.sj-static figcaption{position:absolute;bottom:32px;left:0;right:0;text-align:center;font-size:11px;color:var(--gold-d)}
+.hero.collection .sj-detail-view{background:#f5f1e9;border:1px solid #b8943e35}
+.sj-static[hidden]{display:none}
+
+/* Warm ivory and gold, with only a ten percent saturation reduction. */
+:root{--bg:#f7f1e6;--bg2:#faf3e5;--gold:#b29244;--gold-l:#ceb366;--gold-d:#866723}
+.top-nav{background:#f7f1e6d9;border-bottom:1px solid #b2924425}
+.hero.sj-product-hero{background:radial-gradient(ellipse at 70% 40%,#fefaf280,transparent 65%),#f7f1e6}
+.hero.collection.sj-product-hero{background:#2d271b}
+.sj-detail-view{background:radial-gradient(ellipse at 50% 43%,#fffefa8c,transparent 72%)}
+.hero.collection .sj-detail-view{background:#f7f1e4;border-color:#b2924450}
+.nb{border-radius:4px;background:#fef8ebb3;border-color:#b2924440;box-shadow:0 14px 32px -28px #24201b50}
+.hero-tag{background:transparent;border-color:#b2924447;color:#88775d}
+.hero-rain{color:#b29244}.hero-cn{font-weight:400}
+
+/* A consistent pale beige also replaces the collector page's dark background. */
+.hero.collection.sj-product-hero{background:#f7f1e6}
+.hero.collection .hero-cn{color:var(--ink)}
+.hero.collection :is(.hero-kicker,.hero-en,.hero-rain){color:var(--gold-d)}
+.hero.collection .hero-tag{color:var(--ink3);background:transparent;border-color:#b2924447}
+.hero.collection .sj-detail-view{background:radial-gradient(ellipse at 50% 43%,#fffdf780,transparent 72%);border-color:#b2924425}
+</style><link rel="stylesheet" href="../fragrance-finder/assets/sojourn-3d/viewer.css"><link rel="stylesheet" href="editorial.css?v=20260911">
+<link rel="stylesheet" href="design.css?v=20260911-4">
+<link rel="stylesheet" href="enriched.css?v=20260912">
+<link rel="stylesheet" href="experience.css?v=20260912-final">
+<link rel="stylesheet" href="../assets/rain-refinement.css?v=20261212">
+<link rel="stylesheet" href="../assets/rain-materials.css">
+</head>
+<body data-rain-page="perfume" data-series="herbarium" data-perfume-enriched="20260912" data-editorial="20260911" data-design="scent-journal">
+
+<nav class="top-nav"><a href="../index.html" class="top-nav-brand"><svg viewBox="0 0 260 64" width="175" height="43" class="nav-logo-svg"><line x1="122" y1="4" x2="122" y2="18" stroke="currentColor" stroke-width=".7" stroke-linecap="round"/><line x1="130" y1="2" x2="130" y2="20" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/><line x1="138" y1="6" x2="138" y2="16" stroke="currentColor" stroke-width=".5" stroke-linecap="round"/><circle cx="130" cy="1" r=".8" fill="#b8943e"/><text x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10" fill="currentColor">RAIN</text><line x1="28" y1="43.5" x2="232" y2="43.5" stroke="#b8943e" stroke-width=".25" stroke-linecap="round"/><text x="130" y="53" text-anchor="middle" font-family="Inter,Helvetica Neue,sans-serif" font-weight="300" font-size="6" letter-spacing="6" fill="currentColor" opacity=".4">PERFUME AS RAIN</text><text x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="200" font-size="7" letter-spacing="4" fill="currentColor" opacity=".3">香水之雨</text></svg></a><ul class="top-nav-links"><li><a href="../index.html">首页</a></li><li><a href="../index.html#rainTime" onclick="try{sessionStorage.setItem('_rainProduct','herbarium')}catch(e){}">眼前雨云</a></li><li><a href="../index.html#rainSeason">雨季</a></li><li><a href="../index.html#quiz">寻雨之路</a></li></ul></nav>
+<div class="hero sj-product-hero"><div class="sj-detail-copy"><p class="hero-kicker">草木间</p>
+<h1 class="hero-cn">草木间</h1>
+<p class="hero-en">Between Leaf and Wood</p>
+<div class="hero-gold"></div>
+<p class="hero-rain">拨开齐膝的草，林间的光恰好落在一截旧木上。</p>
+<div class="hero-tags"><span class="hero-tag">绿意木质调</span><span class="hero-tag">草木间</span><span class="hero-tag">典藏款 · 03</span></div><div class="pf-details" aria-label="瓶身细节"><figure><div class="pf-detail-window" style="--detail-w:250%;--detail-x:-75.0%;--detail-y:-27%"><img src="../fragrance-finder/assets/bottle-herbarium-edition.png" alt="草木间瓶盖近景" decoding="async"></div><figcaption>瓶口细节展示</figcaption></figure><figure><div class="pf-detail-window" style="background:url(../fragrance-finder/assets/bottle-herbarium-edition.png) 50% 94%/260% auto no-repeat"><img style="opacity:0" src="../fragrance-finder/assets/bottle-herbarium-edition.png" alt="瓶底玻璃近景"></div><figcaption>瓶底细节展示</figcaption></figure></div></div><div class="sj-detail-view" id="sjDetailView"><figure class="sj-static" style="--asset-w:1;--asset-h:1;--asset-x:-.5;--asset-y:-.5"><img src="../fragrance-finder/assets/bottle-herbarium-edition.png" alt="草木间香水瓶"><figcaption id="sjDetailStatus" role="status">正在载入立体展示…</figcaption></figure></div></div>
+<nav class="scent-chapters" aria-label="本页章节"><span>RAIN / Between Leaf and Wood</span><div><a href="#scent-story">01 &nbsp; 气味札记</a><a href="#composition">02 &nbsp; 阵雨所有</a><a href="#ingredients-title">03 &nbsp; 雨点渐落</a></div></nav><section class="narr scent-story" id="scent-story" aria-labelledby="scent-story-title"><figure class="story-visual"><img src="../gallery/herbarium/herbarium-scene.webp" alt="草木间的场景影像" loading="lazy" decoding="async"><figcaption><span>草木间</span><span>Between Leaf and Wood</span></figcaption></figure><header class="narr-heading"><p class="editorial-eyebrow">BEHIND THE SCENT · 香气与故事</p><h2 id="scent-story-title">林间一隙</h2></header><div class="narr-text"><section class="story-part"><h3>创作灵感<span>INSPIRATION</span></h3><p>典藏款写草叶与树身交会的地方。苦橙叶从露水里抬起头，鼠尾草与柏木交换干湿，橡苔和檀香把两种气息留在同一片阴影里。</p></section><section class="story-part"><h3>故事<span>A MOMENT</span></h3><p>沿小径走了很久，倒下的树挡住了路。她扶着树干跨过去，手背碰湿了一片叶，掌心却沾着暖木屑。午后翻开随身的书，那一页纸上还留着两种气味。</p></section></div></section><div class="notes" id="composition"><header class="composition-heading"><div><p class="notes-eyebrow">02 / THE COMPOSITION</p><h2>阵雨所有</h2></div><p class="composition-aside">雨所经历的<span>A SCENT IN THREE MOVEMENTS</span></p></header><figure class="pf-materials" data-material-source="generated"><img src="../gallery/herbarium/herbarium-materials.webp" alt="草木间：前调、中调与尾调的香材意象静物" loading="lazy" decoding="async" width="2172" height="724"><figcaption><span>草木间 · 香调意象</span><span lang="en">Between Leaf and Wood / A STUDY IN SCENT</span></figcaption></figure><div class="pyramid"><div class="nb nb--top"><span class="nb-index">Ⅰ</span><div class="nb-stage"><span class="zh">前调</span><span class="en">Top Note</span></div><div class="nb-rule"></div><figure class="note-figure"><div class="scent-image" role="img" aria-label="叶面的一滴光" style="background:url(../gallery/herbarium/herbarium-materials.webp) 0% center/300% 100%"></div><figcaption>露水<span>香调意象</span></figcaption></figure><div class="nb-note"><span class="note-mood">露水的明净衬着苦橙叶的微苦，像拨开第一层枝叶。</span><span class="note-list">露水 · 苦橙叶</span></div></div><div class="nb nb--heart"><span class="nb-index">Ⅱ</span><div class="nb-stage"><span class="zh">中调</span><span class="en">Heart Note</span></div><div class="nb-rule"></div><figure class="note-figure"><div class="scent-image" role="img" aria-label="草木交会处" style="background:url(../gallery/herbarium/herbarium-materials.webp) 50% center/300% 100%"></div><figcaption>鼠尾草<span>香调意象</span></figcaption></figure><div class="nb-note"><span class="note-mood">鼠尾草干燥的草香穿过柏木，青绿与木质在这里相接。</span><span class="note-list">鼠尾草 · 柏木</span></div></div><div class="nb nb--base"><span class="nb-index">Ⅲ</span><div class="nb-stage"><span class="zh">尾调</span><span class="en">Base Note</span></div><div class="nb-rule"></div><figure class="note-figure"><div class="scent-image" role="img" aria-label="林下余温" style="background:url(../gallery/herbarium/herbarium-materials.webp) 100% center/300% 100%"></div><figcaption>橡苔<span>香调意象</span></figcaption></figure><div class="nb-note"><span class="note-mood">橡苔润泽，檀香温软，收成一段悠长的林下余韵。</span><span class="note-list">橡苔 · 檀香</span></div></div></div></div>
+
+<section class="chips" aria-labelledby="ingredients-title"><h2 class="chips-label" id="ingredients-title">雨点渐落 <span>THE OLFACTORY PALETTE</span></h2><p class="ingredient-caption">沿前调、中调和尾调，细看六种香材的作用。</p><button type="button" class="chips-toggle" aria-expanded="false" aria-controls="ingredient-details">展开香料解析 · 6 项</button><div class="chips-grid" id="ingredient-details"><article class="chip"><h3 class="chip-name">露水</h3><p class="chip-desc">轻透的水意先落在叶面，带出冷亮的开场。</p></article><article class="chip"><h3 class="chip-name">苦橙叶</h3><p class="chip-desc">一点柑橘的清苦让顶端有鲜明的叶脉。</p></article><article class="chip"><h3 class="chip-name">鼠尾草</h3><p class="chip-desc">微辛而略干的草本气息衔接叶片和树干。</p></article><article class="chip"><h3 class="chip-name">柏木</h3><p class="chip-desc">细密的木质气息承住鼠尾草的轻扬。</p></article><article class="chip"><h3 class="chip-name">橡苔</h3><p class="chip-desc">湿润深绿的苔感让香气有了贴地的深度。</p></article><article class="chip"><h3 class="chip-name">檀香</h3><p class="chip-desc">柔滑温暖的木香缓慢收尾，留下掌心般的温度。</p></article></div></section>
+<aside class="pf-journal"><a class="pf-journal-image" href="../gallery/herbarium/#specimens"><img src="../gallery/herbarium/herbarium-scene.webp" loading="lazy" alt="林间一隙"></a><div class="pf-journal-copy"><p class="pf-overline">RAIN / HERBARIUM</p><h2>草木间系列馆</h2><p>从一片湿草，到一棵树的深处。</p><a class="pf-journal-link" href="../gallery/herbarium/#specimens">返回三款香水全景 ↗</a></div></aside><div class="snav"><div class="snav-label">巡回 · 草木间</div><div class="snav-pn"><a href="renew.html">← 致新生</a><a href="figment.html">我故臆想 →</a></div></div>
+<div class="ret"><a href="../index.html#rainTime" onclick="try{sessionStorage.setItem('_rainProduct','herbarium')}catch(e){}">← 返回眼前雨云</a></div>
+<div class="ft"><p class="ft-text">RAIN · Perfume as Rain</p></div>
+
+<script>(function(){
+var pyr=document.querySelector('.pyramid');
+if(!pyr)return;
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(en.isIntersecting){
+      pyr.classList.add('draw-line');
+      var nbs=pyr.querySelectorAll('.nb');
+      nbs.forEach(function(nb,i){
+        setTimeout(function(){nb.classList.add('reveal-note');},200+i*160);
+      });
+      io.disconnect();
+    }
+  });
+},{threshold:.25});
+io.observe(pyr);
+})();</script>
+<script>document.querySelectorAll('.chips-toggle').forEach(function(b){b.addEventListener('click',function(){var g=this.parentElement.querySelector('.chips-grid');var open=g.classList.toggle('open');this.setAttribute('aria-expanded',String(open));this.textContent=open?'收起香料解析':'展开香料解析';});});</script>
+<script type="module">
+const host=document.getElementById('sjDetailView'),fallback=host.querySelector('.sj-static');
+try{const viewer=await import('../fragrance-finder/assets/sojourn-3d/viewer.js');const ready=await viewer.mount({"id": "herbarium", "cn": "草木间", "en": "Between Leaf and Wood", "line": "拨开齐膝的草，林间的光恰好落在一截旧木上。", "tag": "绿意木质调", "notes": ["露水 · 苦橙叶", "鼠尾草 · 柏木", "橡苔 · 檀香"], "bottle": {"w": 1, "h": 1, "x": -0.5, "y": -0.5}, "image": "../fragrance-finder/assets/bottle-herbarium-edition.png", "detail": "../perfume/herbarium.html", "group": 5, "position": 2, "collector": true, "modelType": "herbarium", "suiteLabel": "草木间", "suiteEnglish": "Between Leaf and Wood", "suiteCount": 3, "crop": [0.291866028708134, 0.08532695374800638, 0.41626794258373206, 0.8708133971291866], "color": "#607351", "modelWidth": 1.1974450549450548},host);if(ready)fallback.hidden=true;else{host.querySelector('.sj-inline')?.remove();document.getElementById('sjDetailStatus').textContent='香水瓶';}}catch(error){console.error('Fragrance 3D:',error);host.querySelector('.sj-inline')?.remove();document.getElementById('sjDetailStatus').textContent='香水瓶';}
+</script><script src="experience.js?v=20260912-final" defer></script>
+<script src="../assets/rain-ingredients.js" defer></script>
+<script src="../assets/rain-matter.js" defer></script>
+<script src="../assets/rain-refinement.js?v=20261212b" defer></script>
+<script src="../assets/rain-sound.js?v=20260928" defer></script>
+</body></html>
