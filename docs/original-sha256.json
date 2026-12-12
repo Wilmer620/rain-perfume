@@ -1,0 +1,314 @@
+[
+  {
+    "path": "index.html",
+    "hash": "bd8ec5769e82d2accaffe95d64c60342ae4411c7fd7d9f7174ce5d6bddd3ca1c"
+  },
+  {
+    "path": "server.js",
+    "hash": "f4b6865ca077c2b13d958f1f702accfe79155e57f394c8564b267f6e0748ddc2"
+  },
+  {
+    "path": "package.json",
+    "hash": "4ee09a330777b8806e165542b95f494811b223f4bb1f33cd7853cf4779a6734a"
+  },
+  {
+    "path": "gallery/sojourn/index.html",
+    "hash": "ca7c3a793f87fc5de8edb55a145bcf33376afbd4abb62f864baf17968a93b9bf"
+  },
+  {
+    "path": "gallery/sojourn/sojourn.css",
+    "hash": "7c45a2087444c2400437328c3c7a4cc866717357d26b9de393f908bc74749c15"
+  },
+  {
+    "path": "gallery/sojourn/sojourn.js",
+    "hash": "3cb9f63f08ea70b951c04022ab0d1b0ec2480fa9ba0fd7cf4a10dadf7a238227"
+  },
+  {
+    "path": "perfume/adieu.html",
+    "hash": "8a5414b051b1b0528a742fa26d93477da050c5a1c8b37e8673ac2da757a63765"
+  },
+  {
+    "path": "perfume/adorn.html",
+    "hash": "f277f0ed00ef872562504d9532b1666d0308748ade577c08cb79c1f50c9401d9"
+  },
+  {
+    "path": "perfume/autumn.html",
+    "hash": "d4f63699c247b0a9d807c0fb9aafa3ebe5416200f897aa6442e9f4b8d4a2cb8b"
+  },
+  {
+    "path": "perfume/babel.html",
+    "hash": "9886bf64c5c0392dbd841bcd1668dd036824d2214b1733cb3b98b80d3234df93"
+  },
+  {
+    "path": "perfume/bliss.html",
+    "hash": "e409772e04bfd650c61e9577b15e63b851c41a88019b0c028420fcfecc5318cb"
+  },
+  {
+    "path": "perfume/blur.html",
+    "hash": "1e2c63c821bc1771a12a55d98be15a24fde4eded878888a7a03e2a25d4aafee0"
+  },
+  {
+    "path": "perfume/breach.html",
+    "hash": "0fa7895b6662e912858f390c83824f1b50f3e52d369172c2f5ccd877a26baa1e"
+  },
+  {
+    "path": "perfume/bygone.html",
+    "hash": "6ec50c84bd56111115a9fa9d62e6ff319dbb64cb9e80e574cb500c35d4ac8164"
+  },
+  {
+    "path": "perfume/conflicts.html",
+    "hash": "d32e44599caadb43103301e13db2d90647bea4d17672a9268003cfc3b9539bde"
+  },
+  {
+    "path": "perfume/decree.html",
+    "hash": "21ab29fb901cefd1959110a4f6511d7460444266d8332751e81afd634f5a866c"
+  },
+  {
+    "path": "perfume/drift.html",
+    "hash": "f2fac6e29f5872f3b402eacc971306e694a7a20cd030e25b9d097cde9b888665"
+  },
+  {
+    "path": "perfume/entropy.html",
+    "hash": "45db7837306b0e84904ca04dcc57d3f8438f70eb2f56b57582a5136bdf994d16"
+  },
+  {
+    "path": "perfume/face.html",
+    "hash": "b51710275d84666cb201dd303ef91955005b9f3f79cde2ad451a0f6f9c1f4445"
+  },
+  {
+    "path": "perfume/fall.html",
+    "hash": "f19f351a9d21add7e3840ac9e976fd0115177f5476142bb4605c42a9dc528e11"
+  },
+  {
+    "path": "perfume/figment.html",
+    "hash": "d4238f4e7ecc50000f593576e40e4c76e43facb827e33f3a58b5bec185cb64a2"
+  },
+  {
+    "path": "perfume/flash.html",
+    "hash": "91dc02c9953a3aa7679841e60995d9afd2080e7294d8ff0de5a7199af45c82d1"
+  },
+  {
+    "path": "perfume/flirt.html",
+    "hash": "efb7932fb340a33624dda0d9882d0697ca8cfb7f033347626a22cc8a4fae679c"
+  },
+  {
+    "path": "perfume/gone.html",
+    "hash": "b9fe1c689735bf01c708ea59c1d3a4baed444b55157d7beb47f5f52e3df8ee71"
+  },
+  {
+    "path": "perfume/iris.html",
+    "hash": "ca62cd10509cc7050daa0275eec896c49eff342cf3717ba29bdd2618fe1b9dd5"
+  },
+  {
+    "path": "perfume/last-word.html",
+    "hash": "b0ae00f77242de5dcc0870bb59c56565b4e75e1a539aee8c6ea26805ac5c7901"
+  },
+  {
+    "path": "perfume/lightyear.html",
+    "hash": "cc0136c7d846bd620779fc5e7ff6d3b13bd31d7e59b71595db13d28246acbf0a"
+  },
+  {
+    "path": "perfume/migration.html",
+    "hash": "2c0506bf8b571e80c7bf7bd66d0d4d565cab1b49547e1d31b52e9a02f3d3b514"
+  },
+  {
+    "path": "perfume/origin.html",
+    "hash": "d7e00864e4e4e1fedc230b7af5af618d822fe9d41ddaa52de1edf468d6ace44c"
+  },
+  {
+    "path": "perfume/our-melody.html",
+    "hash": "a2497b99a00acd23e91b13f2e12544c9196993625fc2b1591c6d6235e1159edc"
+  },
+  {
+    "path": "perfume/past-dream.html",
+    "hash": "07028fee59fd629f6feea8d7268155b69d42a0f7d6123457498ecb1c46a3b862"
+  },
+  {
+    "path": "perfume/pause.html",
+    "hash": "88b54358f694b7769e383f551044218ffba29d33864c5593ee0a14270a75feaf"
+  },
+  {
+    "path": "perfume/prejudice.html",
+    "hash": "cc956c9331648d03897a4c6864b6197e33ff3642e8d1ca0670d7b6c11facc085"
+  },
+  {
+    "path": "perfume/present.html",
+    "hash": "91da85b7c7f0fedb9eb0a869d8cb4b8104c418cb790d4347a53666490d4e9887"
+  },
+  {
+    "path": "perfume/renew.html",
+    "hash": "f87c38cfdd7b71ba37fa1c87688f98f342aa0fb17bc1eb477e35ab509f377fa4"
+  },
+  {
+    "path": "perfume/respiration.html",
+    "hash": "74ad54b7553c9ad716a8ebc03bcf6b1d8383cf0f370a8e02d86c3369fc4f3f94"
+  },
+  {
+    "path": "perfume/rising-sunset.html",
+    "hash": "6468ca1c16bffe0a2e9993e2251a01bb540fae91d39f86dcfa995958bbc9a26e"
+  },
+  {
+    "path": "perfume/shatter.html",
+    "hash": "a521bd1d9ffc311a42e408eac437c8a7439ba7f6da440f447ea7692f238db1f7"
+  },
+  {
+    "path": "perfume/spring.html",
+    "hash": "f1c93a4d475074b5499ca66add7b5d0cf3bd142935941556570ef6faef3f2b39"
+  },
+  {
+    "path": "perfume/stay.html",
+    "hash": "2fc86e49ebcdcda470fb57005d598b900c39c951f121e680f2fa215260e0b494"
+  },
+  {
+    "path": "perfume/summer.html",
+    "hash": "b1ced228164e4068f3ac557c7eb14cf01137c67c7924cc28263879faa73da221"
+  },
+  {
+    "path": "perfume/sunandmoon.html",
+    "hash": "722c91eb20448bfd0c7b241af5680ca9ed83679be3417ecb22d7560b6e78a43c"
+  },
+  {
+    "path": "perfume/tonight.html",
+    "hash": "80b567c673b02552a012b749c84048e9cff41add5a5385b33a85cc8ba5eb894e"
+  },
+  {
+    "path": "perfume/wait.html",
+    "hash": "5cf68e136f2fa085e902269bdc5b9b6d53d032d0f8bbdd104fce74274d685ece"
+  },
+  {
+    "path": "perfume/winter.html",
+    "hash": "507dcb62882f59ef267781fc1a706e4ca575bca18e88543653aa7d414045dd6e"
+  },
+  {
+    "path": "images/01-respiraton.webp",
+    "hash": "8927fd7ad598926292acce29eea0254997e80fc2c43fd81f8bcb54a70874d05b"
+  },
+  {
+    "path": "images/02-last-word.webp",
+    "hash": "c3d138520bfd507f4fc5056f8b7ae80a4569e71acfbf999f62950c8d9e3a7549"
+  },
+  {
+    "path": "images/03-our-melody.webp",
+    "hash": "9209c2c87f98522b437324ab9e9c9fa0744ec1f9794b07c5e713ef8a232af8ce"
+  },
+  {
+    "path": "images/04-rising-sunset.webp",
+    "hash": "13d9c8bc5e39b8765ace58b4983b4610163241f3c3c51fd910936c5a5af3deb2"
+  },
+  {
+    "path": "images/05-past-dream.webp",
+    "hash": "25b0958d3dc3b0016b5d8a64b957d49ca82404dc2dda85dcdd131fd665995785"
+  },
+  {
+    "path": "images/06-prejudice.webp",
+    "hash": "508aec613efdb2a9342ebf0ac018d8dbc53a42af3728a8f82884976cd52a66fc"
+  },
+  {
+    "path": "images/favicon-32.png",
+    "hash": "c7e847b15e08f7b0e1252fddb3b88b7da12f78afdd8af57b165b282d10420735"
+  },
+  {
+    "path": "images/favicon.png",
+    "hash": "c30036274ce8ff83c54ffb6ec8b06b87521c624ea2ebee1a455a2105e157707e"
+  },
+  {
+    "path": "images/favicon.svg",
+    "hash": "e2c13eeb1fbdcdee4d3b5a60a5a229eff158523bcfcac2d87d01f1716dae6300"
+  },
+  {
+    "path": "images/feast/01-face.jpg",
+    "hash": "ee4647e2d9017fc36c2954fad2647eca3b5638f4a0d4ec7cdaabd4e39c9a65ca"
+  },
+  {
+    "path": "images/feast/01-face.png",
+    "hash": "a9b186cc7ea1f730767955c1b17a1877280e53e76081df55122f165973d8049e"
+  },
+  {
+    "path": "images/feast/02-gone.jpg",
+    "hash": "14e83eb382446a44a74cf2f80eee220514c7245abf943013673a1cb9ccea9e01"
+  },
+  {
+    "path": "images/feast/03-wait.jpg",
+    "hash": "dcd29752e3655bf96ed212ea53a17e9d23414825f4ba7afe6ae2bd4eea2fbaf9"
+  },
+  {
+    "path": "images/feast/04-rush.jpg",
+    "hash": "71fb864c718591e6566b2f104fd2042ebc40d169223e2de3a5af7ef56046d1a8"
+  },
+  {
+    "path": "images/feast/05-rule.jpg",
+    "hash": "3fca2cbce55c5ddfd85a048ee0143ee8fc55afb336b496565134051a8e3ee21c"
+  },
+  {
+    "path": "images/feast/06-stay.jpg",
+    "hash": "3c1c5010f3c7d2afe9ba0cc6fc4f4b0cd7f68144b81a9987eeb86c79f1c818c7"
+  },
+  {
+    "path": "images/og-image.jpg",
+    "hash": "c1cb7d735be3b1cef6e0cf19814d557b1b0ead2a26b438218277e91bd7c7662d"
+  },
+  {
+    "path": "images/rain-logo.svg",
+    "hash": "56ccfc0012fc38f7a5a8634749ee9b9c370c17682fe2e274f859c72cac6b8280"
+  },
+  {
+    "path": "images/series-bottles/after.webp",
+    "hash": "540ee60e0663d1046899bbb09a7100e8c29cd7ddd76b6dfe28289873450ab438"
+  },
+  {
+    "path": "images/series-bottles/cosmos.webp",
+    "hash": "2bd1a92a12b8b1d3be823336fed65c16412aa7f9a404ad76f213f2295db925ff"
+  },
+  {
+    "path": "images/series-bottles/feast.webp",
+    "hash": "41016f584c7a4894bc75d229f67b36f0a3ad8ce53051debdbe51bb1b23127ad8"
+  },
+  {
+    "path": "images/series-bottles/seasons.webp",
+    "hash": "10b18dfbf8ed212d4d5f7a08df723ca5f8d8dd3bea0f5a26c76250536b18cd15"
+  },
+  {
+    "path": "images/series-bottles/sojourn.webp",
+    "hash": "ed8f2f926c71207359cf07e1d16a170c8f4540ece8b2d050bfd31a2e9eb74f47"
+  },
+  {
+    "path": "images/series-bottles/world.webp",
+    "hash": "be738a5804dfdd705a8b23b682d95a4dcdec66ba20e0f991ec4c0b59f6bd964d"
+  },
+  {
+    "path": "images/sojourn/sojourn-01-blur.png",
+    "hash": "9624f78d3d72eec03caf18f9997bc808ce557ee68e025cdbea55310278b327ba"
+  },
+  {
+    "path": "images/sojourn/sojourn-02-conflicts.png",
+    "hash": "1e870b7f45841efd7f23900dbdfc56c9733b9d1c33238d55c147766e5652de4e"
+  },
+  {
+    "path": "images/sojourn/sojourn-03-flirt.png",
+    "hash": "9cbc38c4053ebadede0b1162bdeafc65603fdcb12ec2b274e4346810770ab666"
+  },
+  {
+    "path": "images/sojourn/sojourn-04-babel.png",
+    "hash": "820397524f29ea1522b16bc3edaac18a2d05b5ba44166cd4dd2d2cf2609c2dab"
+  },
+  {
+    "path": "images/sojourn/sojourn-05-breach.png",
+    "hash": "5e5a26bec1c967f98d8d4c52e6deef55b323a352055caa74b788c412564583d2"
+  },
+  {
+    "path": "images/sojourn/sojourn-06-adieu.png",
+    "hash": "5e3f9041f23c1dd61ce1bc138b39a5dcf9b753f1034c1f9271a0660618aa8d67"
+  },
+  {
+    "path": "images/sojourn/sojourn-07-iris.png",
+    "hash": "53e8627028b0c43de8817cdcde9d234f2e46d923507d4ec1e9cb0aab29a277d2"
+  },
+  {
+    "path": "images/sojourn/sojourn-08-sun-and-moon.png",
+    "hash": "4a7af5afa0f4104e8c975aef326b299a3f46f84d25654983a272227275291282"
+  },
+  {
+    "path": "images/sojourn/sojourn-collector-the-fable-i-tell-myself.png",
+    "hash": "624ebfbd2ad21cfa1cbcf4265da0935022d563b5f625ff20b9aa22e603dea789"
+  }
+]

@@ -1,0 +1,4 @@
+Add-Type -AssemblyName System.Drawing
+$files=@('01-original-home.png','02-living-cards.png','03-sojourn-rain.png');$bmp=[System.Drawing.Bitmap]::new(1800,410);$g=[System.Drawing.Graphics]::FromImage($bmp);$g.Clear([System.Drawing.Color]::FromArgb(245,237,223));$font=[System.Drawing.Font]::new('Arial',12);$g.InterpolationMode=[System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+for($i=0;$i -lt $files.Count;$i++){$p=Join-Path (Get-Location) ('output/playwright/'+$files[$i]);if(Test-Path $p){$im=[System.Drawing.Image]::FromFile($p);$g.DrawString($files[$i],$font,[System.Drawing.Brushes]::Black,($i*600+8),8);$g.DrawImage($im,[System.Drawing.Rectangle]::new($i*600,35,600,375));$im.Dispose()}}
+$bmp.Save((Join-Path (Get-Location) 'output/playwright/first-contact.png'));$g.Dispose();$bmp.Dispose();$font.Dispose()

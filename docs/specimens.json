@@ -1,0 +1,335 @@
+[
+  {
+    "id": "blur",
+    "source": "images/sojourn/sojourn-01-blur.png",
+    "sourceLayers": [],
+    "width": 474,
+    "height": 873,
+    "bytes": 59534
+  },
+  {
+    "id": "conflicts",
+    "source": "images/sojourn/sojourn-02-conflicts.png",
+    "sourceLayers": [],
+    "width": 483,
+    "height": 846,
+    "bytes": 99248
+  },
+  {
+    "id": "flirt",
+    "source": "images/sojourn/sojourn-03-flirt.png",
+    "sourceLayers": [],
+    "width": 456,
+    "height": 835,
+    "bytes": 121224
+  },
+  {
+    "id": "babel",
+    "source": "images/sojourn/sojourn-04-babel.png",
+    "sourceLayers": [],
+    "width": 475,
+    "height": 868,
+    "bytes": 103794
+  },
+  {
+    "id": "breach",
+    "source": "images/sojourn/sojourn-05-breach.png",
+    "sourceLayers": [],
+    "width": 554,
+    "height": 1017,
+    "bytes": 124216
+  },
+  {
+    "id": "adieu",
+    "source": "images/sojourn/sojourn-06-adieu.png",
+    "sourceLayers": [],
+    "width": 519,
+    "height": 957,
+    "bytes": 117992
+  },
+  {
+    "id": "iris",
+    "source": "images/sojourn/sojourn-07-iris.png",
+    "sourceLayers": [],
+    "width": 490,
+    "height": 897,
+    "bytes": 110438
+  },
+  {
+    "id": "sunandmoon",
+    "source": "images/sojourn/sojourn-08-sun-and-moon.png",
+    "sourceLayers": [],
+    "width": 459,
+    "height": 837,
+    "bytes": 124342
+  },
+  {
+    "id": "pause",
+    "source": "gallery/world/world-colors-01.png",
+    "sourceLayers": [
+      "gallery\\world\\world-colors-01-shell.png",
+      "gallery\\world\\world-colors-01-liquid.png"
+    ],
+    "width": 372,
+    "height": 695,
+    "bytes": 131506
+  },
+  {
+    "id": "our-melody",
+    "source": "gallery/world/world-colors-02.png",
+    "sourceLayers": [
+      "gallery\\world\\world-colors-02-shell.png",
+      "gallery\\world\\world-colors-02-liquid.png"
+    ],
+    "width": 372,
+    "height": 695,
+    "bytes": 131558
+  },
+  {
+    "id": "last-word",
+    "source": "gallery/world/world-colors-03.png",
+    "sourceLayers": [
+      "gallery\\world\\world-colors-03-shell.png",
+      "gallery\\world\\world-colors-03-liquid.png"
+    ],
+    "width": 372,
+    "height": 695,
+    "bytes": 133786
+  },
+  {
+    "id": "respiration",
+    "source": "gallery/world/world-colors-04.png",
+    "sourceLayers": [
+      "gallery\\world\\world-colors-04-shell.png",
+      "gallery\\world\\world-colors-04-liquid.png"
+    ],
+    "width": 372,
+    "height": 695,
+    "bytes": 142644
+  },
+  {
+    "id": "rising-sunset",
+    "source": "gallery/world/world-colors-05.png",
+    "sourceLayers": [
+      "gallery\\world\\world-colors-05-shell.png",
+      "gallery\\world\\world-colors-05-liquid.png"
+    ],
+    "width": 372,
+    "height": 695,
+    "bytes": 142626
+  },
+  {
+    "id": "past-dream",
+    "source": "gallery/world/world-colors-06.png",
+    "sourceLayers": [
+      "gallery\\world\\world-colors-06-shell.png",
+      "gallery\\world\\world-colors-06-liquid.png"
+    ],
+    "width": 372,
+    "height": 695,
+    "bytes": 136222
+  },
+  {
+    "id": "prejudice",
+    "source": "gallery/world/world-colors-07.png",
+    "sourceLayers": [
+      "gallery\\world\\world-colors-07-shell.png",
+      "gallery\\world\\world-colors-07-liquid.png"
+    ],
+    "width": 372,
+    "height": 695,
+    "bytes": 135058
+  },
+  {
+    "id": "face",
+    "source": "gallery/feast/assets/feast/rain_feast_01_face_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 606,
+    "height": 1019,
+    "bytes": 93066
+  },
+  {
+    "id": "gone",
+    "source": "gallery/feast/assets/feast/rain_feast_02_gone_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 561,
+    "height": 943,
+    "bytes": 78006
+  },
+  {
+    "id": "wait",
+    "source": "gallery/feast/assets/feast/rain_feast_03_wait_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 563,
+    "height": 947,
+    "bytes": 104010
+  },
+  {
+    "id": "bliss",
+    "source": "gallery/feast/assets/feast/rain_feast_04_bliss_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 658,
+    "height": 1115,
+    "bytes": 133662
+  },
+  {
+    "id": "stay",
+    "source": "gallery/feast/assets/feast/rain_feast_05_stay_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 512,
+    "height": 857,
+    "bytes": 50566
+  },
+  {
+    "id": "decree",
+    "source": "gallery/feast/assets/feast/rain_feast_06_decree_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 577,
+    "height": 999,
+    "bytes": 93376
+  },
+  {
+    "id": "flash",
+    "source": "gallery/cosmos/assets/perfume/cutouts/rain_cosmos_01_flash_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 262,
+    "height": 1220,
+    "bytes": 82926
+  },
+  {
+    "id": "present",
+    "source": "gallery/cosmos/assets/perfume/cutouts/rain_cosmos_02_present_cutout_v02.png",
+    "sourceLayers": [],
+    "width": 263,
+    "height": 1220,
+    "bytes": 79460
+  },
+  {
+    "id": "bygone",
+    "source": "gallery/cosmos/assets/perfume/cutouts/rain_cosmos_03_bygone_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 263,
+    "height": 1220,
+    "bytes": 87224
+  },
+  {
+    "id": "lightyear",
+    "source": "gallery/cosmos/assets/perfume/cutouts/rain_cosmos_04_lightyear_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 261,
+    "height": 1220,
+    "bytes": 80298
+  },
+  {
+    "id": "origin",
+    "source": "gallery/cosmos/assets/perfume/cutouts/rain_cosmos_05_origin_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 259,
+    "height": 1220,
+    "bytes": 113324
+  },
+  {
+    "id": "spring",
+    "source": "gallery/seasons/seasons-spring.png",
+    "sourceLayers": [],
+    "width": 458,
+    "height": 1287,
+    "bytes": 86448
+  },
+  {
+    "id": "summer",
+    "source": "gallery/seasons/seasons-summer.png",
+    "sourceLayers": [],
+    "width": 430,
+    "height": 1210,
+    "bytes": 78692
+  },
+  {
+    "id": "autumn",
+    "source": "gallery/seasons/seasons-autumn.png",
+    "sourceLayers": [],
+    "width": 430,
+    "height": 1192,
+    "bytes": 102974
+  },
+  {
+    "id": "winter",
+    "source": "gallery/seasons/seasons-winter.png",
+    "sourceLayers": [],
+    "width": 423,
+    "height": 1194,
+    "bytes": 75236
+  },
+  {
+    "id": "fall",
+    "source": "gallery/after/assets/perfume/cutouts/rain_after_01_fall_cutout_v02.png",
+    "sourceLayers": [],
+    "width": 501,
+    "height": 1220,
+    "bytes": 130700
+  },
+  {
+    "id": "drift",
+    "source": "gallery/after/assets/perfume/cutouts/rain_after_02_drift_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 501,
+    "height": 1220,
+    "bytes": 122056
+  },
+  {
+    "id": "shatter",
+    "source": "gallery/after/assets/perfume/cutouts/rain_after_03_shatter_cutout_v02.png",
+    "sourceLayers": [],
+    "width": 495,
+    "height": 1220,
+    "bytes": 131396
+  },
+  {
+    "id": "figment",
+    "source": "images/sojourn/sojourn-collector-the-fable-i-tell-myself.png",
+    "sourceLayers": [],
+    "width": 533,
+    "height": 1188,
+    "bytes": 192696
+  },
+  {
+    "id": "adorn",
+    "source": "gallery/world/world-collector-prism-center-v01.png",
+    "sourceLayers": [],
+    "width": 659,
+    "height": 1400,
+    "bytes": 261570
+  },
+  {
+    "id": "tonight",
+    "source": "gallery/feast/assets/feast/rain_feast_collector_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 526,
+    "height": 996,
+    "bytes": 126496
+  },
+  {
+    "id": "entropy",
+    "source": "gallery/cosmos/assets/perfume/cutouts/rain_cosmos_entropy_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 262,
+    "height": 1220,
+    "bytes": 107966
+  },
+  {
+    "id": "migration",
+    "source": "gallery/seasons/seasons-mother-recut-v2.png",
+    "sourceLayers": [],
+    "width": 363,
+    "height": 1041,
+    "bytes": 73406
+  },
+  {
+    "id": "renew",
+    "source": "gallery/after/assets/perfume/cutouts/rain_collection_06_to-what-comes-next_cutout_v01.png",
+    "sourceLayers": [],
+    "width": 498,
+    "height": 1220,
+    "bytes": 130276
+  }
+]

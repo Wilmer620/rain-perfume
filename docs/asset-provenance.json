@@ -1,0 +1,200 @@
+{
+  "source": "C:/Users/Ara/Documents/ChatGPT/rain网站",
+  "products": [
+    {
+      "id": "blur",
+      "source": "images/sojourn/sojourn-01-blur.png",
+      "kind": "scene"
+    },
+    {
+      "id": "conflicts",
+      "source": "images/sojourn/sojourn-02-conflicts.png",
+      "kind": "scene"
+    },
+    {
+      "id": "flirt",
+      "source": "images/sojourn/sojourn-03-flirt.png",
+      "kind": "scene"
+    },
+    {
+      "id": "babel",
+      "source": "images/sojourn/sojourn-04-babel.png",
+      "kind": "scene"
+    },
+    {
+      "id": "breach",
+      "source": "images/sojourn/sojourn-05-breach.png",
+      "kind": "scene"
+    },
+    {
+      "id": "adieu",
+      "source": "images/sojourn/sojourn-06-adieu.png",
+      "kind": "scene"
+    },
+    {
+      "id": "iris",
+      "source": "images/sojourn/sojourn-07-iris.png",
+      "kind": "scene"
+    },
+    {
+      "id": "sunandmoon",
+      "source": "images/sojourn/sojourn-08-sun-and-moon.png",
+      "kind": "scene"
+    },
+    {
+      "id": "pause",
+      "source": "images/series-bottles/world.webp",
+      "kind": "series"
+    },
+    {
+      "id": "our-melody",
+      "source": "images/03-our-melody.webp",
+      "kind": "scene"
+    },
+    {
+      "id": "last-word",
+      "source": "images/02-last-word.webp",
+      "kind": "scene"
+    },
+    {
+      "id": "respiration",
+      "source": "images/01-respiraton.webp",
+      "kind": "scene"
+    },
+    {
+      "id": "rising-sunset",
+      "source": "images/04-rising-sunset.webp",
+      "kind": "scene"
+    },
+    {
+      "id": "past-dream",
+      "source": "images/05-past-dream.webp",
+      "kind": "scene"
+    },
+    {
+      "id": "prejudice",
+      "source": "images/06-prejudice.webp",
+      "kind": "scene"
+    },
+    {
+      "id": "face",
+      "source": "feast-pavilion/assets/feast/rain_feast_01_face_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "gone",
+      "source": "feast-pavilion/assets/feast/rain_feast_02_gone_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "wait",
+      "source": "feast-pavilion/assets/feast/rain_feast_03_wait_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "bliss",
+      "source": "feast-pavilion/assets/feast/rain_feast_04_bliss_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "stay",
+      "source": "feast-pavilion/assets/feast/rain_feast_05_stay_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "decree",
+      "source": "feast-pavilion/assets/feast/rain_feast_06_decree_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "flash",
+      "source": "cosmos-pavilion/assets/perfume/cutouts/rain_cosmos_01_flash_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "present",
+      "source": "cosmos-pavilion/assets/perfume/cutouts/rain_cosmos_02_present_cutout_v02.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "bygone",
+      "source": "cosmos-pavilion/assets/perfume/cutouts/rain_cosmos_03_bygone_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "lightyear",
+      "source": "cosmos-pavilion/assets/perfume/cutouts/rain_cosmos_04_lightyear_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "origin",
+      "source": "cosmos-pavilion/assets/perfume/cutouts/rain_cosmos_05_origin_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "spring",
+      "source": "images/series-bottles/seasons.webp",
+      "kind": "series"
+    },
+    {
+      "id": "summer",
+      "source": "images/series-bottles/seasons.webp",
+      "kind": "series"
+    },
+    {
+      "id": "autumn",
+      "source": "images/series-bottles/seasons.webp",
+      "kind": "series"
+    },
+    {
+      "id": "winter",
+      "source": "images/series-bottles/seasons.webp",
+      "kind": "series"
+    },
+    {
+      "id": "fall",
+      "source": "after-pavilion/assets/perfume/cutouts/rain_after_01_fall_cutout_v02.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "drift",
+      "source": "after-pavilion/assets/perfume/cutouts/rain_after_02_drift_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "shatter",
+      "source": "after-pavilion/assets/perfume/cutouts/rain_after_03_shatter_cutout_v02.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "figment",
+      "source": "outputs/rain-collector-series/rain_sojourn_collector_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "adorn",
+      "source": "outputs/rain-collector-series/rain_world_collector_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "tonight",
+      "source": "feast-pavilion/assets/feast/rain_feast_collector_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "entropy",
+      "source": "cosmos-pavilion/assets/perfume/cutouts/rain_cosmos_entropy_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "migration",
+      "source": "outputs/rain-collector-series/rain_seasons_collector_cutout_v01.png",
+      "kind": "cutout"
+    },
+    {
+      "id": "renew",
+      "source": "after-pavilion/assets/perfume/cutouts/rain_collection_06_to-what-comes-next_cutout_v01.png",
+      "kind": "cutout"
+    }
+  ]
+}

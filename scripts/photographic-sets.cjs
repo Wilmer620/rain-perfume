@@ -1,0 +1,10 @@
+const fs=require('fs');
+const file='public/assets/scenography.js';
+let s=fs.readFileSync(file,'utf8');
+s=s.slice(s.indexOf('export function dressScene'));
+s=s.replace("const set=document.createElement('canvas');","const set=new Image();\n  set.src='/assets/sets/'+product.group+'.webp';\n  set.alt='';");
+s=s.replace("scene.prepend(set);drawSet(set,product);","scene.prepend(set);");
+s=s.replace("const img=stage.querySelector('.living-bottle');","const img=stage.querySelector('.living-bottle');\n  const reflection=new Image();\n  reflection.src=img.src;reflection.alt='';reflection.className='bottle-reflection';\n  stage.prepend(reflection);");
+fs.writeFileSync(file,s);
+const f='public/assets/interactive.js';s=fs.readFileSync(f,'utf8').replace('移动感受光影 · 轻触唤醒这场雨','轻触瓶身，唤起雨纹').replace('RAIN / 私享雨境','RAIN   ·   私享雨境');
+fs.writeFileSync(f,s);

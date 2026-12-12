@@ -1,0 +1,1 @@
+{"name":"rain-original-interactive","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.js","build":"node scripts/build.cjs"},"dependencies":{"three":"^0.180.0"}}

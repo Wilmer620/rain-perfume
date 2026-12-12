@@ -1,0 +1,17 @@
+const fs=require('fs');
+const p='public/assets/interactive.js';
+let s=fs.readFileSync(p,'utf8');
+s="import { dressScene } from './scenography.js';\n"+s.replace("const stage=dialog.querySelector('.living-stage');","dressScene(dialog,p);\n const stage=dialog.querySelector('.living-stage');");
+s=s.replace("if(e.detail!==0){if(engine?.stage===stage)engine.phase(i);wake(stage,e);}","stage.dataset.phase=String(i);if(engine?.stage===stage)engine.phase(i);wake(stage,e);");
+s=s.replace("if(stage.dataset.paused==='true')field.pause(true);","field.material.uniforms.uPhase.value=Number(stage.dataset.phase||0);if(stage.dataset.paused==='true')field.pause(true);");
+fs.writeFileSync(p,s);
+const shader='public/assets/rain-particles.js';s=fs.readFileSync(shader,'utf8');
+s=s.replace('float phaseY=(1.-uPhase)*.37;',`float depth=uPhase*.5;
+    float breath=sin(uTime*(.5-.2*depth)+aSeed.z*6.28);
+    theta=.24*breath*(1.-depth);
+    vec2 orbit=mat2(cos(theta),-sin(theta),sin(theta),cos(theta))*vec2(x,z);
+    x=orbit.x*(.88+.2*depth);z=orbit.y;
+    y=mix(y,y*.30-.42,depth*.82);
+    float phaseY=(1.-uPhase)*.37;`);
+s=s.replace('vRain=step(4.5,uMode);','vRain=max(step(4.5,uMode),.7*(1.-depth));');
+fs.writeFileSync(shader,s);

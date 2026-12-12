@@ -1,0 +1,219 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17140f">
+  <link rel="icon" href="data:,">
+  <title>驻足苦旅 · RAIN 系列展厅</title>
+  <meta name="description" content="RAIN 驻足苦旅系列展厅：八段雨路，八次驻足。">
+  <link rel="stylesheet" href="./sojourn.css?v=9">
+</head>
+<body data-mode="intro">
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="返回 RAIN 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>RAIN</span>
+    </a>
+    <div class="collection-mark">
+      <span>驻足苦旅</span>
+      <span class="collection-en">THE LONG SOJOURN</span>
+    </div>
+    <a class="museum-return" href="../index.html">
+      <span aria-hidden="true">←</span><span>返回漂浮总馆</span>
+    </a>
+  </header>
+
+  <main class="gallery" id="gallery" aria-live="polite">
+    <section class="intro-panel" aria-labelledby="intro-title">
+      <p class="eyebrow">RAIN · SOJOURN / 01—08</p>
+      <h1 id="intro-title">让雨替行者<br>写下一张路书</h1>
+      <p class="intro-copy">八次驻足，不为抵达。<br>每一场雨，都让未曾说完的路显出纹理。</p>
+      <button class="enter-button" id="enterJourney" type="button">
+        <span>进入雨路</span><i aria-hidden="true"></i>
+      </button>
+    </section>
+
+    <section class="journey-panel" aria-label="驻足苦旅自动旅程">
+      <div class="route-field" aria-hidden="true">
+        <svg class="journey-route" viewBox="0 0 1200 760" preserveAspectRatio="none">
+          <defs>
+            <filter id="wetGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur>
+              <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+          </defs>
+          <path class="route-emboss" d="M80 610 C210 700 320 570 395 480 C480 375 590 530 680 430 C780 320 690 190 830 160 C970 128 1000 300 1125 205"></path>
+          <path class="route-wet" id="routeLine" pathLength="100" d="M80 610 C210 700 320 570 395 480 C480 375 590 530 680 430 C780 320 690 190 830 160 C970 128 1000 300 1125 205"></path>
+          <path class="route-glint" pathLength="100" d="M80 610 C210 700 320 570 395 480 C480 375 590 530 680 430 C780 320 690 190 830 160 C970 128 1000 300 1125 205"></path>
+          <circle class="route-droplet droplet-a" r="3"><animateMotion dur="12s" begin="-2s" repeatCount="indefinite" path="M80 610 C210 700 320 570 395 480 C480 375 590 530 680 430 C780 320 690 190 830 160 C970 128 1000 300 1125 205"></animateMotion></circle>
+          <circle class="route-droplet droplet-b" r="2"><animateMotion dur="17s" begin="-10s" repeatCount="indefinite" path="M80 610 C210 700 320 570 395 480 C480 375 590 530 680 430 C780 320 690 190 830 160 C970 128 1000 300 1125 205"></animateMotion></circle>
+        </svg>
+        <div class="rain-trace trace-a"></div>
+        <div class="rain-trace trace-b"></div>
+        <div class="rain-trace trace-c"></div>
+      </div>
+
+      <div class="journey-index" aria-hidden="true"><span id="journeyIndex">01</span><i></i><span>08</span></div>
+      <div class="journey-copy">
+        <p class="journey-kicker" id="journeyKicker">第一站 · 失焦之地</p>
+        <h2 id="journeyTitle">Blur</h2>
+        <p id="journeyText">看不清的时候，雾替你保留了继续前行的理由。</p>
+      </div>
+      <figure class="journey-bottle-wrap">
+        <div class="bottle-aura" aria-hidden="true"></div>
+        <div class="motion-mount motion-scene--journey" id="journeyMotionScene" data-role="motion-scene" aria-hidden="true"></div>
+        <img id="journeyBottle" src="../../images/sojourn/sojourn-01-blur.png" alt="Blur 香水瓶">
+        <figcaption>RAIN / SOJOURN <span id="journeyNumber">01</span></figcaption>
+      </figure>
+      <button class="skip-button" id="skipJourney" type="button">跳至八座驿站 <span aria-hidden="true">→</span></button>
+      <div class="journey-progress" aria-hidden="true"><i id="journeyProgress"></i></div>
+    </section>
+
+    <section class="overview-panel" aria-labelledby="overview-title">
+      <div class="overview-heading">
+        <p class="eyebrow">A ROAD MAP WRITTEN IN RAIN</p>
+        <h2 id="overview-title">雨路上的八座驿站</h2>
+        <p>每一只瓶身是一处留痕。选择一站，停下来。</p>
+      </div>
+
+      <div class="silk-stage" id="silkStage">
+        <div class="route-cartography" id="routeCartography" aria-hidden="true">
+          <div class="cartography-base">
+            <svg class="cartography-contours" viewBox="0 0 1200 760" preserveAspectRatio="none">
+              <g>
+                <path d="M330 250 C440 140 660 135 795 240 S940 430 820 515 S510 555 390 430 S235 345 330 250Z"></path>
+                <path d="M382 270 C470 188 633 180 748 257 S852 397 765 460 S534 486 440 402 S308 340 382 270Z"></path>
+                <path d="M438 292 C508 235 616 228 697 282 S772 372 711 414 S557 430 493 377 S382 340 438 292Z"></path>
+                <path d="M493 312 C544 277 609 271 654 303 S696 353 659 382 S575 391 535 360 S454 339 493 312Z"></path>
+              </g>
+            </svg>
+            <svg class="migration-trace" viewBox="0 0 160 64" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4 46 C29 34 45 38 66 23"></path>
+              <path d="M34 58 C57 45 72 48 95 31"></path>
+              <path d="M71 42 C94 28 111 33 135 17"></path>
+              <path d="M104 54 C124 43 137 42 156 28"></path>
+            </svg>
+          </div>
+          <div class="cartography-reveal">
+            <svg class="cartography-contours" viewBox="0 0 1200 760" preserveAspectRatio="none">
+              <g>
+                <path d="M330 250 C440 140 660 135 795 240 S940 430 820 515 S510 555 390 430 S235 345 330 250Z"></path>
+                <path d="M382 270 C470 188 633 180 748 257 S852 397 765 460 S534 486 440 402 S308 340 382 270Z"></path>
+                <path d="M438 292 C508 235 616 228 697 282 S772 372 711 414 S557 430 493 377 S382 340 438 292Z"></path>
+                <path d="M493 312 C544 277 609 271 654 303 S696 353 659 382 S575 391 535 360 S454 339 493 312Z"></path>
+              </g>
+            </svg>
+            <span class="map-coordinate">RTE. 01—08<br>ARC. 0565<br>STN. 08 / END</span>
+            <i class="map-stamp" data-map-station="0">01</i>
+            <i class="map-stamp" data-map-station="1">02</i>
+            <i class="map-stamp" data-map-station="2">03</i>
+            <i class="map-stamp" data-map-station="3">04</i>
+            <i class="map-stamp" data-map-station="4">05</i>
+            <i class="map-stamp" data-map-station="5">06</i>
+            <i class="map-stamp" data-map-station="6">07</i>
+            <i class="map-stamp" data-map-station="7">08</i>
+          </div>
+        </div>
+        <svg class="overview-route interactive-route" id="interactiveRoute" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="overviewWetGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.2" result="routeBlur"></feGaussianBlur>
+              <feMerge><feMergeNode in="routeBlur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+            </filter>
+            <filter id="silkFiber" x="-20%" y="-30%" width="140%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency=".012 .16" numOctaves="2" seed="17" result="fiberNoise"></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="fiberNoise" scale="2.2"></feDisplacementMap>
+            </filter>
+          </defs>
+          <path class="route-emboss" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+          <path class="route-guide" id="routeGuide" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+          <path class="silk-strand silk-strand--shadow" id="silkStrandShadow" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+          <path class="silk-strand silk-strand--body" id="silkStrandBody" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+          <path class="silk-strand silk-strand--glint" id="silkStrandGlint" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+          <path class="route-wet" id="routeWet" pathLength="100" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+          <path class="route-gold-stitch" id="routeGoldStitch" pathLength="100" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+          <path class="route-hit" id="routeHit" d="M65 610 C210 720 315 555 405 488 C502 416 570 516 676 430 C785 341 693 194 838 155 C976 117 1014 310 1045 388"></path>
+        </svg>
+
+        <div class="route-handle-shell" id="routeHandleShell">
+          <button class="route-handle" id="routeHandle" type="button" role="slider" aria-label="沿丝线探索八座驿站" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-valuetext="第一站，Blur，花非花·雾非雾">
+            <span class="route-handle-ripple" aria-hidden="true"></span>
+            <span class="route-handle-drop" aria-hidden="true"><i></i></span>
+          </button>
+          <div class="route-station-preview" id="routeStationPreview" aria-hidden="true">
+            <span id="routePreviewNumber">01 / 08</span>
+            <b id="routePreviewTitle">Blur</b>
+            <small id="routePreviewChinese">花非花 · 雾非雾</small>
+          </div>
+        </div>
+
+        <p class="route-hint" id="routeHint"><span aria-hidden="true">↔</span> 按住雨滴，牵引丝线抵达下一站</p>
+        <div class="route-complete-seal" aria-hidden="true"><i></i><span>八站成路</span><i></i></div>
+      </div>
+      <div class="stations" id="stations" role="list" aria-label="驻足苦旅八款香水"></div>
+      <button class="archive-station" id="archiveStation" type="button" aria-disabled="false" aria-label="查看典藏终点，我故臆想">
+        <span class="archive-vault" aria-hidden="true">
+          <i class="archive-vault-arch"></i>
+          <img class="archive-bottle" id="archiveBottle"
+            src="../../images/sojourn/sojourn-collector-the-fable-i-tell-myself.png"
+            alt="">
+          <i class="archive-vault-rain"></i>
+          <i class="archive-vault-plinth"></i>
+        </span>
+        <span class="archive-label">
+          <em>COLLECTOR'S EDITION</em>
+          <b>我故臆想</b>
+          <small id="archiveStatus">点击查看典藏</small>
+        </span>
+      </button>
+
+      <div class="overview-actions">
+        <button id="replayJourney" type="button"><span aria-hidden="true">↻</span> 重走雨路</button>
+        <p>拖动雨滴探索 · 点击瓶身驻足</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="focus-panel" id="focusPanel" role="dialog" aria-modal="true" aria-labelledby="focusTitle" hidden>
+    <button class="focus-close" id="focusClose" type="button" aria-label="返回八座驿站"><span aria-hidden="true">←</span> 返回雨路</button>
+    <div class="focus-route" aria-hidden="true"></div>
+    <div class="focus-art">
+      <span class="focus-count" id="focusCount">01 / 08</span>
+      <div class="focus-halo" aria-hidden="true"></div>
+      <div class="motion-mount motion-scene--focus" id="focusMotionScene" data-role="motion-scene" aria-hidden="true"></div>
+      <img id="focusBottle" src="" alt="">
+    </div>
+    <article class="focus-copy">
+      <p class="eyebrow" id="focusKicker">第一站 · 失焦之地</p>
+      <h2 id="focusTitle">Blur</h2>
+      <p class="focus-cn" id="focusChinese">雾隐</p>
+      <p class="focus-story" id="focusStory"></p>
+      <div class="focus-editorial">
+        <section class="focus-scent" aria-label="闻香结构">
+          <p class="focus-section-label">SCENT ARCHITECTURE · 闻香结构</p>
+          <dl>
+            <div><dt>前调</dt><dd id="focusTop"></dd></div>
+            <div><dt>心调</dt><dd id="focusHeart"></dd></div>
+            <div><dt>余调</dt><dd id="focusBase"></dd></div>
+          </dl>
+        </section>
+        <section class="focus-bottle-art" aria-label="瓶身艺术">
+          <p class="focus-section-label">THE VESSEL · 瓶身艺术</p>
+          <p id="focusArtText"></p>
+        </section>
+      </div>
+      <div class="focus-note"><span>THE TRACE</span><i></i><p id="focusNote"></p></div>
+      <nav class="focus-nav" aria-label="切换香水">
+        <button id="focusPrev" type="button" aria-label="上一款">←</button>
+        <button id="focusNext" type="button" aria-label="下一款">→</button>
+      </nav>
+    </article>
+  </section>
+
+  <noscript>此展厅需要启用 JavaScript 才能观看完整旅程。</noscript>
+  <script src="./sojourn.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+const fs=require('fs'),path=require('path');const source='C:/Users/Ara/Documents/ChatGPT/rain网站';
+function addLayers(html){return html.replace('</head>','<link rel="stylesheet" href="/assets/interactive.css?v=1"></head>').replace('</body>','<script type="module" src="/assets/interactive.js?v=1"></script><script src="/assets/site-fixes.js"></script></body>').replaceAll('height="auto"','height="98"').replaceAll('41款','39款').replaceAll('四十一滴','三十九滴');}
+let home=addLayers(fs.readFileSync(path.join(source,'index.html'),'utf8'));home=home.replace('var CW=240, CH=137;','var CW=240, CH=344;').replace('var cols = n<=3 ? 3 : n<=4 ? 4 : n<=6 ? 4 : 4;','var cols=Math.max(1,Math.min(n,4,Math.floor((W-40)/280)));');
+const start=home.indexOf('/* Newsletter */'),end=home.indexOf('/*',start+18);if(start<0||end<start)throw Error('Newsletter boundary not found');home=home.slice(0,start)+'/* Newsletter handled by site-fixes.js */\n'+home.slice(end);fs.writeFileSync('public/index.html',home);
+for(const file of fs.readdirSync(path.join(source,'perfume')).filter(f=>f.endsWith('.html')))fs.writeFileSync(path.join('public/perfume',file),addLayers(fs.readFileSync(path.join(source,'perfume',file),'utf8')));
+fs.writeFileSync('public/gallery/index.html','<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/#series"><title>返回 RAIN 香水雨境</title></head><body><a href="/#series">返回香水雨境</a></body></html>');
+console.log('Original layout preserved; added interaction layer to homepage + 39 details.');
