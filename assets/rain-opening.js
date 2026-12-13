@@ -115,7 +115,7 @@
   function invalidate() { landing = null; lastTime = -1; }
   function guard() {
     clearTimeout(watchdog);
-    if (!document.hidden) watchdog=setTimeout(skip,4500);
+    if (!document.hidden) watchdog=setTimeout(skip,12000);
   }
   listen(veil,'click',skip);
   listen(window,'keydown',e => {
