@@ -53,11 +53,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="fragrance-finder/assets/bottle-blur.webp" fetchpriority="high">
 
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+SC:wght@200;300;400;500;600;700&family=Inter:wght@200;300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+SC:wght@200;300;400;500;600;700&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+SC:wght@200..700&family=Inter:wght@200;300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Serif+SC:wght@200..700&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet"></noscript>
 
 <style>
 
-:root{--bg:#f8efe0;--bg2:#fbf3e4;--ink:#2b2722;--ink2:#5c5750;--ink3:#8a857b;--gold:#b8943e;--gold-l:#d4b660;--gold-d:#8b691e;--slate:#b8a888;--slate-d:#8b6d3f;--radius:6px;--blur:28px}
+:root{--bg:#fdf6e4;--bg2:#fdf6e4;--ink:#2b2722;--ink2:#5c5750;--ink3:#8a857b;--gold:#b8943e;--gold-l:#d4b660;--gold-d:#8b691e;--slate:#b8a888;--slate-d:#8b6d3f;--radius:6px;--blur:28px}
 
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 
@@ -94,15 +94,21 @@ body{font-family:'Inter','Noto Serif SC',sans-serif;background:var(--bg);color:v
 
 
 /* ══ Entrance ══ */
-.entrance{position:fixed;inset:0;z-index:10000;background:#f8f6f0;overflow:hidden;cursor:pointer;touch-action:none;transition:opacity .74s ease,visibility .74s}
+.entrance{position:fixed;inset:0;z-index:10;background:#f8f6f0;overflow:hidden;cursor:pointer;touch-action:none;transition:opacity .74s cubic-bezier(.33333,0,.66667,1),visibility .74s}
 .entrance[hidden]{display:none}
 .entrance.out{opacity:0;visibility:hidden;pointer-events:none}
 .entrance video{width:100%;height:100%;object-fit:cover;display:block}
-.opening-word{position:absolute;display:block;text-align:center;white-space:nowrap;opacity:0;transform-origin:center;pointer-events:none}
+.hero .hero-title{left:.11em;transform-origin:calc(50% - .11em) 50%}
+body.rain-crossfade .hero{z-index:10000}
+body.rain-playing .hero-rain-logo line{stroke-dasharray:1}
+body.rain-playing .hero :is(.hero-rain-logo,.hero-title,.hero-gold-line,.hero-sub-en,.hero-sub-cn){z-index:12;animation:none!important;opacity:0;transform:none;pointer-events:none;will-change:transform,opacity}
 .opening-skip{position:absolute;right:clamp(16px,3vw,55px);bottom:max(22px,env(safe-area-inset-bottom));padding:13px 10px;font:11px/1.4 "Noto Serif SC",serif;letter-spacing:.2em;color:#615d55;background:none;border:0;cursor:pointer}
-.opening-skip::after{content:"";display:inline-block;width:26px;border-top:1px solid currentColor;vertical-align:middle;margin-left:10px}
-body.rain-landed .hero .hero-title{animation:none!important;transform:none;opacity:1}
-html:has(.entrance:not(.out)){overflow:hidden}
+.opening-skip::after{content:"";display:inline-block;width:26px;border-top:1px solid currentColor;vertical-align:middle;margin-left:10px;transition:width .35s ease}
+.opening-skip:hover::after,.opening-skip:focus-visible::after{width:39px}
+body.rain-landed .hero :is(.hero-rain-logo,.hero-title,.hero-gold-line,.hero-sub-en,.hero-sub-cn){animation:none!important;transform:none;opacity:1}
+body.rain-crossfade.rain-landed .hero :is(.hero-rain-logo,.hero-title,.hero-gold-line,.hero-sub-en,.hero-sub-cn){z-index:12}
+html:has(.entrance:not(.out)){overflow-y:scroll;overscroll-behavior:none;scrollbar-color:transparent transparent}
+body.rain-playing{height:100dvh;overflow:hidden}
 body:has(.entrance:not(.out)) :is(.cursor-dot,.cursor-ring){visibility:hidden}
 body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-line,.hero-sub-en,.hero-sub-cn,.hero-halls,.hero-scroll-inner){animation-play-state:paused}
 
@@ -206,7 +212,7 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 .hero-frame::after{content:'';position:absolute;bottom:-1px;left:38%;right:38%;height:1px;background:var(--gold);opacity:.06}
 
-.hero-title{font-family:'Cormorant Garamond','Playfair Display',serif;font-size:clamp(5rem,12vw,10rem);font-weight:400;letter-spacing:.22em;color:var(--ink);line-height:.9;margin:0 0 .15em;position:relative;z-index:1;opacity:0;animation:fUp 1.4s .4s ease-out forwards}
+.hero-title{font-family:'Cormorant Garamond',var(--rain-song);font-size:clamp(5rem,12vw,10rem);font-weight:var(--rain-fine);letter-spacing:.22em;color:var(--ink);line-height:.9;margin:0 0 .15em;position:relative;z-index:1;opacity:0;animation:fUp 1.4s .4s ease-out forwards}
 
 .hero-rain-logo{display:block;margin:0 auto 2rem;position:relative;z-index:1;opacity:0;animation:fUp 1.4s .5s ease-out forwards;max-width:90vw;height:auto}
 
@@ -522,7 +528,7 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 .nl-form{display:flex;gap:.5rem;max-width:400px;margin:0 auto}
 
-.nl-input{flex:1;font-family:'Inter','Noto Serif SC',sans-serif;font-size:.7rem;letter-spacing:.04em;color:var(--ink);background:rgba(255,253,250,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(184,148,62,.05);border-radius:100px;padding:.6rem 1.2rem;outline:none;transition:border-color .4s}.nl-input::placeholder{color:var(--ink3);opacity:.5}.nl-input:focus{border-color:var(--gold)}
+.nl-input{flex:1;font-family:'Inter','Noto Serif SC',sans-serif;font-size:.7rem;letter-spacing:.04em;color:var(--ink);background:rgba(255,253,250,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(184,148,62,.05);border-radius:100px;padding:.6rem 1.2rem;outline:none;transition:border-color .4s}.nl-input::placeholder{color:#726758;opacity:1}.nl-input:focus{border-color:var(--gold)}
 
 .nl-btn{font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.2em;color:var(--bg);background:var(--gold-d);border:none;border-radius:100px;padding:.6rem 1.5rem;cursor:none;text-transform:uppercase;transition:background .4s}.nl-btn:hover{background:var(--gold)}
 
@@ -620,7 +626,7 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 @media (max-width:1080px){.frag-grid{grid-template-columns:1fr 1fr;padding:0 1.5rem;gap:14px}.frag-card{min-height:420px;padding:2.5rem 1.5rem}}
 
-@media (max-width:768px){.hero{padding:5rem 1.2rem 3rem;min-height:90vh}.hero-title{font-size:1.75rem;clamp(2.8rem,14vw,5rem)}.hero-sub-en{font-size:.5rem;letter-spacing:.3em}.hero-sub-cn{font-size:.9375rem;letter-spacing:.2em}.hero-frame{inset:1.5rem}.hero-gold-line{width:85%}.phil{padding:3rem 1rem}.phil-inner{padding:2.5rem 1.5rem}.phil-text{font-size:.9rem;line-height:2.5}.quiz-inner{padding:2.5rem 1.5rem}.quiz .title{font-size:1.375rem;1.4rem}.quiz .q{font-size:.88rem}.quiz-opt{font-size:.68rem;padding:.5rem 1.2rem}.nl-inner{padding:2.5rem 1.5rem}.nl-form{flex-direction:column;gap:.8rem}.nl-btn{width:100%}.founders-inner,.man-inner{padding:2.5rem 1.5rem}.footer{padding:2.5rem 1.5rem}.ft-links{gap:1.5rem}}
+@media (max-width:768px){.hero{padding:5rem 1.2rem 3rem;min-height:90vh}.hero-title{font-size:clamp(2.8rem,14vw,5rem)}.hero-sub-en{font-size:.5rem;letter-spacing:.3em}.hero-sub-cn{font-size:.9375rem;letter-spacing:.2em}.hero-frame{inset:1.5rem}.hero-gold-line{width:85%}.phil{padding:3rem 1rem}.phil-inner{padding:2.5rem 1.5rem}.phil-text{font-size:.9rem;line-height:2.5}.quiz-inner{padding:2.5rem 1.5rem}.quiz .title{font-size:1.375rem;1.4rem}.quiz .q{font-size:.88rem}.quiz-opt{font-size:.68rem;padding:.5rem 1.2rem}.nl-inner{padding:2.5rem 1.5rem}.nl-form{flex-direction:column;gap:.8rem}.nl-btn{width:100%}.founders-inner,.man-inner{padding:2.5rem 1.5rem}.footer{padding:2.5rem 1.5rem}.ft-links{gap:1.5rem}}
 
 @media (max-width:480px){.hero{padding:4rem 1rem 2.5rem;min-height:85vh}.hero-title{font-size:clamp(2.2rem,12vw,3.5rem)}.hero-sub-en{font-size:.45rem;letter-spacing:.2em}.hero-sub-cn{font-size:.5rem;letter-spacing:.15em}.hero-line{font-size:.78rem}.hero-frame{display:none}.hero-gold-line{width:90%}.phil-inner{padding:2rem 1.2rem}.footer{padding:2rem 1rem}}
 
@@ -1287,9 +1293,9 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 <link rel="stylesheet" href="films/babel/home-film.css?v=fusion-20260923">
 
-<link rel="stylesheet" href="assets/rain-refinement.css?v=journal-2">
-<link rel="stylesheet" href="assets/rain-card-effects.css?v=season-3">
-<link rel="stylesheet" href="assets/rain-journal.css?v=season-4">
+<link rel="stylesheet" href="assets/rain-refinement.css?v=type-2">
+<link rel="stylesheet" href="assets/rain-card-effects.css?v=type-2">
+<link rel="stylesheet" href="assets/rain-journal.css?v=type-2">
 <link rel="stylesheet" href="assets/handwritten-letter/letter.css">
 <link rel="stylesheet" href="assets/rain-materials.css">
 </head>
@@ -1297,16 +1303,6 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 <body data-rain-page="home">
 
 <div id="rainProgress"></div>
-
-
-
-<!-- ENTRANCE -->
-<div class="entrance out" id="entrance" hidden>
-  <video muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
-  <span class="opening-word" aria-hidden="true">RAIN</span>
-  <button class="opening-skip" type="button" aria-label="跳过入场动画">跳过</button>
-</div>
-<script src="assets/rain-opening.js"></script>
 
 
 
@@ -1390,11 +1386,11 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 <svg class="hero-rain-logo" viewBox="0 0 260 36" width="840" height="117">
 
-<line x1="122" y1="8" x2="122" y2="22" stroke="var(--ink)" stroke-width=".7" stroke-linecap="round"/>
+<line pathLength="1" x1="122" y1="8" x2="122" y2="22" stroke="var(--ink)" stroke-width=".7" stroke-linecap="round"/>
 
-<line x1="130" y1="6" x2="130" y2="24" stroke="var(--ink)" stroke-width=".9" stroke-linecap="round"/>
+<line pathLength="1" x1="130" y1="6" x2="130" y2="24" stroke="var(--ink)" stroke-width=".9" stroke-linecap="round"/>
 
-<line x1="138" y1="10" x2="138" y2="20" stroke="var(--ink)" stroke-width=".5" stroke-linecap="round"/>
+<line pathLength="1" x1="138" y1="10" x2="138" y2="20" stroke="var(--ink)" stroke-width=".5" stroke-linecap="round"/>
 
 <circle cx="130" cy="5" r=".8" fill="var(--gold-d)"/>
 
@@ -1408,9 +1404,16 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 <p class="hero-sub-cn">香水之雨</p>
 
+<!-- The film sits behind the same wordmark that remains on the homepage. -->
+<div class="entrance out" id="entrance" hidden>
+  <video muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+  <button class="opening-skip" type="button" aria-label="跳过入场动画">跳过</button>
+</div>
+<script src="assets/rain-opening.js?v=iris-3"></script>
+
 <p class="hero-line" id="heroLine"></p>
 
-<a class="hero-halls" href="gallery/?entry=rain">进入系列展馆 · SEVEN FLOATING HALLS<span class="arrow">→</span></a>
+<a class="hero-halls" href="gallery/?entry=rain"><span>进入系列展馆</span><span class="halls-en" lang="en">SEVEN FLOATING HALLS</span><span class="arrow">→</span></a>
 <ul class="hero-hall-status" aria-label="七座系列展馆开放状态">
 <li class="hero-hall-badge" data-hall="sojourn" aria-label="01 驻足苦旅 已开放"><span>01</span><i aria-hidden="true"></i><em>驻足苦旅</em></li>
 <li class="hero-hall-badge" data-hall="world" aria-label="02 世界之色 已开放"><span>02</span><i aria-hidden="true"></i><em>世界之色</em></li>
@@ -1468,7 +1471,7 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 </div>
 
   <article class="rs-cover reveal" id="newRain" aria-labelledby="issueTitle">
-    <a class="rs-cover-image" href="rain-season/october-2026/" aria-label="阅览《夜的面具》">
+    <a class="rs-cover-image" href="rain-season/october-2026/index.html" aria-label="阅览《夜的面具》">
       <img src="rain-season/october-2026/assets/tonight.webp" width="1448" height="1086" alt="今夜唯我，散场后夜色中的典藏香水" loading="lazy">
     </a>
     <div class="rs-cover-copy">
@@ -1476,148 +1479,204 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
       <h3 id="issueTitle">夜的面具</h3>
       <p class="rs-english" lang="en">The Mask of Night</p>
       <p class="rs-lede">热闹散去，夜晚归还自己。</p>
-      <a class="rs-link" id="seasonReleases" href="rain-season/october-2026/">阅览本刊 <span aria-hidden="true">↗</span></a>
+      <a class="rs-link" id="seasonReleases" href="rain-season/october-2026/index.html">阅览本刊 <span aria-hidden="true">↗</span></a>
     </div>
   </article>
   <section id="pastRain" class="rs-past" aria-labelledby="archiveTitle">
     <h3 id="archiveTitle">往期雨刊</h3>
-    <a class="rs-archive-card" href="rain-season/september-2026/">
+    <a class="rs-archive-card" href="rain-season/september-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/september-2026.webp" width="506" height="506" alt="亚麻桌布上的银叉与一弯红酒渍" loading="lazy" decoding="async" style="object-position:50% 53%"></span>
-      <div class="rs-meta"><time datetime="2026-09">2026 年 9 月</time><span>初秋</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">September</span>
+        <span class="rs-period"><time datetime="2026-09">2026 年 9 月</time><span>初秋</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>在思绪里，也在所为。</h4>
+        <h4>思绪如云烟</h4>
         <p class="rs-english" lang="en">In Thought, In Deed.</p>
-        <p class="rs-scents"><span>欢愉</span> · <span>侍者</span> · <span>号令</span></p>
+        <p class="rs-excerpt"><q>我在朦胧中，看见一个好的故事。</q></p>
+        <p class="rs-scents"><span class="rs-collection">灵感盛宴</span><span class="rs-perfumes"><span>欢愉</span> · <span>侍者</span> · <span>号令</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/july-2026/">
+    <a class="rs-archive-card" href="rain-season/july-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/july-2026.webp" width="506" height="506" alt="红丝绒座椅上遗落的珍珠耳饰" loading="lazy" decoding="async" style="object-position:50% 77%"></span>
-      <div class="rs-meta"><time datetime="2026-07">2026 年 7 月</time><span>盛夏</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">July</span>
+        <span class="rs-period"><time datetime="2026-07">2026 年 7 月</time><span>盛夏</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>在人群中，也在身边。</h4>
+        <h4>炽热与飞雪</h4>
         <p class="rs-english" lang="en">Among the Crowd, Close By.</p>
-        <p class="rs-scents"><span>皮囊</span> · <span>隐身衣</span> · <span>等待</span></p>
+        <p class="rs-excerpt"><q>在日光中灿灿地生光，如包藏火焰的大雾</q></p>
+        <p class="rs-scents"><span class="rs-collection">灵感盛宴</span><span class="rs-perfumes"><span>皮囊</span> · <span>隐身衣</span> · <span>等待</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/june-2026/">
+    <a class="rs-archive-card" href="rain-season/june-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/june-2026.webp" width="506" height="506" alt="紫藤垂落在绿荫池畔" loading="lazy" decoding="async" style="object-position:50% 49%"></span>
-      <div class="rs-meta"><time datetime="2026-06">2026 年 6 月</time><span>夏季特刊</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">June</span>
+        <span class="rs-period"><time datetime="2026-06">2026 年 6 月</time><span>夏季特刊</span></span>
+      </div>
       <div class="rs-entry">
         <h4>草木夏长</h4>
         <p class="rs-english" lang="en">Summer in Leaf</p>
-        <p class="rs-scents"><span>夏之长</span></p>
+        <p class="rs-excerpt"><q>月光如流水一般，静静地泻在这一片叶子和花上。</q></p>
+        <p class="rs-scents"><span class="rs-collection">四季所生</span><span class="rs-perfumes"><span>夏之长</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/may-2026/">
+    <a class="rs-archive-card" href="rain-season/may-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/may-2026.webp" width="506" height="506" alt="树影与日晷的刻度重叠" loading="lazy" decoding="async" style="object-position:50% 48%"></span>
-      <div class="rs-meta"><time datetime="2026-05">2026 年 5 月</time><span>初夏</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">May</span>
+        <span class="rs-period"><time datetime="2026-05">2026 年 5 月</time><span>初夏</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>念流年</h4>
+        <h4>流年留念</h4>
         <p class="rs-english" lang="en">The Passing Years</p>
-        <p class="rs-scents"><span>日月煎</span> · <span>我故臆想</span></p>
+        <p class="rs-excerpt"><q>我的日子滴在时间的流里，没有声音，也没有影子。</q></p>
+        <p class="rs-scents"><span class="rs-collection">驻足苦旅</span><span class="rs-perfumes"><span>日月煎</span> · <span>我故臆想</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/april-2026/">
+    <a class="rs-archive-card" href="rain-season/april-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/april-2026.webp" width="506" height="506" alt="隔着列车雨窗看月台上的撑伞人" loading="lazy" decoding="async" style="object-position:50% 51%"></span>
-      <div class="rs-meta"><time datetime="2026-04">2026 年 4 月</time><span>春</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">April</span>
+        <span class="rs-period"><time datetime="2026-04">2026 年 4 月</time><span>春</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>见本真</h4>
+        <h4>探本寻真</h4>
         <p class="rs-english" lang="en">Seeing the True Self</p>
-        <p class="rs-scents"><span>再别</span> · <span>瞳孔</span></p>
+        <p class="rs-excerpt"><q>等他的背影混入来来往往的人里，再找不着了</q></p>
+        <p class="rs-scents"><span class="rs-collection">驻足苦旅</span><span class="rs-perfumes"><span>再别</span> · <span>瞳孔</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/spring-2026/">
+    <a class="rs-archive-card" href="rain-season/spring-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/spring-2026.webp" width="506" height="506" alt="晨光照亮初绽的铃兰" loading="lazy" decoding="async" style="object-position:50% 43%"></span>
-      <div class="rs-meta"><time datetime="2026-03">2026 年 3 月</time><span>春季特刊</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">March</span>
+        <span class="rs-period"><time datetime="2026-03">2026 年 3 月</time><span>春季特刊</span></span>
+      </div>
       <div class="rs-entry">
         <h4>万象春生</h4>
         <p class="rs-english" lang="en">All Things Awaken</p>
-        <p class="rs-scents"><span>春之生</span></p>
+        <p class="rs-excerpt"><q>木欣欣以向荣，泉涓涓而始流。</q></p>
+        <p class="rs-scents"><span class="rs-collection">四季所生</span><span class="rs-perfumes"><span>春之生</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/march-2026/">
+    <a class="rs-archive-card" href="rain-season/march-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/march-2026.webp" width="506" height="378" alt="一道窄门把院墙与园林分开" loading="lazy" decoding="async" style="object-position:50% 48%"></span>
-      <div class="rs-meta"><time datetime="2026-03">2026 年 3 月</time><span>春</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">March</span>
+        <span class="rs-period"><time datetime="2026-03">2026 年 3 月</time><span>春</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>筑藩篱</h4>
+        <h4>筑城藩篱</h4>
         <p class="rs-english" lang="en">Raising Boundaries</p>
-        <p class="rs-scents"><span>围城</span></p>
+        <p class="rs-excerpt"><q>单是周围的短短的泥墙根一带，就有无限趣味。</q></p>
+        <p class="rs-scents"><span class="rs-collection">驻足苦旅</span><span class="rs-perfumes"><span>围城</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/february-2026/">
+    <a class="rs-archive-card" href="rain-season/february-2026/index.html">
       <span class="rs-scene"><img src="rain-season/details/february-2026.webp" width="506" height="378" alt="褐色枝头迎光展开的嫩叶" loading="lazy" decoding="async" style="object-position:50% 47%"></span>
-      <div class="rs-meta"><time datetime="2026-02">2026 年 2 月</time><span>初春</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">February</span>
+        <span class="rs-period"><time datetime="2026-02">2026 年 2 月</time><span>初春</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>挚新绿</h4>
+        <h4>挚芽新绿</h4>
         <p class="rs-english" lang="en">Cherishing New Green</p>
-        <p class="rs-scents"><span>花非花·雾非雾</span> · <span>结</span> · <span>风骚</span> · <span>摩登巅</span></p>
+        <p class="rs-excerpt"><q>柳条将舒未舒，柔梢披风。</q></p>
+        <p class="rs-scents"><span class="rs-collection">驻足苦旅</span><span class="rs-perfumes"><span>花非花·雾非雾</span> · <span>结</span> · <span>风骚</span> · <span>摩登巅</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/winter-2025/">
+    <a class="rs-archive-card" href="rain-season/winter-2025/index.html">
       <span class="rs-scene"><img src="rain-season/details/winter-2025.webp" width="506" height="378" alt="玻璃棱镜在纸面投下一道彩虹" loading="lazy" decoding="async" style="object-position:50% 62%"></span>
-      <div class="rs-meta"><time datetime="2025-12">2025 年 12 月</time><span>冬季</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">December</span>
+        <span class="rs-period"><time datetime="2025-12">2025 年 12 月</time><span>冬季</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>世界之色</h4>
+        <h4>万物本无色</h4>
         <p class="rs-english" lang="en">Colours of the World</p>
-        <p class="rs-scents"><span>脉搏</span> · <span>共鸣</span> · <span>明日</span> · <span>光合</span> · <span>潮汐</span> · <span>旧心事</span> · <span>我独我</span> · <span>着我之境</span></p>
+        <p class="rs-excerpt"><q>天之苍苍，其正色邪？</q></p>
+        <p class="rs-scents"><span class="rs-collection">世界之色</span><span class="rs-perfumes"><span>脉搏</span> · <span>共鸣</span> · <span>明日</span> · <span>光合</span> · <span>潮汐</span> · <span>旧心事</span> · <span>我独我</span> · <span>着我之境</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/october-2025/">
+    <a class="rs-archive-card" href="rain-season/october-2025/index.html">
       <span class="rs-scene"><img src="rain-season/details/october-2025.webp" width="506" height="378" alt="沿螺旋楼梯仰望天窗" loading="lazy" decoding="async" style="object-position:50% 32%"></span>
-      <div class="rs-meta"><time datetime="2025-10">2025 年 10 月</time><span>秋季</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">October</span>
+        <span class="rs-period"><time datetime="2025-10">2025 年 10 月</time><span>秋季</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>熵增自成秩序</h4>
+        <h4>律法自然</h4>
         <p class="rs-english" lang="en">Entropy Finds Its Order</p>
-        <p class="rs-scents"><span>熵增时</span></p>
+        <p class="rs-excerpt"><q>天地有大美而不言，四时有明法而不议，万物有成理而不说。</q></p>
+        <p class="rs-scents"><span class="rs-collection">宙宇寰星</span><span class="rs-perfumes"><span>熵增时</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/july-2025/">
+    <a class="rs-archive-card" href="rain-season/july-2025/index.html">
       <span class="rs-scene"><img src="rain-season/details/july-2025.webp" width="506" height="378" alt="云海与群山之间的一线朝阳" loading="lazy" decoding="async" style="object-position:50% 71%"></span>
-      <div class="rs-meta"><time datetime="2025-07">2025 年 7 月</time><span>夏季</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">July</span>
+        <span class="rs-period"><time datetime="2025-07">2025 年 7 月</time><span>夏季</span></span>
+      </div>
       <div class="rs-entry">
         <h4>开天之时</h4>
         <p class="rs-english" lang="en">When the Heavens Opened</p>
-        <p class="rs-scents"><span>光年</span> · <span>起源</span></p>
+        <p class="rs-excerpt"><q>白露横江，水光接天。</q></p>
+        <p class="rs-scents"><span class="rs-collection">宙宇寰星</span><span class="rs-perfumes"><span>光年</span> · <span>起源</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/may-2025/">
+    <a class="rs-archive-card" href="rain-season/may-2025/index.html">
       <span class="rs-scene"><img src="rain-season/details/may-2025.webp" width="506" height="378" alt="唱针沿着黑胶唱片的纹路行进" loading="lazy" decoding="async" style="object-position:50% 55%"></span>
-      <div class="rs-meta"><time datetime="2025-05">2025 年 5 月</time><span>春季</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">May</span>
+        <span class="rs-period"><time datetime="2025-05">2025 年 5 月</time><span>春季</span></span>
+      </div>
       <div class="rs-entry">
         <h4>循环无息</h4>
         <p class="rs-english" lang="en">An Endless Cycle</p>
-        <p class="rs-scents"><span>彼时</span></p>
+        <p class="rs-excerpt"><q>后之视今，亦犹今之视昔</q></p>
+        <p class="rs-scents"><span class="rs-collection">宙宇寰星</span><span class="rs-perfumes"><span>彼时</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/april-2025/">
+    <a class="rs-archive-card" href="rain-season/april-2025/index.html">
       <span class="rs-scene"><img src="rain-season/details/april-2025.webp" width="506" height="378" alt="停在叶尖的一枚蒲公英种子" loading="lazy" decoding="async" style="object-position:50% 48%"></span>
-      <div class="rs-meta"><time datetime="2025-04">2025 年 4 月</time><span>春季</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">April</span>
+        <span class="rs-period"><time datetime="2025-04">2025 年 4 月</time><span>春季</span></span>
+      </div>
       <div class="rs-entry">
-        <h4>须臾亦永恒</h4>
+        <h4>须臾或永恒</h4>
         <p class="rs-english" lang="en">An Instant, an Eternity</p>
-        <p class="rs-scents"><span>瞬息</span> · <span>此刻</span></p>
+        <p class="rs-excerpt"><q>哀吾生之须臾，羡长江之无穷。</q></p>
+        <p class="rs-scents"><span class="rs-collection">宙宇寰星</span><span class="rs-perfumes"><span>瞬息</span> · <span>此刻</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
-    <a class="rs-archive-card" href="rain-season/june-2024/">
+    <a class="rs-archive-card" href="rain-season/june-2024/index.html">
       <span class="rs-scene"><img src="rain-season/details/june-2024.webp" width="506" height="378" alt="一滴雨悬在灰瓦檐下" loading="lazy" decoding="async" style="object-position:50% 75%"></span>
-      <div class="rs-meta"><time datetime="2024-06">2024 年 6 月</time><span>夏季</span></div>
+      <div class="rs-meta">
+        <span class="rs-month" lang="en" aria-hidden="true">June</span>
+        <span class="rs-period"><time datetime="2024-06">2024 年 6 月</time><span>夏季</span></span>
+      </div>
       <div class="rs-entry">
         <h4>雨若初生</h4>
         <p class="rs-english" lang="en">Rain, Born Anew</p>
-        <p class="rs-scents"><span>自天穹</span> · <span>穿云间</span> · <span>碎地霜</span> · <span>致新生</span></p>
+        <p class="rs-excerpt"><q>雨是最寻常的，一下就是三两天。</q></p>
+        <p class="rs-scents"><span class="rs-collection">雨后</span><span class="rs-perfumes"><span>自天穹</span> · <span>穿云间</span> · <span>碎地霜</span> · <span>致新生</span></span></p>
       </div>
       <span class="rs-archive-action">阅览本刊 <span aria-hidden="true">↗</span></span>
     </a>
@@ -1700,13 +1759,13 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 <!-- 07 · 雨的观察日记 -->
 
-<div class="sec-label reveal"><p class="num">05</p><h2 class="title">雨的观察日记</h2></div>
+<div class="sec-label reveal"><p class="num">05</p><h2 class="title">雨的观察日记</h2><p class="sec-en" lang="en">Diary of Rain</p></div>
 
 <section class="founders reveal" id="founders">
 
 <div class="founders-inner glass-panel">
 
-<p class="kicker">Diary of Rain</p>
+
 
 <p class="diary-intro">记下雨天的天气、气味，以及当日用香。<br>选择一个日期，<em>翻开日记</em>。</p>
 
@@ -1750,7 +1809,7 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 <p class="sub">新作、复刻与制香札记。不定期寄出。</p>
 
-<div class="nl-toggle"><button class="nl-toggle-btn active" data-type="email" id="nlToggleEmail">📧 邮箱</button><button class="nl-toggle-btn" data-type="phone" id="nlTogglePhone">📱 手机号</button></div>
+<div class="nl-toggle"><button class="nl-toggle-btn active" data-type="email" id="nlToggleEmail">邮箱</button><button class="nl-toggle-btn" data-type="phone" id="nlTogglePhone">手机号</button></div>
 
 <form class="nl-form" id="nlForm"><input class="nl-input" id="nlInput" type="email" placeholder="你的邮箱地址" required><button class="nl-btn" type="submit">订阅</button></form>
 
@@ -2015,12 +2074,6 @@ body:has(.entrance:not(.out)) .hero :is(.hero-rain-logo,.hero-title,.hero-gold-l
 
 
 /* Opening playback is managed by assets/rain-opening.js. */
-
-
-
-/* Scroll BG */
-
-(function(){var stops=[{p:0,r:253,g:251,b:245},{p:.18,r:253,g:247,b:232},{p:.36,r:251,g:249,b:242},{p:.54,r:250,g:250,b:244},{p:.72,r:253,g:246,b:228},{p:1,r:253,g:251,b:245}];function lerp(a,b,t){return a+(b-a)*t}function updateBg(){var h=document.documentElement.scrollHeight-window.innerHeight;if(h<=0)return;var t=Math.min(1,Math.max(0,window.scrollY/h));for(var i=0;i<stops.length-1;i++){if(t>=stops[i].p&&t<=stops[i+1].p){var lt=(t-stops[i].p)/(stops[i+1].p-stops[i].p);var r=Math.round(lerp(stops[i].r,stops[i+1].r,lt));var g=Math.round(lerp(stops[i].g,stops[i+1].g,lt));var b=Math.round(lerp(stops[i].b,stops[i+1].b,lt));document.body.style.backgroundColor="rgb("+r+","+g+","+b+")";return}}}window.addEventListener("scroll",updateBg,{passive:true});updateBg()})();
 
 
 
@@ -2325,7 +2378,7 @@ function mkLayer(type,fc,q,vol){
 
 /* RAIN — After the Rain: original 80 BPM, 96-second Studio Edit resident loop. */
 function makeResidentMelody(){
- return fetch('after-the-rain.wav?v=studio-20260923')
+ return fetch('after-the-rain.m4a?v=studio-20260923')
  .then(function(response){if(!response.ok)throw new Error('Music unavailable');return response.arrayBuffer()})
  .then(function(data){return ctx.decodeAudioData(data)})
  .then(function(buffer){
@@ -4095,10 +4148,10 @@ console.log("%c[RAIN] Perfume as Rain %c已就绪","color:#b8943e;font-size:1.1e
 
 <script src="films/babel/home-film.js?v=1" defer></script>
 <script src="assets/rain-ingredients.js" defer></script>
-<script src="assets/rain-matter.js" defer></script>
+<script src="assets/rain-matter.js?v=motion-2" defer></script>
 <script src="assets/rain-refinement.js?v=20261212b" defer></script>
 <script src="assets/rain-liquid.js" defer></script>
-<script src="assets/rain-engraving.js" defer></script>
+<script src="assets/rain-engraving.js?v=archive-4" defer></script>
 <script src="assets/rain-card-effects.js?v=engraved-1" defer></script>
 <script src="assets/rain-sound.js?v=20260928" defer></script>
 </body>

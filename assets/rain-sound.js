@@ -17,7 +17,10 @@
  let toggle;
  if(!isHome&&!journal&&body.dataset.rainPage==='perfume'){
   toggle=document.createElement('button');toggle.type='button';
-  (document.querySelector('.rain-tools')||body).append(toggle);
+  const bar=document.createElement('div');
+  bar.className='rain-tools';
+  bar.append(toggle);
+  body.append(bar);
   const sync=()=>{toggle.textContent=muted?'音效 · 关':'音效 · 开';toggle.setAttribute('aria-pressed',String(!muted));toggle.setAttribute('aria-label',muted?'开启交互音效':'关闭交互音效')};
   sync();toggle.addEventListener('click',()=>{muted=!muted;try{localStorage.setItem('rain-sound-muted',String(muted))}catch{};if(muted&&context)context.suspend().catch(()=>{});sync()});
   addEventListener('storage',e=>{if(e.key==='rain-sound-muted'){muted=e.newValue==='true';sync()}});

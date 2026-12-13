@@ -64,13 +64,13 @@ function initialize(){
 function initScene(){
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setClearColor(0,0);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;renderer.outputColorSpace=THREE.SRGBColorSpace;
  const canvas=renderer.domElement;canvas.className='sj-canvas';canvas.tabIndex=0;canvas.setAttribute('aria-label','香水瓶立体展示，可拖动旋转，使用左右方向键旋转，上下方向键俯仰，Home 回到正面');dialog.querySelector('.sj-view').prepend(canvas);
- scene=new THREE.Scene();scene.background=new THREE.Color(0xf7f1e6);camera=new THREE.PerspectiveCamera(33,1,.1,60);camera.position.set(2.5,1.1,6.2);
- const studio=new THREE.Scene();studio.background=new THREE.Color(0x777570);
- for(const [x,y,z,w,h,intensity] of [[-3,1,3,1.1,6,5],[3,1,-2,.7,5,4],[0,5,0,4,2,3]]){const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color().setScalar(intensity),side:THREE.DoubleSide}));panel.position.set(x,y,z);panel.lookAt(0,0,0);studio.add(panel)}
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(33,1,.1,60);camera.position.set(2.5,1.1,6.2);
+ const studio=new THREE.Scene();studio.background=new THREE.Color(0x4b4743);
+ for(const [x,y,z,w,h,intensity] of [[-3,1,3,1.4,6,6],[-2.1,.7,3,.10,6,3.5],[3,1,-2,.75,5,6],[2.6,.3,3.5,1.4,5,1.45],[0,5,0,4,2,4],[0,1,-5,4,5,2]]){const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color().setScalar(intensity),side:THREE.DoubleSide}));panel.position.set(x,y,z);panel.lookAt(0,0,0);studio.add(panel)}
  const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(studio,.04).texture;studio.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});pmrem.dispose();
  scene.add(new THREE.HemisphereLight(0xfff8e9,0x6b5c45,.6));const light=new THREE.DirectionalLight(0xfffaf2,1.4);light.position.set(3,5,4);scene.add(light);const rimLight=new THREE.DirectionalLight(0xe8eef5,.75);rimLight.position.set(-3,2,-3);scene.add(rimLight);
  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=128;shadowCanvas.height=128;const ctx=shadowCanvas.getContext('2d'),g=ctx.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(63,43,18,0.34)');g.addColorStop(.45,'rgba(63,43,18,0.13)');g.addColorStop(1,'rgba(63,43,18,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
- const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.8,2.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.42;scene.add(shadow);
+ const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.8,2.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowCanvas),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.name="floor-shadow";shadow.position.y=-1.36;scene.add(shadow);
  model=new THREE.Group();scene.add(model);
  controls=new OrbitControls(camera,canvas);controls.enablePan=false;controls.enableDamping=false;controls.minDistance=4.1;controls.maxDistance=9;controls.minPolarAngle=.25;controls.maxPolarAngle=Math.PI-.3;controls.rotateSpeed=.6;controls.zoomSpeed=.65;controls.addEventListener('change',render);controls.addEventListener('start',()=>setAuto(false));
  canvas.addEventListener('keydown',e=>{const step=Math.PI/12;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key)){e.preventDefault();setAuto(false);if(e.key==='Home'){dialog.querySelector('[data-reset]').click();return}const offset=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(offset);if(e.key==='ArrowLeft')s.theta-=step;if(e.key==='ArrowRight')s.theta+=step;if(e.key==='ArrowUp')s.phi=Math.max(.25,s.phi-step);if(e.key==='ArrowDown')s.phi=Math.min(Math.PI-.3,s.phi+step);camera.position.copy(new THREE.Vector3().setFromSpherical(s).add(controls.target));controls.update();render()}});
@@ -114,9 +114,14 @@ function referenceMaterial(p,spec,front,reference,cap=false){
  const same=botanical||p.id===referenceFiles[p.modelType];
  material.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,{photoFront:{value:front},photoTurn:{value:reference},photoCrop:{value:original},photoSide:{value:rectangles[1]},photoBack:{value:rectangles[2]},photoSize:{value:new THREE.Vector2(radius*2,radius*2*spec.depth)},photoOriginalHeight:{value:botanical?2.505:['figment','tonight','adorn'].includes(p.id)?3.08:2.7},photoTint:{value:tint},photoReferenceTint:{value:refTint},photoRetint:{value:same?0:1},photoCap:{value:cap?1:0},photoTintCap:{value:cap&&p.capColor?1:0},photoTwoTone:{value:p.id==='sunandmoon'?1:0},photoMigration:{value:p.id==='migration'?1:0}});
-  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 photoPosition; varying vec3 photoNormal;').replace('#include <begin_vertex>','#include <begin_vertex>\nphotoPosition=position;photoNormal=normal;');
+  shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 photoPosition; varying vec3 photoNormal; varying vec3 viewN, viewP;').replace('#include <begin_vertex>','#include <begin_vertex>\nphotoPosition=position;photoNormal=normal;viewN=normalMatrix*normal;viewP=-(modelViewMatrix*vec4(position,1.)).xyz;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
-   varying vec3 photoPosition;varying vec3 photoNormal;
+   varying vec3 photoPosition;varying vec3 photoNormal;varying vec3 viewN, viewP;
+   float softbox(vec3 ray, vec3 direction,float width){
+    vec3 side=normalize(vec3(direction.z,0.,-direction.x));
+    float x=abs(dot(ray,side)),y=abs(ray.y-direction.y);
+    return smoothstep(.33,.72,dot(ray,direction))*(1.-smoothstep(width*.62,width,x))*(1.-smoothstep(.46,.86,y));
+   }
    uniform sampler2D photoFront;uniform sampler2D photoTurn;
    uniform vec4 photoCrop;uniform vec4 photoSide;uniform vec4 photoBack;
    uniform vec2 photoSize;uniform vec3 photoTint;uniform vec3 photoReferenceTint;
@@ -148,14 +153,26 @@ function referenceMaterial(p,spec,front,reference,cap=false){
    vec3 n=normalize(photoNormal);
    float side=smoothstep(.22,.82,abs(n.x)/(abs(n.x)+abs(n.z)+.001));
    vec3 facing=n.z>=0.?mix(b,f.rgb,f.a):b;
+   // Fade the reference plate's white margin into the selected glass.
+   float blank=smoothstep(.72,.96,min(s.r,min(s.g,s.b)));
+   s=mix(s,photoTint*.59+vec3(.16),blank*.68);
    vec3 photographed=mix(facing,s,side);
-   // The projected photograph retains its lettering; the real surface normal
-   // adds restrained shoulder/side shading rather than another flat plane.
-   float volumeLight=.90+.10*max(dot(n,normalize(vec3(-.45,.55,.85))),0.);
-   diffuseColor.rgb*=photographed*volumeLight;
+   // Keep the original foil and liquid colour in object space. Light cards
+   // and the Fresnel rim move across the glass when the view changes.
+   vec3 N=normalize(viewN), V=normalize(viewP), R=reflect(-V,N);
+   float edge=pow(1.-clamp(dot(N,V),0.,1.),4.);
+   float key=softbox(R,vec3(-.86,.08,.51),.17);
+   float strip=softbox(R,vec3(-.73,.04,.68),.024);
+   float rim=softbox(R,vec3(.93,.1,-.37),.12);
+   float fill=softbox(R,vec3(.64,.08,.76),.31);
+   float specular=(key*.035+strip*.08+rim*.25+fill*.019+.21*smoothstep(.85,.995,R.y));
+   float base=1.-smoothstep(-1.35,-1.19,photoPosition.y);
+   float absorption=(.95+.07*N.y-.045*N.x)*(1.-edge*.5-.22*base);
+   vec3 glint=vec3(1.,.959,.883)*(specular*(1.+edge)+edge*.12);
+   diffuseColor.rgb*=photographed*absorption+glint;
   `);
  };
- material.customProgramCacheKey=()=> 'rain-reference-volume-4-depth';return material;
+ material.customProgramCacheKey=()=> 'rain-studio-glass-5';return material;
 }
 
 // Closed bottle volumes with reference views projected onto corresponding
@@ -178,24 +195,47 @@ function profileAt(spec,y){
  const a=spec.points;for(let i=1;i<a.length;i++)if(y<=a[i][0]){const f=(y-a[i-1][0])/(a[i][0]-a[i-1][0]);return a[i-1][1]+(a[i][1]-a[i-1][1])*f}return a[a.length-1][1];
 }
 function bottleGeometry(spec,inset=0,maxY=spec.points.at(-1)[0]){
- const positions=[],uv=[],indices=[],rings=[];const n=spec.facets||96;
- let source=spec.points.filter(p=>p[0]<maxY);source.push([maxY,profileAt(spec,maxY)]);
- if(!spec.facets){const curve=new THREE.SplineCurve(source.map(([y,r])=>new THREE.Vector2(r,y)));source=curve.getPoints(96).map(p=>[p.y,Math.max(.006,p.x)])}
+ const positions=[],uv=[],indices=[],rings=[],section=[];
+ const points=spec.points.filter(p=>p[0]<maxY);
+ points.push([maxY,profileAt(spec,maxY)]);
+ // Centripetal interpolation preserves the long, straight glass walls.
+ const curve=new THREE.CatmullRomCurve3(points.map(([y,r])=>new THREE.Vector3(r,y,0)));
+ const source=curve.getPoints(Math.max(24,(points.length-1)*12));
+ const count=spec.facets||112;
+ const corner=i=>new THREE.Vector2(Math.sin(2*Math.PI*i/count),Math.cos(2*Math.PI*i/count));
+ for(let i=0;i<count;i++){
+  const p=corner(i);
+  if(spec.facets){
+   // A short polished bevel between two flat cut faces catches a fine highlight.
+   const a=p.clone().lerp(corner(i-1),.055), b=p.clone().lerp(corner(i+1),.055);
+   section.push(...new THREE.QuadraticBezierCurve(a,p,b).getPoints(5));
+  }else{
+   const shape=v=>Math.sign(v)*Math.pow(Math.abs(v)<1e-8?0:Math.abs(v),spec.exponent||1);
+   section.push(new THREE.Vector2(shape(p.x),shape(p.y)));
+  }
+ }
+ const n=section.length;
  for(let j=0;j<source.length;j++){
-  const [rawY,r]=source[j],y=rawY+(j===0?inset:0),radius=Math.max(.012,r-inset);
+  const {y:rawY,x:r}=source[j],y=rawY+inset*Math.max(0,1-(rawY+1.35)/.18),radius=Math.max(.003,r-inset);
   rings.push({y,r:radius});
   for(let i=0;i<=n;i++){
-   const a=i/n*Math.PI*2,si=Math.sin(a),co=Math.cos(a),ex=spec.exponent||1;
-   const x=Math.sign(si)*Math.pow(Math.abs(si),ex)*radius,z=Math.sign(co)*Math.pow(Math.abs(co),ex)*radius*spec.depth;
-   const irregular=spec.crafted?1+.005*Math.sin(a*13+rawY*11)+.002*Math.sin(a*29-rawY*17):1;
+   const point=section[i%n],a=Math.atan2(point.x,point.y);
+   const x=point.x*radius,z=point.y*radius*spec.depth;
+   const irregular=spec.crafted?1+.001*Math.sin(a*13+rawY*11)+.0004*Math.sin(a*29-rawY*17):1;
    positions.push(x*irregular,y,z*irregular);uv.push(i/n,(y+1.35)/2.7);
    if(j&&i){const k=j*(n+1)+i;indices.push(k-n-2,k,k-1,k-n-2,k-n-1,k)}
   }
  }
  // Bottom and top fans seal the volume, including the liquid's actual surface.
- for(const [j,reverse] of [[0,true],[rings.length-1,false]]){const center=positions.length/3;positions.push(0,rings[j].y,0);uv.push(.5,.5);for(let i=0;i<n;i++){const q=j*(n+1)+i;indices.push(...(reverse?[center,q,q+1]:[center,q+1,q]))}}
+ for(const [j,reverse] of [[0,false],[rings.length-1,true]]){const center=positions.length/3;positions.push(0,rings[j].y,0);uv.push(.5,.5);for(let i=0;i<n;i++){const q=j*(n+1)+i;indices.push(...(reverse?[center,q,q+1]:[center,q+1,q]))}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();
- if(spec.facets){const flat=g.toNonIndexed();flat.computeVertexNormals();g.dispose();return flat}return g;
+ const normals=g.attributes.normal;
+ for(let j=0;j<source.length;j++){
+  const start=j*(n+1),end=start+n;
+  const v=new THREE.Vector3().fromBufferAttribute(normals,start).add(new THREE.Vector3().fromBufferAttribute(normals,end)).normalize();
+  normals.setXYZ(start,v.x,v.y,v.z);normals.setXYZ(end,v.x,v.y,v.z);
+ }
+ return g;
 }
 function perfumeSpec(p){
  // Width follows each original bottle; depth follows its family's solid section.
@@ -206,11 +246,11 @@ function perfumeSpec(p){
   sojourn:{depth:.78,exponent:.23,crafted:true,points:[[-1.35,.62],[-1.32,.71],[-1.23,.74],[.32,.74],[.43,.69],[.47,.29],[.70,.245]]},
   feast:{depth:.90,points:[[-1.35,w*.50],[-1.31,w*.60],[-1.22,w*.70],[-1.02,w*.80],[-.70,w*.92],[-.35,w],[.0,w*.99],[.22,w*.89],[.38,w*.72],[.48,w*.48],[.53,w*.27],[1.02,w*.235]]},
   cosmos:{depth:1.0,exponent:.40,points:[[-1.35,w*.78],[-1.31,w*.96],[-1.20,w],[.48,w],[.60,w*.9],[.64,w*.52],[.70,w*.52]]},
-  world:{depth:.90,facets:10,crafted:true,points:[[-1.35,w*.61],[-1.26,w*.86],[-1.02,w],[-.58,w*.95],[.15,w*.71],[.64,w*.54],[.75,w*.43],[.93,w*.43]]},
+  world:{depth:.90,facets:10,crafted:true,points:[[-1.35,w*.61],[-1.26,w*.86],[-1.02,w],[-.58,w*.95],[.25,w*.84],[.60,w*.74],[.68,w*.704],[.75,w*.47],[.79,w*.407],[.93,w*.407]]},
   seasons:{depth:.88,points:[[-1.35,w*.45],[-1.28,w*.63],[-1.12,w*.85],[-.88,w*.98],[-.61,w],[-.33,w*.88],[.02,w*.69],[.36,w*.37],[.50,w*.20],[.56,w*.17]]},
   after:{depth:.88,points:[[-1.35,w*.25],[-1.28,w*.54],[-1.10,w*.80],[-.84,w*.96],[-.55,w],[-.26,w*.86],[.1,w*.66],[.48,w*.38],[.76,w*.14],[.86,w*.12]]}
  };
- const spec=specs[p.modelType];if(p.modelType==="sojourn")spec.points=spec.points.map(([y,r])=>[y,r*1.06]);spec.fill=p.modelType==='sojourn'?.24:p.modelType==='cosmos'?.72:p.modelType==='world'?.55:p.modelType==='feast'?.40:.61;
+ const spec=specs[p.modelType];if(p.modelType==="sojourn")spec.points=spec.points.map(([y,r])=>[y,r*1.06]);spec.fill=p.modelType==='sojourn'?.24:p.modelType==='cosmos'?.48:p.modelType==='world'?.55:p.modelType==='feast'?.40:p.modelType==='seasons'?.32:.51;
  return spec;
 }
 function addBottleMark(p,spec,metal){
@@ -239,7 +279,7 @@ function buildBottle(p,front,reference){
  const spec=perfumeSpec(p),rough=finishTexture('glass'),brushed=finishTexture('brushed');
  const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.055,metalness:0,transmission:1,thickness:.16,ior:1.51,attenuationColor:new THREE.Color(0xeae6dc),attenuationDistance:3,envMapIntensity:1,bumpMap:rough,bumpScale:spec.crafted?.007:.0015,clearcoat:.25,clearcoatRoughness:.05});
  const shell=named(bottleGeometry(spec),referenceMaterial(p,spec,front,reference),'complete-thick-glass-shell');
- const opticalSkin=named(bottleGeometry(spec),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.14,transparent:true,opacity:.075,depthWrite:false,envMapIntensity:.7,clearcoat:1,clearcoatRoughness:.08}),'reflective-glass-surface');opticalSkin.scale.setScalar(1.002);
+ const opticalSkin=named(bottleGeometry(spec),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.14,transparent:true,opacity:.04,depthWrite:false,envMapIntensity:.7,clearcoat:1,clearcoatRoughness:.08}),'reflective-glass-surface');opticalSkin.scale.setScalar(1.002);
  // Liquid is a separate closed volume with a horizontal meniscus and an air gap.
  const tint=new THREE.Color(p.color),liquidMat=new THREE.MeshPhysicalMaterial({color:tint.clone().lerp(new THREE.Color(0xffffff),.15),roughness:.045,transmission:.72,thickness:.75,ior:1.36,attenuationColor:tint.clone().lerp(new THREE.Color(0xffffff),.12),attenuationDistance:1.7,envMapIntensity:.65});
  const liquid=named(bottleGeometry(spec,.085,spec.fill),liquidMat,'filled-liquid-volume');
@@ -248,8 +288,8 @@ function buildBottle(p,front,reference){
  const baseSpec={...spec,points:spec.points.filter(q=>q[0]<=-1.20)};baseSpec.points.push([-1.19,profileAt(spec,-1.19)]);
  const heel=named(bottleGeometry(baseSpec),glass.clone(),'heavy-glass-heel');heel.scale.set(.985,1,.985);
  const silver=new THREE.MeshStandardMaterial({color:0xc1c1b9,metalness:1,roughness:.23,bumpMap:brushed,bumpScale:.002});
- const gold=new THREE.MeshStandardMaterial({color:0xb69b60,metalness:.92,roughness:.3,bumpMap:brushed,bumpScale:.0025});
- const bronze=new THREE.MeshStandardMaterial({color:0x34251c,metalness:.55,roughness:.39,bumpMap:finishTexture('stone'),bumpScale:.012});
+ const gold=new THREE.MeshStandardMaterial({color:0xe3c298,metalness:.88,roughness:.335,envMapIntensity:1.6,bumpMap:brushed,bumpScale:.0025});
+ const bronze=new THREE.MeshStandardMaterial({color:0x654b38,metalness:.75,roughness:.32,bumpMap:finishTexture('stone'),bumpScale:.012});
  const neckY=spec.points.at(-1)[0],neckR=spec.points.at(-1)[1];
  // A real neck surface bridges the shoulder and closure where reference photos
  // contain pale background pixels; this avoids a floating-cap appearance.
@@ -260,7 +300,7 @@ function buildBottle(p,front,reference){
  cylinder(neckR*.56,neckR*.62,.08,neckY-.17,silver.clone(),'internal-atomizer');
  const tube=named(new THREE.CylinderGeometry(.012,.014,neckY+1.18,12),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.20,roughness:.08,depthWrite:false}),'dip-tube',(neckY-1.18)/2);tube.position.z=-neckR*.15;tube.rotation.z=.013;
  if(p.modelType==='sojourn'){
-  const stone=new THREE.MeshStandardMaterial({color:0x594d37,roughness:.69,metalness:.25,bumpMap:finishTexture('stone'),bumpScale:.021});
+  const stone=new THREE.MeshStandardMaterial({color:0x997853,roughness:.39,metalness:.58,bumpMap:finishTexture('stone'),bumpScale:.053});
   cylinder(.25,.29,.19,.77,bronze.clone(),'weathered-cap-neck');
   for(const [w,h,y,d] of [[.72,.14,.94,.57],[.92,.14,1.07,.68],[1.08,.20,1.23,.78]])named(bevelBox(w,h,d,.024),stone.clone(),'weathered-cap-tier',y);
   for(const y of [.865,1.0,1.13])named(bevelBox(y>1?1.04:.75,.012,y>1?.75:.59,.005),gold.clone(),'cap-fine-edge',y);
@@ -275,9 +315,13 @@ function buildBottle(p,front,reference){
    for(const x of [-.053,.053]){const eye=named(new THREE.TorusGeometry(.037,.009,8,24),bronze.clone(),'mask-eye',1.53);eye.position.set(x,1.53,.063);eye.scale.y=.6}
   }
  }else if(p.modelType==='world'){
-  const r=p.collector?.235:neckR*1.45;
-  const cap=named(new THREE.CylinderGeometry(r,r,.40,p.collector?64:8),gold,'faceted-brushed-cap',1.15);cap.rotation.y=Math.PI/8;
-  ring(r*.98,.008,.942,gold.clone(),'cap-lower-bead');
+  const r=p.collector?.235:neckR*1.44;
+  cylinder(neckR*1.13,neckR*1.11,.15,.889,gold.clone(),'brushed-collar');
+  ring(neckR*1.115,.008,.83,bronze.clone(),'collar-reveal');
+  ring(neckR*1.10,.009,.936,gold.clone(),'cap-lower-bead');
+  const capSpec={depth:1,facets:p.collector?0:8,points:[[.95,r*.925],[.962,r*.993],[.98,r],[1.322,r],[1.339,r*.993],[1.35,r*.935]]};
+  gold.bumpScale=.009;
+  const cap=named(bottleGeometry(capSpec),gold,'faceted-brushed-cap');cap.rotation.y=Math.PI/8;
   if(p.collector){const geo=new THREE.OctahedronGeometry(.23);const edges=new THREE.EdgesGeometry(geo);const crown=new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color:0xcab679}));crown.position.y=1.48;crown.name='open-geometric-crown';model.add(crown);geo.dispose()}
  }else if(p.modelType==='cosmos'){
   cylinder(neckR*1.23,neckR*1.35,.065,.738,silver,'machined-collar');
@@ -292,6 +336,7 @@ function buildBottle(p,front,reference){
   named(ribbon,new THREE.MeshStandardMaterial({color:0xd9dcda,metalness:1,roughness:.18,envMapIntensity:1.6,side:THREE.DoubleSide}),'continuous-orbital-ribbon');
   ring(neckR*1.24,.011,.765,silver.clone(),'collar-groove');
  }else if(p.modelType==='seasons'){
+  ring(neckR*1.05,.009,.562,gold.clone(),'leaf-collar');
   const leafSpec={depth:.84,points:[[.56,.075],[.70,.13],[.89,.185],[1.08,.155],[1.25,.075],[1.35,.002]]};
   const mat=new THREE.MeshStandardMaterial({color:p.capColor||p.color,metalness:.78,roughness:.28,bumpMap:brushed,bumpScale:.002});named(bottleGeometry(leafSpec),mat,'sculpted-leaf-stopper');
  }else if(p.modelType==='herbarium'){
@@ -311,16 +356,13 @@ function buildBottle(p,front,reference){
 
 
  }else{
-  const stopper={depth:.86,facets:12,points:[[.86,.065],[1.00,.12],[1.14,.15],[1.35,.002]]};named(bottleGeometry(stopper),glass.clone(),'cut-crystal-stopper');
+  ring(neckR*1.07,.008,.867,silver.clone(),'crystal-bezel');
+  const crystal=new THREE.MeshPhysicalMaterial({color:0xb6c9d3,metalness:.22,roughness:.095,transmission:.34,thickness:.24,ior:1.54,envMapIntensity:1.35,clearcoat:1});
+  const stopper={depth:.86,facets:12,points:[[.86,.065],[1.00,.12],[1.14,.15],[1.35,.002]]};named(bottleGeometry(stopper),crystal,'cut-crystal-stopper');
  }
  // Subtle mould lines run through the side shoulders, never through the label.
  if(!spec.facets)for(const sign of [-1,1]){const pts=spec.points.filter(q=>q[0]<spec.fill+.1).map(([y,r])=>new THREE.Vector3(sign*r*1.002,y,0));const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),64,.0018,4,false);named(g,new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.19,depthWrite:false,roughness:.12}),'glass-mould-seam')}
- // Project the supplied cap photographs onto the actual cap faces. Bake local
- // transforms into geometry so the projection remains fixed while rotating.
- for(const o of model.children){if(p.modelType==='sojourn'&&o.name.startsWith('weathered-cap')||['textured-bronze-stopper','sculpted-leaf-stopper','cut-crystal-stopper','faceted-brushed-cap'].includes(o.name)){
-  if(p.modelType==='sojourn')o.scale.z=1.24;
-  o.updateMatrix();o.geometry.applyMatrix4(o.matrix);o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);o.material.dispose();o.material=referenceMaterial(p,spec,front,reference,true);
- }}
+ // Metallic closures retain their own surface finish at every viewing angle.
  // Front names and marks remain those of the actual product photograph.
  // Dispose material templates not owned by any mesh; clones share texture maps.
  const used=new Set(),usedMaps=new Set();model.traverse(o=>{if(o.material){used.add(o.material);for(const k of ['map','bumpMap','roughnessMap'])if(o.material[k])usedMaps.add(o.material[k])}});for(const m of [glass,liquidMat,silver,gold,bronze])if(!used.has(m)){for(const k of ['map','bumpMap','roughnessMap'])if(m[k]&&!usedMaps.has(m[k]))m[k].dispose();m.dispose()}
@@ -328,7 +370,7 @@ function buildBottle(p,front,reference){
  shell.geometry.computeBoundingBox();
  const size=shell.geometry.boundingBox.getSize(new THREE.Vector3());
  dialog.dataset.dimensions=JSON.stringify({width:size.x,height:size.y,depth:size.z,depthRatio:size.z/size.x});
- dialog.dataset.volumeRevision='4';
+ dialog.dataset.volumeRevision='5';
  dialog.dataset.construction='solid-glass-liquid-2026';dialog.dataset.model=p.modelType;dialog.dataset.surfaces=JSON.stringify(model.children.map(o=>o.name));
 }
 
@@ -345,7 +387,7 @@ async function show(p){
   const ref=p.modelType==='herbarium'?base:await referenceTexture(p);if(ticket!==request||!dialog.open)return;
   disposeModel();buildBottle(p,base,ref);
   while(textures.size>8){const key=textures.keys().next().value;if(key===p.id)break;const old=textures.get(key);textures.delete(key);old.then(t=>t.dispose()).catch(()=>{});}
-  camera.position.set(2.05,.38,6.5);controls.target.set(0,0,0);controls.update();
+  camera.position.set(1.16,.49,6.55);controls.target.set(0,0,0);controls.update();
   status.hidden=true;dialog.dataset.ready='true';render();
 
  }catch(e){console.error('3D rendering:',e);status.textContent='当前无法呈现立体视图，可先查看香水详情。';dialog.dataset.ready='error'}
@@ -361,6 +403,8 @@ export async function mount(item,host){
  if(!dialog)initialize();products=[item];dialog.classList.add('sj-inline');
  dialog.open=true;host.append(dialog);
  const actions=dialog.querySelector('.sj-actions');dialog.querySelector('.sj-bottom').prepend(actions);
+ actions.prepend(dialog.querySelector('.sj-angles'));
+ actions.querySelector('[data-reset]').hidden=true;
  dialog.querySelector('.sj-close').hidden=true;
  await show(item);
  return dialog.dataset.ready==='true';

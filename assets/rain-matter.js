@@ -62,8 +62,7 @@
     };
   }
   function enabled(){
-    if(quiet.matches||document.querySelector('.reduced#finder'))return false;
-    try{return localStorage.getItem('rain-particles')!=='off'}catch{return true}
+    return !quiet.matches&&!document.querySelector('#finder.reduced');
   }
   function node(tag,cls,text){
     const el=document.createElement(tag);el.className=cls;
@@ -203,19 +202,9 @@
   window.RainMaterials={study,catalog,url,enabled,plate};
   const page=document.body.dataset.rainPage;
   if(page==='home'||page==='perfume'||page==='finder'){
-    const bar=node('div','rain-tools');
-    const toggle=node('button','mat-motion');
-    function sync(){
-      document.documentElement.classList.toggle('mat-quiet',!enabled());
-      toggle.textContent=quiet.matches?'动态 · 已减弱':enabled()?'动态 · 开':'动态 · 关';
-      toggle.disabled=quiet.matches;toggle.setAttribute('aria-pressed',String(enabled()));
-    }
-    toggle.addEventListener('click',()=>{
-      try{localStorage.setItem('rain-particles',enabled()?'off':'on')}catch{}
-      sync();
-    });
-    quiet.addEventListener('change',sync);window.addEventListener('storage',sync);sync();
-    if(self===top){bar.append(toggle);document.body.append(bar)}
+    const syncMotion=()=>document.documentElement.classList.toggle('mat-quiet',quiet.matches);
+    quiet.addEventListener('change',syncMotion);
+    syncMotion();
   }
   if(page==='perfume'){
     const id=location.pathname.split('/').pop().replace('.html','');

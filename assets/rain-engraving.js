@@ -141,6 +141,7 @@
   }
 
   const emblems = {sojourn:'rose',world:'prism',feast:'mask',cosmos:'orbit',seasons:'spring',after:'rain',herbarium:'herb'};
+
   window.mountRainEngraving = display => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 500 500');
@@ -155,6 +156,7 @@
       <g transform="translate(493 23)">${corner}</g>
       <g transform="translate(8 478) rotate(180) scale(.84)">${corner}</g>`;
     display.append(svg);
+
     const symbols = svg.querySelectorAll('.rt-emblem');
     const branches = svg.querySelectorAll('.rt-vine,.rt-tendril');
     let previous = -1;
@@ -178,3 +180,145 @@
   };
 })();
 
+// The archive uses the proportions of the three strokes above RAIN.
+// The two wings stretch to the column. The mark keeps its own aspect ratio.
+(() => {
+  const cards=document.querySelectorAll('#pastRain .rs-archive-card');
+  if(!cards.length)return;
+  const svg=(type,view,body)=>{
+    const node=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    node.setAttribute('class',type);
+    node.setAttribute('viewBox',view);
+    node.setAttribute('preserveAspectRatio','none');
+    node.setAttribute('aria-hidden','true');
+    node.setAttribute('focusable','false');
+    node.innerHTML=body;
+    return node;
+  };
+  function foil(id) {
+    return `<defs><linearGradient id="${id}">
+      <stop stop-color="#977132"/><stop offset=".24" stop-color="#e0bb64"/>
+      <stop offset=".46" stop-color="#a47527"/><stop offset=".65" stop-color="#f4d98b"/>
+      <stop offset=".87" stop-color="#916024"/><stop offset="1" stop-color="#cc9745"/>
+    </linearGradient></defs>`;
+  }
+  function rule(i) {
+    const line=document.createElement('span');
+    line.className='rs-rule';
+    line.setAttribute('aria-hidden','true');
+    const wing=(side)=>{
+      const id='rs-gold-'+i+'-'+side;
+      const a=9+Math.sin(i*2.4+side)*5, b=3.5+Math.cos(i+side*2)*2;
+      const flow=`M0 20 C120 20 166 ${20-a} 260 20 S406 ${20+b} 500 20`;
+      return svg('rs-wing','0 0 500 40',foil(id)+
+        `<g stroke="url(#${id})" fill="none">
+          <path d="${flow}" stroke-width=".88" opacity=".76"/>
+        </g>
+        <path class="rs-glint" d="${flow}" pathLength="100" stroke="#fff3ba" stroke-width="1.45" fill="none"/>
+        <circle cx="495" cy="20" r="1.8" fill="#b78539"/>`);
+    };
+    const mark=svg('rs-rain','0 0 48 40',`
+      <g fill="none" stroke="#996d2a" stroke-linecap="round">
+        <path d="M16 11v14" stroke-width="1"/>
+        <path d="M24 9v18" stroke-width="1.3"/>
+        <path d="M32 13v10" stroke-width=".8"/>
+        <path d="M9 28 Q24 33 39 28 M16 32 Q24 34 32 32" stroke-width=".65"/>
+      </g>
+      <circle class="rs-bead" cx="24" cy="6" r="1.6" fill="#b88531"/>`);
+    line.append(wing(0),mark,wing(1));
+    return line;
+  }
+
+  const archive=document.querySelector('#pastRain');
+  const visible=new IntersectionObserver(items=>{
+    for(const item of items)item.target.classList.toggle('rs-visible',item.isIntersecting);
+  },{rootMargin:'60px'});
+  cards.forEach((card,i)=>{
+    if(i)card.prepend(rule(i));
+    card.style.setProperty('--rs-delay',(-i*1.63%8)+'s');
+    visible.observe(card);
+  });
+
+  // A single uninterrupted stroke in archive coordinates. Every turn at a
+  // photograph also forms the entrance to the next one.
+  const plates=Array.from(cards,card=>card.querySelector('.rs-scene'));
+  const ink=svg('rs-thread','0 0 1 1','');
+  archive.append(ink);
+  function drawThread(){
+    const area=archive.getBoundingClientRect();
+    if(!area.height)return;
+    const mobile=matchMedia('(max-width:679px)').matches;
+    const boxes=plates.map(el=>el.getBoundingClientRect());
+    const stops=[],seals=[],cuts=[],weight=[];
+    // Interrupt both strands only at the actual crossing with a divider.
+    archive.querySelectorAll('.rs-rule').forEach(rule=>{
+      const box=rule.getBoundingClientRect(), center=box.top-area.top+box.height/2;
+      const step=mobile?7:5;
+      for(let j=-3;j<=3;j++)cuts.push(`<rect y="${center+step*j-step*.23}" width="100%" height="${step*.46}" fill="black"/>`);
+    });
+    const motifs=['rose','mask','iris','orbit','iris','spring','cedar','herb','prism','orbit','spring','pepper','bud','rain'];
+    const stop=(y,color,alpha=1)=>stops.push(`<stop offset="${y/area.height}" stop-color="${color}" stop-opacity="${alpha}"/>`);
+    let path='',companion='';
+    boxes.forEach(({left,right,width:w,height:h,top,bottom},i)=>{
+      const t=top-area.top, b=bottom-area.top;
+      for(const [y,a] of [[t-16,0],[t+2,1],[t+h*.26,.5],[t+h*.58,1],[b-4,.85],[b+18,0]]){
+        weight.push(`<stop offset="${y/area.height}" stop-color="#c18a36" stop-opacity="${a}"/>`);
+      }
+      const reverse=!mobile&&i%2===1;
+      const x=f=>(reverse?right-w*f:left+w*f)-area.left;
+      const sign=reverse?-1:1;
+      const edge=x(1)+sign*6;
+      const entrance=x(mobile?.14:i?.82:.07);
+      const sweep=5+Math.sin(i*2.3)*4;
+      if(!i) path=`M${entrance} ${t-5}`;
+      else{
+        const last=boxes[i-1].bottom-area.top;
+        const crossing=cards[i].querySelector('.rs-rule').getBoundingClientRect();
+        const middle=crossing.top-area.top+crossing.height/2;
+        if(mobile)stop(last+46,'#b57c31',.18);
+        stop(middle,'#a96e18',mobile?.47:.58);
+        if(mobile)stop(middle+38,'#b57c31',.21);
+        if(mobile){
+          const margin=x(0)-12;
+          path+=` C${margin-3} ${last+10} ${margin} ${last+28} ${margin} ${last+60}
+             S${margin-3} ${t-38} ${margin} ${t-23} Q${margin+3} ${t-5} ${entrance} ${t-5}`;
+        }else{
+          path+=` C${x(.43)} ${last+6} ${x(.58)} ${t-5} ${entrance} ${t-5}`;
+        }
+      }
+      stop(t-10,'#ad782c',.85); stop(t+4,'#c19347');
+      stop(t+.23*h,'#936027'); stop(t+.45*h,'#e4ba60');
+      stop(t+.63*h,'#986324'); stop(b-3,'#d5aa4c'); stop(b+10,'#a77828',.76);
+      if(!i||mobile)path+=` C${x(.43)} ${t-5} ${x(.55)} ${t+sweep} ${x(.82)} ${t-5}`;
+      path+=` C${edge} ${t-12} ${edge+sign*6} ${t+.08*h} ${edge} ${t+.27*h}
+        C${edge-sign*24} ${t+.66*h} ${edge+sign*26} ${b+6} ${x(.77)} ${b+6}`;
+      if(mobile||i===boxes.length-1)path+=` C${x(.56)} ${b+6} ${x(.34)} ${b-sweep} ${x(.09)} ${b+5}`;
+      // The fine return edge diverges only around the plate and rejoins
+      // the main stroke before it leaves the photograph.
+      companion+=`M${entrance} ${t-5}`;
+      if(!i||mobile)companion+=` C${x(.34)} ${t+4} ${x(.59)} ${t-14} ${x(.82)} ${t-5}`;
+      companion+=` C${edge+sign*11} ${t+3} ${edge-sign*13} ${t+.12*h} ${edge} ${t+.27*h}
+        C${edge+sign*12} ${t+.57*h} ${edge-sign*27} ${b-5} ${x(.77)} ${b+6}`;
+      if(mobile||i===boxes.length-1)companion+=` C${x(.56)} ${b+11} ${x(.3)} ${b+1} ${x(.09)} ${b+5}`;
+      const scale=mobile?.53:.61;
+      seals.push(`<use href="#etch-${motifs[i]}" transform="translate(${edge-sign*12} ${t+7}) scale(${scale})"/>`);
+    });
+    ink.setAttribute('viewBox',`0 0 ${area.width} ${area.height}`);
+    ink.innerHTML=`<defs>
+        <linearGradient id="rs-wire" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${area.height}">${stops.join('')}</linearGradient>
+        <linearGradient id="rs-foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${area.height}">${weight.join('')}</linearGradient>
+        <mask id="rs-stitches" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/>${cuts.join('')}</mask>
+        <path id="rs-gold-path" d="${path}"/>
+      </defs>
+      <g mask="url(#rs-stitches)">
+        <use href="#rs-gold-path" stroke="url(#rs-foil)" stroke-width="3.2"/>
+        <use href="#rs-gold-path" stroke="url(#rs-wire)" stroke-width="1.16"/>
+        <use href="#rs-gold-path" class="rs-sheen" stroke="#fff0ad" stroke-width="1.5"/>
+      </g>
+      <path d="${companion}" stroke="url(#rs-wire)" stroke-width=".87"/>
+      <g stroke="#92632d" stroke-width="1.2" stroke-linejoin="round">${seals.join('')}</g>`;
+  }
+  const layout=new ResizeObserver(drawThread);
+  layout.observe(archive);
+  plates.forEach(el=>layout.observe(el));
+})();

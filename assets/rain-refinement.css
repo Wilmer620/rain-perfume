@@ -12,48 +12,41 @@
 @media(min-width:1025px){
  /* Quiet paper, readable navigation and an ordered collection. */
  body[data-rain-page=home] .paper{opacity:.045}
- body[data-rain-page=home] .top-nav-links a{font-size:12px;letter-spacing:.09em;color:#625b50}
- body[data-rain-page=home] .hero-halls{font-size:12px;letter-spacing:.1em;padding:16px 28px;background:transparent;backdrop-filter:none;transition:color .25s,border-color .25s,background .25s}
+ body[data-rain-page=home] .hero-halls{padding:16px 28px;background:transparent;backdrop-filter:none;transition:color .25s,border-color .25s,background .25s}
  body[data-rain-page=home] .hero-halls:hover{background:#b8943e0a;color:#8b691e}
- body[data-rain-page=home] .hero-hall-badge{font-size:10px;border:0;background:none}
- body[data-rain-page=home] .hero-hint span{font-size:11px;animation:none;color:#756b5d}
- body[data-rain-page=home] .sec-label{padding-top:72px;padding-bottom:36px}
- body[data-rain-page=home] .sec-label .title{font-size:36px;letter-spacing:.14em;line-height:1.55}
- body[data-rain-page=home] .sec-label :is(.num,.sec-en){font-size:10px;opacity:1;color:#756b5d;letter-spacing:.18em}
+ body[data-rain-page=home] .hero-hall-badge{border:0;background:none}
+ body[data-rain-page=home] .hero-hint span{animation:none;color:#756b5d}
+
  body[data-rain-page=home] #rainTime{padding-bottom:48px}
  body[data-rain-page=home] .rt-showcase{max-width:1240px}
- body[data-rain-page=home] .rt-catalog-header{margin-bottom:24px;font-size:13px}
- body[data-rain-page=home] .rt-catalog-header>span{font-size:10px;letter-spacing:.12em}
- body[data-rain-page=home] .rt-suite{padding:20px 8px;font-size:14px;color:#756b5d;transition:color .25s ease}
+ body[data-rain-page=home] .rt-catalog-header{margin-bottom:24px}
+
+ body[data-rain-page=home] .rt-suite{padding:20px 8px;color:#756b5d;transition:color .25s ease}
  body[data-rain-page=home] .rt-suite:hover,body[data-rain-page=home] .rt-suite[aria-pressed=true]{color:#8b691e}
- body[data-rain-page=home] .rt-suite small{font-size:10px}
+
  body[data-rain-page=home] .rt-feature{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);min-height:460px;padding:32px 0;gap:24px}
  body[data-rain-page=home] .rt-product-copy{padding:16px 32px 16px 8px}
  body[data-rain-page=home] .rt-product-display{min-height:412px;background:radial-gradient(ellipse at 50% 42%,#fffdf970,#e8dfce45 85%);border:0}
  body[data-rain-page=home] #rtHeroBottle{--bottle-height:324px}
- body[data-rain-page=home] .rt-suite-line{font-size:13px;color:#756b5d;margin-top:8px}
+ body[data-rain-page=home] .rt-suite-line{color:#756b5d;margin-top:8px}
 
  body[data-rain-page=home] #rtProductEnglish{font-size:44px;line-height:1.15;margin:12px 0}
- body[data-rain-page=home] .rt-product-chinese{font-size:22px;letter-spacing:.09em}
- body[data-rain-page=home] .rt-product-line{font-size:14px;line-height:1.95;margin-top:20px;max-width:27em}
- body[data-rain-page=home] .rt-product-notes{font-size:12px;color:#756b5d;margin-top:12px}
+
+ body[data-rain-page=home] .rt-product-line{margin-top:20px;max-width:27em}
+ body[data-rain-page=home] .rt-product-notes{color:#756b5d;margin-top:12px}
  body[data-rain-page=home] .rt-product-detail{font-size:14px;margin-top:20px;padding:12px 0;min-width:160px;transition:color .25s}
 
  body[data-rain-page=home] .rt-mini{padding-bottom:16px;transition:background .3s,border-color .3s}
- body[data-rain-page=home] .rt-mini-name{font-size:12px;letter-spacing:.025em}
- body[data-rain-page=home] .rt-mini>small{font-size:10px}
+
  body[data-rain-page=home] .rt-mini-image{height:118px;--bottle-height:88px}
  body[data-rain-page=home] .rt-cover-brand{font-size:10px;letter-spacing:.13em}
  /* Editions read as an archive, with dates, titles and actions in stable columns. */
  body[data-rain-page=home] #rainSeason{max-width:1240px;padding:0 24px}
 
- body[data-rain-page=home] :is(.diary-intro,.phil-text){font-size:16px;line-height:2.1;letter-spacing:.035em}
- body[data-rain-page=home] .diary-date{font-size:14px;padding:22px 24px}
+ body[data-rain-page=home] .diary-date{padding:22px 24px}
  body[data-rain-page=home] .diary-card{border-radius:0;border-color:var(--rain-detail-line);box-shadow:none}
- body[data-rain-page=home] .diary-body p{font-size:14px;line-height:2.05;letter-spacing:.025em;max-width:56em}
- body[data-rain-page=home] .newsletter .sub{font-size:14px;line-height:1.9}
+ body[data-rain-page=home] .diary-body p{max-width:56em}
  /* The scent journal: captions accompany the image; prose gets a comfortable measure. */
- body[data-rain-page=perfume] .top-nav-links a{font-size:12px;letter-spacing:.075em}
  body[data-rain-page=perfume] .hero.sj-product-hero{gap:56px;padding-bottom:48px}
  body[data-rain-page=perfume] .hero-line{font-size:17px;line-height:1.9;max-width:26em;letter-spacing:.045em}
  body[data-rain-page=perfume] .pf-details{gap:24px;margin-top:32px;max-width:384px}
@@ -61,20 +54,13 @@
  body[data-rain-page=perfume] .pf-details figcaption span{font-size:10px;letter-spacing:.085em}
  body[data-rain-page=perfume] .scent-chapters{font-size:12px;background:#f7f1e6f5}
  body[data-rain-page=perfume] .scent-chapters a{padding:10px 0}
- body[data-rain-page=perfume] .narr-heading h2{font-size:34px;letter-spacing:.035em;line-height:1.55}
  body[data-rain-page=perfume] .narr-text{font-size:15px;line-height:2.05;letter-spacing:.025em;color:#534b41}
  body[data-rain-page=perfume] .narr-text p{margin-bottom:28px}
- body[data-rain-page=perfume] .editorial-eyebrow{font-size:11px;letter-spacing:.12em}
  body[data-rain-page=perfume] .story-visual figcaption{font-size:11px;line-height:1.75;padding:16px 0}
  body[data-rain-page=perfume] .composition-heading{padding-bottom:32px;margin-bottom:40px}
- body[data-rain-page=perfume] .composition-heading h2{font-size:36px;letter-spacing:.07em}
- body[data-rain-page=perfume] .composition-aside span{font-size:10px;letter-spacing:.1em}
  body[data-rain-page=perfume] .pf-materials figcaption [lang=en]{font-size:10px;letter-spacing:.08em}
- body[data-rain-page=perfume] .note-list{font-size:12px;line-height:1.9;color:#756b5d}
  body[data-rain-page=perfume] .nb-note{font-size:13px;line-height:1.9}
- body[data-rain-page=perfume] .note-figure figcaption span{font-size:10px}
  body[data-rain-page=perfume] .pf-journal-copy{padding:40px}
- body[data-rain-page=perfume] .pf-overline{font-size:10px;letter-spacing:.12em}
  /* Chinese narrative and English accompaniment have distinct, legible rhythms. */
  body[data-rain-page=journal] .issue-nav nav{font-size:12px;gap:32px}
  body[data-rain-page=journal] .issue-meta{font-size:11px;font-variant-numeric:tabular-nums;padding:28px 0}
@@ -82,21 +68,13 @@
  body[data-rain-page=journal] .title-row>div{min-width:0;flex:1}
  body[data-rain-page=journal] .title-row>.opening{flex:0 0 250px;padding-right:0;font-size:17px;line-height:1.9}
  body[data-rain-page=journal] .title-row h1{letter-spacing:.065em;line-height:1.4;max-width:18em}
- body[data-rain-page=journal] :is(.lead-copy,.serial-copy,.story-copy,.collector-copy)>p:not(.eyebrow):not(.en-name):not(.rain-en):not(.journal-caption){font-size:14px;line-height:2;max-width:40em}
  body[data-rain-page=journal] :is(.lead-copy,.serial-copy,.story-copy,.collector-copy){text-align:left}
- body[data-rain-page=journal] .rain-en,body[data-rain-page=journal] .journal-caption{font-size:12px;line-height:1.8;color:#756b5d;letter-spacing:.012em;max-width:48em}
- body[data-rain-page=journal] .journal-caption{font-size:12px!important;line-height:1.8!important}
  body[data-rain-page=journal] .journal-subtitle{font-size:12px;margin-top:14px;letter-spacing:.04em}
- body[data-rain-page=journal] :is(.issue-nav,.issue-meta,.text-link,.issue-footer,.journal-audio) .rain-en{font-size:10px;line-height:1.65}
  body[data-rain-page=journal] .fragrance-notes{row-gap:16px;padding-top:24px;margin-top:24px;border-top:1px solid var(--rain-detail-line)}
- body[data-rain-page=journal] .fragrance-notes .rain-en{font-size:11px}
  body[data-rain-page=journal] .text-link{font-size:12px;margin-top:28px;padding:10px 0;transition:color .25s,border-color .25s}
  body[data-rain-page=journal] .section-heading{padding:32px 0;gap:32px;align-items:baseline}
  body[data-rain-page=journal] .inspiration{gap:80px;padding-top:88px;padding-bottom:88px}
  /* Finder typography uses its existing typefaces and dark input ink. */
- body[data-rain-page=finder] .intro-text h1{font-size:44px;letter-spacing:.075em;line-height:1.5}
- body[data-rain-page=finder] .intro-text>p{font-size:16px;line-height:1.9;color:#625b50}
- body[data-rain-page=finder] .question{font-size:32px;line-height:1.8;letter-spacing:.035em;text-wrap:balance}
  body[data-rain-page=finder] :is(.question-subtitle,#question-subtitle,#conclusion-subtitle){font-size:13px;line-height:1.85;color:#756b5d;letter-spacing:.015em}
  body[data-rain-page=finder] textarea{color:#2b2722;line-height:1.9;caret-color:#8b691e;transition:border-color .25s}
  body[data-rain-page=finder] textarea:focus{border-color:#8b691e}
@@ -120,16 +98,12 @@
  body[data-rain-page=home] .hero-frame{inset:80px 64px 64px;border-color:rgba(184,148,62,.16)}
  body[data-rain-page=home] .hero-frame::before{left:-1px;right:auto;top:-1px;width:64px;height:64px;border-top:1px solid var(--gold);border-left:1px solid var(--gold);background:none;opacity:.38}
  body[data-rain-page=home] .hero-frame::after{left:auto;right:-1px;bottom:-1px;width:64px;height:64px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);background:none;opacity:.3}
- body[data-rain-page=home] .hero-sub-en{font-size:11px;letter-spacing:.4em;color:#716653;line-height:1.8;margin-bottom:7px}
- body[data-rain-page=home] .hero-sub-cn{font-size:12px;letter-spacing:.26em;color:#80705a;margin-bottom:32px}
- body[data-rain-page=home] .hero-line{font-size:15px;color:#756650;line-height:2.25;min-height:4.5em}
  body[data-rain-page=home] .hero-gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px auto 20px}
  body[data-rain-page=home] .hero-halls{padding:15px 28px;border-color:rgba(139,105,30,.4);background:rgba(255,253,245,.38);box-shadow:inset 0 1px 0 #fff9,0 5px 20px rgba(112,85,35,.04);transition:transform .4s var(--rain-detail-ease),background .3s,border-color .3s,box-shadow .3s}
  body[data-rain-page=home] .hero-halls:hover{transform:translateY(-3px);border-color:var(--gold);background:rgba(255,253,245,.9);box-shadow:0 8px 24px rgba(112,85,35,.09)}
  body[data-rain-page=home] .hero-hall-status{gap:12px;margin-top:20px}
  body[data-rain-page=home] .hero-hall-badge{color:#80705a}
  body[data-rain-page=home] .hero-scroll-wrap{bottom:25px}
- body[data-rain-page=home] .hero-scroll-inner span{font-size:10px;color:#80705a;letter-spacing:.2em}
  body[data-rain-page=home] .hero-scroll-line{height:28px;background:linear-gradient(var(--gold),transparent)}
  body[data-rain-page=home] .sec-label .num{display:inline-flex;align-items:center;gap:16px}
  body[data-rain-page=home] .sec-label .num::before,body[data-rain-page=home] .sec-label .num::after{content:'';width:28px;height:1px;background:rgba(184,148,62,.35)}
@@ -197,3 +171,234 @@
 @media(prefers-reduced-motion:reduce){
  body[data-rain-page=home] :is(.hero-rain-logo,.hero-title,.hero-gold-line,.hero-sub-en,.hero-sub-cn,.hero-halls,.hero-scroll-inner){animation-delay:0s!important}
 }
+
+/* Reading scale shared by the catalogue, perfume pages, issues and finder.
+   The handwritten letter keeps its own lettering. */
+:root {
+  --rain-song: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+  --rain-latin: "Cormorant Garamond", Garamond, Baskerville, "Times New Roman", serif;
+  --rain-ui: Inter, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --rain-display: clamp(2.125rem, 1.625rem + 2.1vw, 3.5rem);
+  --rain-heading: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --rain-subheading: clamp(1.375rem, 1.125rem + 1vw, 1.875rem);
+  --rain-body: clamp(.9375rem, .875rem + .16vw, 1rem);
+  --rain-action: .875rem;
+  --rain-caption: .75rem;
+  --rain-label: .6875rem;
+}
+body[data-rain-page] .top-nav-links a {
+  font: 400 var(--rain-action)/1.6 var(--rain-ui);
+  letter-spacing: .05em;
+  color: #554e44;
+}
+/* Fine Song strokes on the home page. Small labels need a little more ink. */
+body[data-rain-page=home] {
+  --rain-fine: 250;
+  --rain-light: 300;
+  --rain-small-weight: 350;
+  --rain-ui: var(--rain-song);
+}
+body[data-rain-page=home] .top-nav-links a {
+  font-weight: var(--rain-light);
+  font-size: .9375rem;
+  letter-spacing: .09em;
+  color: #443a30;
+}
+body[data-rain-page=home] :is(.mob-nav a,.hero-hall-badge em) { font-family: var(--rain-song) }
+body[data-rain-page=home] .hero-hall-badge em { font-size: var(--rain-caption); color: #594d40 }
+body[data-rain-page=home] :is(.ft-brand,.man-auth) { font-family: var(--rain-latin); font-weight: var(--rain-light) }
+body[data-rain-page=home] :is(.phil-text,.diary-body,.diary-intro,.man-quote) em { font-weight: 400 }
+body[data-rain-page=home] .sec-label {
+  padding-block: clamp(36px,5vw,72px) clamp(22px,2.5vw,36px);
+}
+body[data-rain-page=home] .sec-label .title {
+  font: var(--rain-fine) var(--rain-heading)/1.45 var(--rain-song);
+  letter-spacing: .12em;
+  text-indent: .12em;
+  margin-block: 8px;
+}
+body[data-rain-page=home] .sec-label :is(.num,.sec-en),
+body[data-rain-page=home] .newsletter .kicker,
+body[data-rain-page=perfume] :is(.notes-eyebrow,.editorial-eyebrow,.pf-overline,.composition-aside span) {
+  font: var(--rain-small-weight, 400) var(--rain-label)/1.6 var(--rain-ui);
+  color: var(--rain-detail-muted);
+  letter-spacing: .14em;
+  opacity: 1;
+}
+body[data-rain-page=home] .sec-label .num { margin: 0; color: var(--gold-d) }
+body[data-rain-page=home] :is(.hero-sub-en,.ft-en) {
+  font: var(--rain-light) var(--rain-caption)/1.65 var(--rain-ui);
+  letter-spacing: .24em;
+  color: #6a5e4f;
+}
+body[data-rain-page=home] :is(.hero-sub-cn,.ft-cn) {
+  font: var(--rain-light) var(--rain-action)/1.7 var(--rain-song);
+  letter-spacing: .22em;
+  color: #594d40;
+}
+body[data-rain-page=home] .hero-sub-cn { margin-bottom: 26px; font-size: .9375rem }
+body[data-rain-page=home] .hero-line {
+  font: var(--rain-light) var(--rain-body)/2 var(--rain-song);
+  letter-spacing: .045em;
+  color: #5c5144;
+}
+body[data-rain-page=home] .hero-halls {
+  font: var(--rain-light) .9375rem/1.6 var(--rain-song);
+  letter-spacing: .08em;
+}
+.hero-halls .halls-en { font: var(--rain-small-weight) var(--rain-caption)/1.5 var(--rain-ui); letter-spacing: .1em }
+body[data-rain-page=home] .hero-hall-badge { font: var(--rain-small-weight) var(--rain-caption)/1 var(--rain-song); font-variant-numeric: tabular-nums }
+body[data-rain-page=home] :is(.hero-halls-mobile-note,.hero-hint span,.hero-scroll-inner span,.ft-copy,.ft-links a),
+body[data-rain-page=perfume] :is(.ft-text,.snav-label,.ret a) {
+  font: var(--rain-small-weight, 400) var(--rain-caption)/1.7 var(--rain-ui);
+  color: var(--rain-detail-muted);
+  letter-spacing: .055em;
+  opacity: 1;
+}
+body[data-rain-page=home] :is(.ft-en,.ft-cn) { opacity: 1 }
+body[data-rain-page=home] .ft-links { flex-wrap: wrap; gap: 14px 28px }
+body[data-rain-page=home] .man-quote { font-family: var(--rain-song); font-weight: var(--rain-light); letter-spacing: .055em; line-height: 2.15 }
+body[data-rain-page=home] .man-auth { letter-spacing: .12em }
+body[data-rain-page=home] :is(.diary-intro,.diary-body p,.newsletter .sub,.phil-text) {
+  font: var(--rain-light) var(--rain-body)/1.95 var(--rain-song);
+  color: #51483e;
+  letter-spacing: .025em;
+}
+body[data-rain-page=home] .phil-text { font-size: clamp(1rem,1.35vw,1.1875rem); line-height: 2.1 }
+body[data-rain-page=home] :is(.phil-text,.founders) em { color: #82601e }
+body[data-rain-page=home] .founders .sign { font: var(--rain-light) 1rem/1.8 var(--rain-song); letter-spacing: .08em }
+body[data-rain-page=home] :is(.diary-date,.nl-toggle-btn,.nl-btn,.nl-msg) {
+  font: var(--rain-light) var(--rain-action)/1.6 var(--rain-ui);
+  letter-spacing: .04em;
+}
+body[data-rain-page=home] .nl-input { min-width: 0; font: var(--rain-light) 1rem/1.5 var(--rain-ui); letter-spacing: .02em }
+body[data-rain-page=home] .nl-toggle-btn { padding: 9px 14px; white-space: nowrap }
+body[data-rain-page=home] .nl-toggle-btn:not(.active) { color: #675e51 }
+body[data-rain-page=home] .nl-btn { min-height: 44px; white-space: nowrap }
+body[data-rain-page=home] .journey-entry-head,
+body[data-rain-page=home] .journey-entry-foot { font: var(--rain-small-weight) var(--rain-caption)/1.7 var(--rain-ui); letter-spacing: .02em }
+.journey-entry-head > span { font-family: var(--rain-ui); font-size: var(--rain-label); letter-spacing: .09em }
+
+@media (max-width: 1024px) {
+  body[data-rain-page=home] .paper { opacity: .075 }
+  body[data-rain-page=home] .hero { padding-bottom: 104px }
+  .hero-hall-status { grid-template-columns: repeat(7,32px); gap: 6px }
+  .hero-scroll-wrap { bottom: 20px }
+  .hero-scroll-line { height: 28px }
+  .rain-finder-entry { width: calc(100% - 32px) }
+  .journey-entry-head, .journey-entry-foot { flex-wrap: wrap; padding-inline: 4px; gap: 6px }
+  .journey-entry-head > a > span { margin-left: 4px }
+}
+@media (max-width: 600px) {
+  body[data-rain-page=home] .hero-halls { display: grid; gap: 3px; width: min(100%, 280px); padding: 12px 24px }
+  .hero-halls .arrow { position: absolute; top: calc(50% - .8em); right: 16px }
+  body[data-rain-page=home] :is(.founders,.newsletter) { padding-inline: 16px }
+  .founders-inner,.nl-inner { padding: 28px 14px }
+  .diary-date { padding: 16px 34px 16px 16px }
+  .diary-body,.diary-card.open .diary-body { padding-inline: 16px 28px }
+  .journey-entry-foot { padding-right: 42px }
+  .journey-entry-foot span { white-space: nowrap }
+  .diary-intro,.newsletter .sub { text-wrap: balance }
+  .nl-inner { width: 100% }
+}
+
+/* Product titles, story headings and note descriptions. */
+body[data-rain-page=perfume] .hero-cn,
+body[data-rain-page=journal] .issue-title .title-row h1 {
+  font: 400 var(--rain-display)/1.35 var(--rain-song);
+  letter-spacing: .065em;
+}
+body[data-rain-page=perfume] .hero-en { font-family: var(--rain-latin); font-size: var(--rain-subheading) }
+body[data-rain-page=perfume] :is(.narr-heading h2,.composition-heading h2,.pf-journal-copy h2),
+body[data-rain-page=journal] :is(.serial-copy,.lead-copy,.collector-copy) h2 {
+  font: 400 var(--rain-heading)/1.5 var(--rain-song);
+  letter-spacing: .055em;
+}
+body[data-rain-page=perfume] :is(.mat-detail .mat-text h3,.chips-label),
+body[data-rain-page=journal] :is(.section-heading h2,.inspiration h2,.serial-detail h2,.story-name h3) {
+  font: 400 var(--rain-subheading)/1.5 var(--rain-song);
+  letter-spacing: .055em;
+}
+body[data-rain-page=perfume] :is(.story-part p,.mat-detail .mat-text p,.hero-rain,.note-mood) {
+  font: 400 var(--rain-body)/1.95 var(--rain-song);
+  letter-spacing: .025em;
+}
+body[data-rain-page=perfume] :is(.note-list,.ingredient-caption,.chip-desc,.pf-journal-link,.mat-study .mat-names) {
+  font: 400 var(--rain-action)/1.8 var(--rain-song);
+  letter-spacing: .02em;
+}
+body[data-rain-page=perfume] :is(.chips-toggle,.scent-chapters,.pf-journal-en,.note-figure figcaption span),
+body[data-rain-page] .rain-tools button { font: 400 var(--rain-caption)/1.65 var(--rain-ui); letter-spacing: .04em }
+
+/* Bilingual issue pages. */
+body[data-rain-page=journal] { min-width: 0 }
+body[data-rain-page=journal] :is(.lead-story,.collector-feature,.serial-pair,.serial-detail,.inspiration) > * { min-width: 0 }
+body[data-rain-page=journal] .original-line { font-size: var(--rain-action) !important }
+body[data-rain-page=journal] :is(.lead-copy,.serial-copy,.collector-copy) h3 { font-family: var(--rain-song); font-weight: 500 }
+body[data-rain-page=journal] :is(.issue-nav nav,.issue-meta,.issue-footer,.journal-audio,.text-link,.fragrance-notes,.eyebrow) {
+  font-size: var(--rain-caption);
+  letter-spacing: .04em;
+}
+body[data-rain-page=journal] :is(.issue-nav,.issue-meta,.text-link,.issue-footer,.journal-audio,.fragrance-notes,.issue-pagination,.eyebrow,.author) .rain-en,
+body[data-rain-page=journal] .journal-editions .edition-item > small {
+  font-size: var(--rain-label);
+  letter-spacing: .01em;
+  line-height: 1.6;
+  color: var(--rain-detail-muted);
+}
+body[data-rain-page=journal] :is(.lead-copy,.serial-copy,.story-copy,.collector-copy,.inspiration-copy,.serial-detail) > p:not(.eyebrow,.en-name,.rain-en,.journal-caption,.journal-english-summary,.detail-caption) {
+  font: 400 var(--rain-body)/1.95 var(--rain-song);
+  letter-spacing: .025em;
+  max-width: 38em;
+}
+body[data-rain-page=journal] .title-row .opening { font: 400 1.0625rem/1.85 var(--rain-song); letter-spacing: .035em }
+body[data-rain-page=journal] :is(.rain-en,.journal-english-summary,.journal-subtitle) {
+  font-size: var(--rain-caption);
+  color: var(--rain-detail-muted);
+  line-height: 1.75;
+  letter-spacing: .012em;
+}
+body[data-rain-page=journal] .journal-caption { font-size: var(--rain-caption) !important; color: var(--rain-detail-muted) }
+body[data-rain-page=journal] .fragrance-notes { grid-template-columns: 72px minmax(0,1fr) }
+body[data-rain-page=journal] :is(.issue-pagination,.section-heading,.author,.story-name) { flex-wrap: wrap; gap: 14px }
+body[data-rain-page=journal] .issue-pagination a { overflow-wrap: anywhere }
+@media (max-width: 1100px) {
+  body[data-rain-page=journal] :is(.lead-story,.collector-feature) > :is(.lead-copy,.collector-copy) { padding: 32px clamp(20px,3.5vw,38px) }
+  body[data-rain-page=journal] .issue-nav nav { flex-wrap: wrap; gap: 12px 20px }
+  body[data-rain-page=journal] .issue-pagination { padding-inline: 20px }
+  body[data-rain-page=journal] .journal-editions .edition-grid { grid-template-columns: repeat(auto-fit,minmax(min(145px,100%),1fr)) }
+}
+@media (max-width: 820px) {
+  body[data-rain-page=journal] .stories-grid > .story:last-child {
+    grid-template-columns: minmax(0,1fr);
+    gap: 28px;
+  }
+  body[data-rain-page=journal] :is(.lead-story,.collector-feature,.serial-pair,.serial-detail,.stories-grid,.inspiration) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+  }
+  body[data-rain-page=journal] :is(.serial-pair,.serial-detail) { padding-inline: 20px; margin-bottom: 40px }
+  body[data-rain-page=journal] :is(.stories-grid,.inspiration,.serial-detail) { row-gap: 32px }
+  body[data-rain-page=journal] :is(.lead-story,.collector-feature) .scene img {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4/3;
+  }
+  body[data-rain-page=journal] .title-row { flex-direction: column; align-items: flex-start; gap: 18px }
+  body[data-rain-page=journal] .issue-nav { flex-wrap: wrap; height: auto; gap: 12px }
+  body[data-rain-page=journal] .journal-audio { padding: 8px 18px; gap: 12px; justify-content: space-between; flex-wrap: nowrap }
+  body[data-rain-page=journal] .journal-audio button { flex: none }
+  body[data-rain-page=journal] .issue-meta { padding: 18px 0; gap: 8px }
+  body[data-rain-page=journal] .issue-meta > * { flex: 1 }
+  body[data-rain-page=journal] .issue-meta time { text-align: right }
+  body[data-rain-page=journal] .issue-nav nav { width: 100%; justify-content: space-between; gap: 12px }
+  body[data-rain-page=journal] .fragrance-index { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  body[data-rain-page=journal] .journal-editions .edition-grid { grid-template-columns: repeat(auto-fit,minmax(min(120px,100%),1fr)) }
+  body[data-rain-page=journal] .journal-editions .section-heading > span { max-width: 100%; text-align: left }
+  body[data-rain-page=journal] .issue-meta { align-items: flex-start }
+}
+@media (max-width: 430px) {
+  body[data-rain-page=journal] .issue-nav nav { display: grid; grid-template-columns: 1fr 1fr }
+  body[data-rain-page=journal] .issue-nav nav a { white-space: normal }
+}
+

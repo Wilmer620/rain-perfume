@@ -1,0 +1,172 @@
+/* One type palette for the bottle, its story and the scent notes. */
+body[data-flacon] {
+  --pf-serif: var(--rain-song);
+  --pf-display: var(--rain-latin);
+  --pf-ink: #211e19;
+  --pf-gutter: clamp(22px,6vw,82px);
+  --pf-paper: #fdf6e4;
+  --pf-line: #a381405c;
+  --journal-rule: var(--pf-line);
+  background: var(--pf-paper);
+  font-family: var(--pf-serif);
+  color: var(--pf-ink);
+}
+body[data-flacon] .top-nav,
+body[data-flacon] .scent-chapters { background: #fdf6e4f2 }
+body[data-flacon] :is(.scent-chapters,.scent-story,.notes,.chips,.pf-journal,.snav) {
+  width: calc(100% - 2 * var(--pf-gutter));
+  min-width: 0;
+}
+body[data-flacon] .hero.sj-product-hero {
+  --pf-stage: clamp(530px,74vh,660px);
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  padding: 102px var(--pf-gutter) 38px;
+  gap: 4vw;
+  min-height: 0;
+  background: var(--pf-paper);
+  color: var(--pf-ink);
+}
+body[data-flacon] .sj-detail-copy { min-width:0; padding-left: 4% }
+body[data-flacon] .hero .hero-kicker {
+  display: flex; align-items: center; justify-content:flex-start; gap: 16px;
+  margin: 0 0 26px;
+  font: 400 14px/1.6 var(--pf-serif); color: #78592d; letter-spacing:.13em;
+}
+body[data-flacon] .hero-kicker::before { width: 34px; background:#ac873f }
+body[data-flacon] .hero-kicker::after, body[data-flacon] .hero-gold { display:none }
+body[data-flacon] .hero .hero-cn {
+  font: 400 var(--rain-display)/1.3 var(--pf-serif);
+  letter-spacing: .075em; color: var(--pf-ink); text-wrap:balance;
+}
+body[data-flacon] .hero .hero-en {
+  font: italic 400 var(--rain-subheading)/1.3 var(--pf-display);
+  letter-spacing:.025em; margin-top: 6px; color: #7f5f30; opacity:1;
+}
+body[data-flacon] .hero .hero-rain {
+  margin-top: 26px; font: 400 16px/1.85 var(--pf-serif); color: #3c362e; letter-spacing:.035em;
+}
+body[data-flacon] .hero .hero-tags { margin: 12px 0 0; align-items:center; gap:12px }
+body[data-flacon] .hero .hero-tag {
+  border: 0; padding:0; background:none; border-radius:0;
+  font: 400 14px/1.8 var(--pf-serif); color: #665844; letter-spacing:.09em;
+}
+body[data-flacon] .hero-tags::before { content:''; width:5px; height:5px; background:#b29249; transform:rotate(45deg) }
+body[data-flacon] .hero .pf-details {
+  grid-template-columns: repeat(2,minmax(0,126px)); gap:16px; margin-top: 34px;
+  padding-top: 20px; max-width:268px; border-top:1px solid var(--pf-line);
+}
+body[data-flacon] .hero .pf-details figcaption { display:none }
+body[data-flacon] .pf-detail-window { background: #eae1cd; outline:1px solid #8c69302c; outline-offset:-1px }
+body[data-flacon] .hero .sj-detail-view {
+  background: none; border:none; height:calc(var(--pf-stage) - 52px);
+}
+.pf-engraving {
+  position:absolute; inset:0; margin:auto; z-index:-1;
+  height:100%; width:100%; pointer-events:none;
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb,var(--glass) 14%,#fff7df),transparent);
+}
+.pf-engraving svg { position:absolute; inset:0; margin:auto; width:100%; height:100%; overflow:visible }
+.pf-engraving .rt-engraving {
+  width:74%; height:85%; fill:none; stroke:#956d37; stroke-width:1.1;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+#sjDetailView [hidden], .story-visual [hidden] {display:none!important}
+body[data-flacon] :is(.editorial-eyebrow,.story-part h3 span,.pf-materials figcaption [lang=en],.chips-label span,.pf-journal-link small,.composition-heading [lang=en]) { display:none }
+body[data-flacon] .narr-heading h2 { font:400 var(--rain-heading)/1.5 var(--pf-serif); text-wrap:balance; max-width:16em }
+body[data-flacon] .story-part h3 { font:400 15px/1.5 var(--pf-serif); color:#735529 }
+body[data-flacon] .narr-text { font:400 15px/2 var(--pf-serif);color:#39342d }
+body[data-flacon] .narr-text .scent-keyword { color:inherit; font-weight:inherit }
+body[data-flacon] .narr-text p {margin:0}
+body[data-flacon] .story-visual { min-width:0; width:100% }
+body[data-flacon] .story-visual figcaption {
+  display:flex; align-items:center; gap:10px; padding:12px 0; justify-content:flex-end;
+  font:400 14px var(--pf-display); color:#5c452a;
+}
+.story-visual figcaption button { padding:0; cursor:pointer; border:none; background:transparent; color:inherit; min-height:42px; font:20px Georgia }
+.story-visual figcaption > button { width:36px }
+.story-visual figcaption button:hover {color:#a27028}
+.story-visual figcaption button:focus-visible {outline:2px solid #936327;outline-offset:3px}
+.pf-thumbnails { margin-right:auto; display:flex; gap:8px }
+body[data-flacon] .pf-thumbnails img { width:clamp(44px,5vw,68px); height:auto; opacity:.62; object-fit:cover; aspect-ratio:6/5 }
+body[data-flacon] .pf-thumbnails button:is([aria-pressed=true],:hover) img {opacity:1}
+.pf-thumbnails button[aria-pressed=true] { box-shadow:0 2px #a47a31 }
+@media (prefers-reduced-motion:no-preference) {
+  .story-visual .pf-image-trigger:not([hidden]) {animation: pf-plate .36s ease-out}
+  @keyframes pf-plate {from {opacity:.62} to {opacity:1}}
+}
+@media(max-width:1000px) {
+  body[data-flacon] { --pf-gutter:4vw }
+  body[data-flacon] .hero.sj-product-hero { gap:2vw; --pf-stage:500px }
+  body[data-flacon] .scent-story { column-gap:32px }
+  body[data-flacon] :is(.narr-heading,.narr-text) { padding-right:0 }
+  body[data-flacon] .pf-journal-copy { padding:24px }
+}
+@media(max-width:800px) {
+  body[data-flacon] { --pf-gutter:clamp(16px,5vw,30px) }
+  body[data-flacon] .top-nav { padding:10px var(--pf-gutter) }
+  body[data-flacon] .hero.sj-product-hero {
+    --pf-stage:clamp(360px,109vw,520px);
+    grid-template-columns: minmax(0,1fr); gap:0; text-align:center;
+    padding:86px var(--pf-gutter) 28px;
+  }
+  body[data-flacon] .sj-detail-copy { display:contents }
+  body[data-flacon] .hero .hero-kicker { justify-content:center; font-size:12px; margin:0 0 9px }
+  body[data-flacon] .hero-kicker::before {display:none}
+
+  body[data-flacon] .hero .hero-en { margin:2px 0 12px }
+  body[data-flacon] .hero .sj-detail-view { grid-row:4 }
+  body[data-flacon] .hero .hero-rain {margin:18px 0 0;font-size:15px}
+  body[data-flacon] .hero .hero-tags {margin:6px 0; justify-content:center}
+  body[data-flacon] .hero .pf-details { margin:14px auto 0; width:100%; justify-content:center; grid-template-columns:repeat(2,105px); border:0; padding:0 }
+  body[data-flacon] .scent-chapters { padding:8px 0; margin:0 auto 24px; font-size:12px; letter-spacing:0 }
+  body[data-flacon] .scent-chapters > span { display:none }
+  body[data-flacon] .scent-chapters > div { gap:0; width:100%;justify-content:space-between }
+  body[data-flacon] .scent-story { grid-template-columns:minmax(0,1fr); gap:18px }
+  body[data-flacon] .scent-story > :is(.story-visual,.narr-heading,.narr-text) { grid-column:1; grid-row:auto; margin:0; padding:0 }
+  body[data-flacon] .narr-heading h2 { max-width:none }
+  body[data-flacon] .narr-text { max-width:none }
+  body[data-flacon] .notes {padding:44px 0 22px}
+  body[data-flacon] .story-visual figcaption {gap:6px}
+  body[data-flacon] .pf-materials figcaption {gap:8px}
+  body[data-flacon] .pf-journal {grid-template-columns:minmax(0,1fr)}
+  body[data-flacon] .pf-journal-copy { padding:24px }
+  body[data-flacon] .pf-journal-image img {width:100%; min-height:0; aspect-ratio:1.65}
+  body[data-flacon] .pyramid {grid-template-columns:minmax(0,1fr);gap:24px}
+  body[data-flacon] .rain-tools { left:auto; right:10px; bottom:10px }
+  body[data-flacon] .rain-tools button { padding:6px 9px; font-size:var(--rain-caption) }
+}
+@media(max-width:360px) {
+  body[data-flacon] .story-visual figcaption { gap:2px }
+  .pf-thumbnails { gap:4px }
+}
+
+
+@media (max-width: 840px) {
+  body[data-flacon] .chips-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px }
+}
+@media (max-width: 620px) {
+  body[data-flacon] .chips, body[data-flacon] .chips-grid { grid-template-columns: minmax(0,1fr) }
+  body[data-flacon] .chips-toggle { grid-area: auto; margin-top: 12px; justify-content: space-between }
+  body[data-flacon] .composition-heading { flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 18px }
+  body[data-flacon] .composition-aside span { margin-top: 4px }
+  body[data-flacon] .hero .hero-en, body[data-flacon] .pf-overline { overflow-wrap: anywhere }
+  body[data-flacon] .chips-label { margin-bottom: 8px }
+}
+
+/* The glass, pencil and signature share one square, including on narrow phones. */
+#sjDetailView { container-type:size }
+#sjDetailView .sj-static {
+  --sheet:min(100cqw,100cqh);
+  --bottle-height:76.923077%;
+  inset:0; width:var(--sheet); height:var(--sheet); margin:auto;
+  pointer-events:none; overflow:hidden;
+}
+#sjDetailView .sj-static img { top:46.538462% }
+#sjDetailView :is(.pf-pencil,.pf-signature,.pf-finished) {
+  position:absolute; inset:0; width:100%; height:100%; display:block
+}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference) {
+  #sjDetailView:not([data-study]) .sj-static { animation:pf-wait 2.5s step-end }
+}
+@keyframes pf-wait { from { opacity:0 } to { opacity:1 } }
+
