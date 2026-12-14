@@ -129,18 +129,86 @@
       ${print('bud',0,25,135,.78)}
     </g>`;
 
-  function botanical(notes) {
-    const material = notes.flat();
-    const has = pattern => material.some(note => pattern.test(note));
-    if (has(/粉红胡椒|黑胡椒|杜松|黑加仑/)) return 'pepper';
-    if (has(/鸢尾|紫罗兰|紫藤/)) return 'iris';
-    if (has(/柠檬|柑橘|佛手柑|青柠/)) return 'citrus';
-    if (has(/玫瑰|牡丹/)) return 'rose';
-    if (has(/柏|杉|雪松/)) return 'cedar';
-    return 'herb';
-  }
-
-  const emblems = {sojourn:'rose',world:'prism',feast:'mask',cosmos:'orbit',seasons:'spring',after:'rain',herbarium:'herb'};
+  // Series seals are independent of the olfactory family printed on the card.
+  const emblems = {sojourn:'compass',world:'spectrum',feast:'carnival',cosmos:'sky',
+    seasons:'wheel',after:'shower',herbarium:'folio'};
+  const families = {
+    花香调:'rose',辛香调:'pepper',木质调:'timber',树脂调:'resin',
+    柑橘调:'citrus',绿叶调:'herb',清新调:'breeze',绿意木质调:'grove'
+  };
+  const engravings = `
+    <g id="etch-star"><path fill="#b68a45" stroke-width=".6" d="M0-6Q.8-.8 5 0Q.8.8 0 6Q-.8.8-5 0Q-.8-.8 0-6Z"/></g>
+    <g id="etch-compass">
+      <circle r="32"/><circle r="27" stroke-width=".7"/>
+      ${repeat(48,i=>`<path transform="rotate(${i*7.5})" d="M0-32V${i%3?-30:-27}" stroke-width=".85"/>`)}
+      ${repeat(8,i=>`<g transform="rotate(${45*i}) scale(${i%2?.58:1})">
+        <path d="M-6-7 0-39 6-7 0 0Z" fill="#faf2df"/><path d="M0-38V0L6-7Z" fill="#b98d4b"/>
+      </g>`)}
+      <circle r="6" fill="#faf2df"/><circle r="2.7" fill="#976425"/>
+    </g>
+    <g id="etch-spectrum">
+      ${repeat(18,i=>`<path transform="rotate(${i*20+10})" d="M0-29V${i%2?-37:-41}" stroke-width=".8"/>`)}
+      ${print('prism',0,0,0,.89)}
+      <path stroke-width=".6" d="M-21-15-13 7M-18-14-13 0M3-31 13-13M6 24 14 12M1 32 13 14"/>
+    </g>
+    <g id="etch-carnival">
+      ${print('mask',0,4,0,.95)}
+      ${[-1,1].map(k=>`<g transform="scale(${k} 1)">
+        <path d="M11-5Q31-48 39-23Q39-14 30-19Q27-25 33-24M11 21Q15 25 17 30"/>
+        <circle cx="17" cy="32" r="2.4"/><path d="M0 3L4 10L0 19L-4 10Z"/>
+      </g>`).join('')}
+    </g>
+    <g id="etch-sky">
+      ${print('orbit',0,0,0,.94)}
+      <circle cx="-27" cy="22" r="5" fill="#e1b76c"/><circle cx="31" cy="-12" r="3.5" fill="#fff6de"/>
+      ${print('star',-15,-20,0,.72)}${print('star',13,17,0,.6)}
+    </g>
+    <g id="etch-wheel">
+      <circle r="37"/><circle r="32" stroke-width=".85" stroke-dasharray="1 3"/>
+      ${repeat(4,i=>`<g transform="rotate(${90*i})"><path d="M0-7V-39M-5-34Q0-43 5-34"/>
+        ${print('star',0,-37,0,.75)}</g>`)}
+      ${print('spring',-14,-14,0,.31)}
+      <circle cx="14" cy="-14" r="6"/>${repeat(12,i=>`<path transform="translate(14 -14) rotate(${i*30})" d="M0-8V-11"/>`)}
+      ${print('leaf',6,5,135,.57)}
+      ${repeat(6,i=>`<path transform="translate(-14 14) rotate(${i*60})" d="M0 0V-11 M-3-8L0-5L3-8"/>`)}
+    </g>
+    <g id="etch-shower">
+      <ellipse cy="23" rx="38" ry="10"/><ellipse cy="23" rx="29" ry="6"/>
+      <path d="M-33-17V0 M-27-28V-10 M32-12V5 M25-27V-16"/>
+      ${print('rain',0,-6,0,.84)}
+      ${print('star',-24,4)}${print('star',30,-23,0,.68)}
+    </g>
+    <g id="etch-folio">
+      <path d="M0 32Q-16 21-36 24V-13Q-16-16 0-5Q17-15 36-13V24Q17 22 0 32ZM0-5V31M-40-9V28Q-13 25 0 35Q18 26 40 28V-9"/>
+      ${[-1,1].map(k=>`<g transform="scale(${k} 1)">${repeat(4,i=>`<path stroke-width=".7" d="M7 ${6+5*i}q10-5 21-5"/>`)}</g>`).join('')}
+      ${print('herb',0,-12,0,.83)}
+    </g>
+    <g id="etch-timber">
+      <path d="M-31 12Q-41-4-20-18L3-31Q22-38 32-20Q43-5 26 9L3 28Z" fill="#f9f1e0"/>
+      <path d="M-13-11L9-25M-4-10L16-22M3-8L24-17M9 4L29-10M9 13L29 0" stroke-width=".85"/>
+      ${repeat(6,i=>`<path transform="translate(-12 10) scale(${1-.15*i})" fill="#faf0db" stroke-width="${1.35/(1-.14*i)}" d="M-22 2C-25-15-8-25 6-21C22-16 25 2 17 13Q4 29-12 20Q-22 14-22 2Z"/>`)}
+      <path d="M-26-6L-14 7L-15-2M-1 11L10 9"/>
+    </g>
+    <g id="etch-resin">
+      ${print('leaf',-2,-15,-67,.94)}
+      <path fill="#fbf2de" d="M-18 19L-2-12 21-20 36-2 29 22 9 33Z"/>
+      <path d="M-18 19L8 13 21-20 26 2 8 13 9 33M8 13L29 22 26 2 36-2M-2-12L8 13"/>
+      <path fill="#f6deb1" d="M-20-22Q-24-9-32 2A12 12 0 1 0-9 2Q-17-10-20-22Z"/>
+      <path d="M-28 3Q-29 9-23 11M-19-33V-27"/>
+      ${print('star',4,-21)}
+    </g>
+    <g id="etch-breeze">
+      ${repeat(4,i=>`<path transform="translate(0 ${i*6})" d="M-37 1C-11-28 3 24 37-5" stroke-width="${i%2?.85:1.55}"/>`)}
+      <path d="M-27-17Q-8-9 13-17C31-25 10-39 6-27Q4-22 11-23M-13 27Q6 41 25 27"/>
+      ${print('star',-11,-25)}${print('star',30,-18,0,.72)}
+    </g>
+    <g id="etch-grove">${print('cedar',7,-7,0,.73)}${print('timber',-8,13,0,.69)}</g>
+    <g id="etch-setting">
+      <circle r="46" fill="#faf3e1" stroke-width=".85"/>
+      <circle r="43" stroke-dasharray=".85 3" stroke-width=".9"/>
+      ${repeat(4,i=>`<g transform="rotate(${i*90+45})">
+        <path d="M-16-44Q0-51 16-44" stroke-width=".72"/>${print('star',0,-47,0,.9)}</g>`)}
+    </g>`;
 
   window.mountRainEngraving = display => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -150,23 +218,26 @@
     const corner = `<g class="rt-inset">
       <g transform="scale(.67 .92)"><g class="rt-vine">${print('scroll',0,0)}</g>
       </g><g class="rt-tendril">${print('drop',0,0)}</g>
+      <use href="#etch-setting"/>
       <use class="rt-emblem" href="#etch-rose"/>
     </g>`;
-    svg.innerHTML = `<defs>${blocks}${specimens}${scroll}</defs>
-      <g transform="translate(493 23)">${corner}</g>
-      <g transform="translate(8 478) rotate(180) scale(.84)">${corner}</g>`;
+    svg.innerHTML = `<defs>${blocks}${specimens}${scroll}${engravings}</defs>
+      <g transform="translate(485 24)">${corner}</g>
+      <g transform="translate(15 477) rotate(180) scale(.91)">${corner}</g>`;
     display.append(svg);
 
     const symbols = svg.querySelectorAll('.rt-emblem');
     const branches = svg.querySelectorAll('.rt-vine,.rt-tendril');
     let previous = -1;
     return {
-      choose(group, notes) {
-        const motif = emblems[group] || 'rose';
-        symbols[0].setAttribute('href','#etch-' + motif);
-        const plant = botanical(notes);
-        symbols[1].setAttribute('href','#etch-' + plant);
-        symbols[1].setAttribute('transform','rotate(165) scale(.94)');
+      choose(group, family) {
+        const series = emblems[group];
+        const scent = families[family];
+        svg.dataset.series = group;
+        svg.dataset.family = family;
+        symbols[0].setAttribute('href','#etch-' + (series || 'compass'));
+        symbols[1].setAttribute('href','#etch-' + (scent || 'herb'));
+        symbols[1].setAttribute('transform','rotate(180) scale(.97)');
       },
       move(value) {
         if (Math.abs(previous - value) < .003) return;

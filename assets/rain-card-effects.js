@@ -122,7 +122,7 @@
     }
     miniature = root.querySelector('#rt-pick-' + key + ' .mat-mini-photo');
     id = key;
-    engraving?.choose(root.dataset.group, lib.catalog[id].notes);
+    engraving?.choose(root.dataset.group, root.dataset.family);
     gesture = null;
     scene.classList.remove('is-dragging');
     const item = lib.catalog[id];

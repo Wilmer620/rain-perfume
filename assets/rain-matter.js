@@ -206,27 +206,6 @@
     quiet.addEventListener('change',syncMotion);
     syncMotion();
   }
-  if(page==='perfume'){
-    const id=location.pathname.split('/').pop().replace('.html','');
-    const figure=document.querySelector('.pf-materials');
-    if(!catalog[id]||!figure)return;
-    // The original panoramic plate remains intact. Its three regions index the close study.
-    const closeup=node('section','mat-detail');figure.after(closeup);
-    const text=node('div','mat-text');closeup.append(text);
-    text.append(node('small','','RAIN   /   MATERIALS'),node('h3','','香材近观'));
-    const body=node('p','','');text.append(body);
-    const viewer=study(closeup,id,{change:(_,i,copy,name)=>{
-      body.textContent=copy;
-      text.querySelector('h3').textContent=name||'香材近观';
-    }});
-    figure.addEventListener('click',e=>{
-      if(!e.target.matches('img'))return;
-      const b=e.target.getBoundingClientRect();
-      viewer.show(Math.min(2,Math.floor((e.clientX-b.left)*3/b.width)));
-      closeup.scrollIntoView({block:'center',behavior:enabled()?'smooth':'instant'});
-    });
-    return;
-  }
   if(!room&&page!=='finder')return;
   const collectors={sojourn:'figment',world:'adorn',feast:'tonight',cosmos:'entropy',seasons:'migration',after:'renew',herbarium:'herbarium'};
   const spectrum=['pause','our-melody','last-word','respiration','rising-sunset','past-dream','prejudice'];

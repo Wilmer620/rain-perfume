@@ -17,13 +17,13 @@ export const PRODUCTS = Object.freeze([
     sequence: '01',
     cn: '自天穹',
     en: 'Fall',
-    short: '雨，落向自己选择的大地。',
+    short: '云低至山巅，雨自天穹而下。',
     notes: Object.freeze([
       Object.freeze(['前调', '臭氧 · 佛手柑 · 银冷杉']),
       Object.freeze(['中调', '雨调 · 鸢尾 · 紫罗兰叶']),
       Object.freeze(['尾调', '白麝香 · 雪松 · 矿物调']),
     ]),
-    narrative: '坠落从高空那层带着臭氧的冷空气开始。佛手柑点亮地平线，银冷杉留下细长针影，方向就在这一刻被选择。穿过云层，雨调贴上玻璃，鸢尾与紫罗兰叶把天光染成克制的灰蓝；落近地面时，白麝香收住呼吸，雪松与矿物调让水滴获得重量。当你选择了方向，下降本身就成为抵达。',
+    narrative: '从高空俯望，万物都在向一滴雨靠近。',
     image: './assets/perfume/cutouts/rain_after_01_fall_cutout_v02.webp',
   }),
   Object.freeze({
@@ -31,13 +31,13 @@ export const PRODUCTS = Object.freeze([
     sequence: '02',
     cn: '穿云间',
     en: 'Drift',
-    short: '雨，悬在云与地之间流浪。',
+    short: '云行山腹，雨未及地。',
     notes: Object.freeze([
       Object.freeze(['前调', '醛香 · 佛手柑 · 薄荷']),
       Object.freeze(['中调', '棉花花 · 木兰花 · 黄瓜']),
       Object.freeze(['尾调', '麝香 · 檀木 · 白琥珀']),
     ]),
-    narrative: '不是所有的雨都急着落地。醛香把云面擦亮，佛手柑与薄荷让风变得清冷透明；棉花花撑起云团的轻，木兰花在散射光里舒展，黄瓜留下几乎无色的水感。漂流渐慢时，麝香贴近皮肤，檀木与白琥珀把无目的的远行收成一处安稳。不急着抵达，是为了在风里多认识自己。',
+    narrative: '天地之间，有一段无所归属的旅程。',
     image: './assets/perfume/cutouts/rain_after_02_drift_cutout_v01.webp',
   }),
   Object.freeze({
@@ -45,13 +45,13 @@ export const PRODUCTS = Object.freeze([
     sequence: '03',
     cn: '碎地霜',
     en: 'Shatter',
-    short: '雨，在触地的瞬间绽放。',
+    short: '雨碎青石，白如薄霜。',
     notes: Object.freeze([
       Object.freeze(['前调', '肉桂 · 红茶 · 大黄']),
       Object.freeze(['中调', '桂花 · 广藿香 · 落叶']),
       Object.freeze(['尾调', '香根草 · 橡苔 · 泥土调']),
     ]),
-    narrative: '触地前最后一秒，肉桂的暖辛撞上冷空气，红茶与大黄把水色染深。雨滴碎开，桂花在水纹里闪过微金，广藿香与落叶释放出被浸湿的气息；随后香根草向下扎根，橡苔贴住石面，泥土调接住所有碎片。碎裂不是消失，你只是渗入更大的世界，换一种方式继续存在。',
+    narrative: '一滴雨落地，刹那间有了无数去向。',
     image: './assets/perfume/cutouts/rain_after_03_shatter_cutout_v02.webp',
   }),
   Object.freeze({
@@ -59,13 +59,13 @@ export const PRODUCTS = Object.freeze([
     sequence: '04',
     cn: '致新生',
     en: 'To What Comes Next',
-    short: '最重要的时刻，是结束之后的第一个瞬间。',
+    short: '长雨初停，天地如新。',
     notes: Object.freeze([
       Object.freeze(['前调', '绿叶 · 佛手柑 · 薄荷']),
       Object.freeze(['中调', '铃兰 · 白茶 · 蕨类']),
       Object.freeze(['尾调', '白麝香 · 雪松 · 琥珀']),
     ]),
-    narrative: '雨停之后，水洼替天空保留一扇向下打开的门。绿叶、佛手柑与薄荷先让倒影透亮，铃兰、白茶与蕨类在水面下舒展；白麝香与雪松托住最后的湿润，琥珀从中央细缝里升起浅金晨光。致新生不回到故事开头，它让结束之后的第一个瞬间，成为推开未来的动作。',
+    narrative: '雨后最先醒来的，是泥土的气息。',
     image: './assets/perfume/cutouts/rain_collection_06_to-what-comes-next_cutout_v01.webp',
   }),
 ]);

@@ -7,31 +7,31 @@ export const SEASONS = Object.freeze({
   spring: {
     id: "spring", number: "01 · SPRING", nameCn: "春之生", nameEn: "BIRTH OF SPRING", short: "春",
     bottle: ASSET_ROOT + "/seasons-spring.webp",
-    story: "第一场雨穿过橙花与铃兰，白茶暖雾升起，蕨叶和湿润泥土重新呼吸。",
+    story: "早春的第一种颜色，近乎透明。",
     notes: { top: "橙花 · 佛手柑 · 绿叶", heart: "铃兰 · 白茶 · 蕨类", base: "白麝香 · 雪松 · 泥土调" },
   },
   summer: {
     id: "summer", number: "02 · SUMMER", nameCn: "夏之长", nameEn: "GROWTH OF SUMMER", short: "夏",
     bottle: ASSET_ROOT + "/seasons-summer.webp",
-    story: "太阳雨切开熟透的无花果，杜松留下清冽阴影，花朵在最盛的日光里同时舒展。",
+    story: "盛夏的白昼很长，足够一枝藤越过窗棂。",
     notes: { top: "无花果 · 杜松", heart: "茉莉 · 玫瑰 · 紫藤", base: "檀木 · 麝香 · 琥珀" },
   },
   autumn: {
     id: "autumn", number: "03 · AUTUMN", nameCn: "秋之收", nameEn: "HARVEST OF AUTUMN", short: "秋",
     bottle: ASSET_ROOT + "/seasons-autumn.webp",
-    story: "桂花与红茶随斜雨沉降，丰盛凝成琥珀，时间从此拥有重量。",
+    story: "一季的日光，尽数收入果实。",
     notes: { top: "桂花 · 红茶 · 佛手柑", heart: "鸢尾 · 纸莎草 · 沉香", base: "安息香 · 香草 · 雪松" },
   },
   winter: {
     id: "winter", number: "04 · WINTER", nameCn: "冬之藏", nameEn: "STILLNESS OF WINTER", short: "冬",
     bottle: ASSET_ROOT + "/seasons-winter.webp",
-    story: "焚香穿过霜雾，树脂在冻雨之下保存微光，为下一次生长保留核心。",
+    story: "冬天最深处，春天已有了轮廓。",
     notes: { top: "焚香 · 榄香 · 醛香", heart: "没药 · 檀木 · 乳香", base: "劳丹脂 · 皮革 · 琥珀" },
   },
   collection: {
     id: "collection", number: "COLLECTION · THE RIVER", nameCn: "新时代迁流", nameEn: "THE RIVER OF SEASONS", short: "河心",
     bottle: ASSET_ROOT + "/seasons-mother-recut-v2.webp",
-    story: "四季不在这里结束。竹叶与白茶把时间重新引回河心，所有经过都成为下一次出发。",
+    story: "河岸年年开着相似的花，水却从未回头。",
     notes: { top: "竹叶 · 薄荷 · 柑橘", heart: "桂花 · 白茶 · 紫藤", base: "白麝香 · 檀木 · 米浆" },
   },
 });

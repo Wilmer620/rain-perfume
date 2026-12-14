@@ -17,7 +17,7 @@
 
   // Paths are sampled only when a study is made. The same pencil marks survive
   // a pause, a replay or a change in frame rate.
-  function study(id) {
+  function study(id, drawingTime) {
     const suite = Object.keys(suites).find(key => suites[key][id]);
     const color = '#' + suites[suite][id];
     const number = Object.keys(suites[suite]).indexOf(id) + 1;
@@ -320,19 +320,20 @@
       pen(d,1.55,.58,ink);
     }
     const rough=strokes.splice(guideEnd);
-    function pace(group,start,span){
+    // Each pass takes a fraction of the drawing time, including pen lifts.
+    function pace(group,from,to){
       const first=group[0].start;
       const end=group[group.length-1];
-      const ratio=span/(end.start+end.duration-first);
+      const ratio=(to-from)*drawingTime/(end.start+end.duration-first);
       for(const stroke of group){
-        stroke.start=start+(stroke.start-first)*ratio;
+        stroke.start=from*drawingTime+(stroke.start-first)*ratio;
         stroke.duration*=ratio;
       }
     }
-    pace(strokes,0,1050);
-    pace(rough,1130,1340);
-    pace(detail,2580,4870);
-    pace(signature,7630,1420);
+    pace(strokes,0,.11);
+    pace(rough,.116,.26);
+    pace(detail,.27,.78);
+    pace(signature,.80,.96);
     return {strokes:[...strokes,...rough,...detail,...signature],signAt:signAt+rough.length};
   }
 
@@ -401,7 +402,8 @@
     sheet.append(canvas);
     return ctx;
   }
-  const {strokes,signAt}=study(id);
+  const transition=4100, end=5000;
+  const {strokes,signAt}=study(id,transition);
   const pencil=layer('pf-pencil');
   const signature=layer('pf-signature');
   const photo=document.createElement('div');
@@ -409,7 +411,13 @@
   sheet.prepend(photo);
   photo.append(image);
   photo.style.opacity=0;
-  const transition=9650, end=11800;
+  const palette=window.RainSpecimens && window.mountRainSpecimens?.(window.RainIngredients[id],id);
+  let waiting=!!palette;
+  palette?.ready.then(()=>{
+    waiting=false;
+    if(host.dataset.study==='running' && elapsed===transition)schedule();
+  });
+  palette?.paint(0,transition,end);
   let frame=0,last=0,elapsed=0,index=0,point=0,visible=false;
   function paint(ctx,s,until) {
     if(until<=point)return;
@@ -437,6 +445,7 @@
     ctx.restore();
   }
   function render(time){
+    palette?.paint(time,transition,end);
     while(index<strokes.length){
       const s=strokes[index];
       if(time<s.start)break;
@@ -464,13 +473,15 @@
   // Stop the clock out of view. Slow image loads hold the completed pencil
   // drawing rather than revealing an empty square.
   function tick(now){
-    if(last)elapsed+=Math.min(80,now-last);
+    if(last)elapsed+=now-last;
     last=now;
-    if(elapsed>=transition && !image.complete){
+    if(elapsed>=transition && (!image.complete || waiting)){
       elapsed=transition;
       render(elapsed);
-      image.addEventListener('load',schedule,{once:true});
-      image.addEventListener('error',finish,{once:true});
+      if(!image.complete){
+        image.addEventListener('load',schedule,{once:true});
+        image.addEventListener('error',finish,{once:true});
+      }
       return;
     }
     if(elapsed>=end || (elapsed>=transition && !image.naturalWidth))return finish();
@@ -491,6 +502,7 @@
     image.removeEventListener('error',finish);
     const ready=image.naturalWidth>0 || !image.complete;
     render(ready?end:transition);
+    if(waiting || !ready)palette?.ready.then(()=>palette.paint(end,transition,end));
     if(ready)pencil.canvas.remove();
     host.dataset.study=ready?'photo':'sketch';
   }
@@ -503,6 +515,7 @@
     host.dataset.study='running';
     document.addEventListener('visibilitychange',schedule);
     quiet.addEventListener('change',finish);
-    observer.observe(sheet);
+    // The specimens can be visible above the bottle on a phone.
+    observer.observe(palette ? host.closest('.sj-product-hero') : sheet);
   }
 })();

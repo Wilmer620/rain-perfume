@@ -254,3 +254,13 @@
   body[data-rain-page=home] :is(.music-btn,.back-top,.fvp) { right: 8px }
 }
 
+
+/* The author is separate from the quoted text and does not shift the controls. */
+#heroLine { min-height: 5.8em }
+#heroLine cite, #rainSeason .rs-excerpt cite {
+  display: block;
+  margin-top: 5px;
+  font: var(--rain-small-weight) var(--rain-caption)/1.6 var(--rain-song);
+  letter-spacing: .045em;
+  color: #766246;
+}

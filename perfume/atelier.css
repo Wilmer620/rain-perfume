@@ -170,3 +170,142 @@ body[data-flacon] .pf-thumbnails button:is([aria-pressed=true],:hover) img {opac
 }
 @keyframes pf-wait { from { opacity:0 } to { opacity:1 } }
 
+
+/* Two botanical studies lie under the lettering, with smaller pieces on top. */
+body[data-flacon] .hero.sj-product-hero:has(.pf-composition) {
+  grid-template-columns:minmax(0,55fr) minmax(0,45fr);
+  gap:0 1vw;max-width:1620px;padding-inline:4vw
+}
+.pf-composition {
+  position:relative;display:grid;place-items:center;isolation:isolate;
+  container-type:inline-size;width:100%;height:clamp(480px,41vw,660px)
+}
+.pf-composition::before {
+  content:"";position:absolute;inset:-10%;z-index:-1;background:var(--pf-paper)
+}
+.pf-palette {position:absolute;inset:0}
+.pf-palette::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("assets/botanicals/trails.svg") center/100% 100% no-repeat
+}
+.pf-note-group {display:contents}
+.pf-ingredient {
+  position:absolute;left:calc(var(--x) + var(--offset,0%));top:var(--y);translate:-50% -50%;
+  display:grid;place-items:center;width:max(44px,var(--size));aspect-ratio:1;z-index:var(--depth);border-radius:50%;
+  background:none;padding:0;border:0;cursor:pointer;
+  font:400 14px/1.5 var(--pf-serif);letter-spacing:.07em;color:#714a1c
+}
+.pf-compact-name [data-slot="0"] {--offset:5%}
+.pf-compact-name [data-slot="1"] {--offset:2%}
+.pf-compact-name [data-slot="3"] {--offset:-4%}
+.pf-ingredient[data-slot="0"] {--strength:.94}
+.pf-ingredient[data-slot="4"] {--strength:.94}
+.pf-ingredient[data-slot="3"] {--strength:.91}
+.pf-ingredient[data-slot="2"],.pf-ingredient[data-slot="5"] {--strength:.68}
+.pf-sample {
+  display:block;position:relative;pointer-events:none;
+  overflow:hidden;transform:rotate(var(--turn));opacity:var(--strength,1);
+  mask-image:linear-gradient(90deg,transparent,#000 2% 98%,transparent),linear-gradient(transparent,#000 2% 98%,transparent);
+  mask-composite:intersect;
+  transition:transform .42s ease,opacity .35s
+}
+.pf-sample :is(.pf-reserve,.pf-note-photo,.pf-ink) {
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block
+}
+.pf-reserve {background:var(--pf-paper);mask-size:100% 100%;mask-repeat:no-repeat;opacity:0}
+.pf-sample .pf-note-photo {opacity:0;object-fit:fill}
+.pf-sample .pf-note-photo[src*="/g-"] {mask-image:radial-gradient(ellipse closest-side,#000 76%,transparent 111%)}
+.pf-note-name {
+  position:absolute;top:93%;left:50%;translate:-50% 4px;opacity:0;
+  white-space:nowrap;pointer-events:none;transition:opacity .24s,translate .24s;
+  text-shadow:0 0 5px #fff,0 0 4px #fff,0 0 3px #fff
+}
+.pf-ingredient:is([data-slot="0"],[data-slot="4"]) .pf-note-name {top:auto;bottom:91%}
+.pf-ingredient[data-slot="3"] .pf-note-name {top:59%;left:97%}
+.pf-ingredient[data-slot="1"] .pf-note-name {top:84%;left:11%}
+.pf-ingredient[data-slot="5"] .pf-note-name {top:99%;left:28%}
+.pf-ingredient:is(:hover,:focus-visible,[aria-pressed=true]) .pf-sample {
+  transform:translateY(-4px) rotate(calc(.75 * var(--turn))) scale(1.06);opacity:1
+}
+.pf-ingredient:focus-visible {outline:1px solid #9e7845;outline-offset:2px}
+.pf-ingredient:is(:hover,:focus-visible):not([aria-pressed=true]) .pf-note-name {opacity:1;translate:-50% 0}
+body[data-flacon] .pf-composition .sj-detail-copy {
+  text-align:center;display:block;padding:0;width:84%;z-index:5;pointer-events:none
+}
+.pf-composition :is(.hero-cn,.hero-kicker,.hero-en,.pf-observation) {
+  position:relative;isolation:isolate;margin-inline:auto;width:fit-content;max-width:100%
+}
+.pf-composition :is(.hero-cn,.hero-kicker,.hero-en,.pf-observation)::after {
+  content:"";position:absolute;inset:-.15em -.35em;z-index:-1;
+  width:auto;height:auto;display:block;opacity:1;
+  background:var(--pf-paper);filter:blur(.32em)
+}
+body[data-flacon] .pf-composition .hero-cn {
+  font-size:9.5cqw;letter-spacing:.055em;text-shadow:0 0 .1em var(--pf-paper)
+}
+body[data-flacon] .pf-compact-name .hero-cn {font-size:12cqw;letter-spacing:.11em}
+.pf-composition .hero-cn::after {opacity:.55;inset:-.08em -.2em;filter:blur(.42em)}
+.pf-composition :is(.hero-kicker,.hero-en) {
+  text-shadow:0 0 4px var(--pf-paper),0 0 7px var(--pf-paper),0 0 12px var(--pf-paper)
+}
+body[data-flacon] .pf-composition .hero-kicker {justify-content:center;margin:0 auto 14px}
+body[data-flacon] .pf-composition .hero-kicker::before {display:none}
+body[data-flacon] .pf-composition .hero-kicker::after {display:block;inset:-.55em -1.8em;opacity:.72;filter:blur(.93em)}
+body[data-flacon] .pf-composition .hero-en {font-size:clamp(20px,4.2cqw,32px);margin:5px auto 0}
+.pf-composition .hero-en::after {inset:-.05em -.35em;filter:blur(.6em)}
+body[data-flacon] .pf-composition .hero-rain {margin:0;text-wrap:balance}
+body[data-flacon] .pf-composition .hero-tags {justify-content:center;margin:9px 0 0}
+.pf-composition .pf-observation {width:43cqw}
+.pf-composition .pf-observation::after {inset:-5% -2%;filter:blur(13px)}
+.pf-composition :is(.pf-observation,.hero-kicker) {text-shadow:0 0 3px var(--pf-paper),0 0 6px var(--pf-paper)}
+.pf-composition .pf-ingredient[data-slot="2"] .pf-note-name {top:auto;bottom:94%}
+body[data-flacon] .hero>.babel-film-entry {grid-column:1;justify-self:center;margin:0 auto!important}
+.pf-observation {display:grid;grid-template-rows:100%;align-items:center;margin-top:14px;height:104px;text-wrap:balance}
+.pf-observation>* {grid-area:1/1;transition:none}
+.pf-inspecting .pf-intro,.pf-note-caption:empty {visibility:hidden;opacity:0}
+.pf-intro,.pf-note-caption {justify-self:center;width:min(100%,44cqw);min-width:0}
+.pf-note-caption {scroll-margin-top:90px}
+.pf-note-title {font:400 20px/1.4 var(--pf-serif);letter-spacing:.07em;color:#734812}
+.pf-note-title span {display:inline-block;white-space:nowrap;font:400 13px var(--pf-serif);margin-left:12px;color:#80643c}
+.pf-note-copy {font:400 15px/1.8 var(--pf-serif);color:#44392b;letter-spacing:.035em;margin-top:6px}
+body[data-flacon] .hero:has(.pf-composition) .pf-details {
+  grid-column:2;justify-self:center;grid-template-columns:repeat(2,78px);gap:14px;mix-blend-mode:multiply;
+  border:0;margin:-14px auto 0;padding:0
+}
+body[data-flacon] .hero:has(.pf-composition) .pf-detail-window {
+  border-radius:50%;outline:1px solid var(--pf-line);outline-offset:3px
+}
+@container (max-width:550px){
+  .pf-ingredient {left:calc(var(--nx) + var(--offset,0%));top:var(--ny)}
+  .pf-composition .pf-observation {width:58cqw}
+  body[data-flacon] .pf-composition .hero-cn {letter-spacing:.04em}
+  body[data-flacon] .pf-composition .hero-kicker {margin-bottom:8px;font-size:12px;letter-spacing:.06em}
+  body[data-flacon] .pf-composition .hero-rain {font-size:14px}
+  .pf-intro,.pf-note-caption {width:100%}
+  .pf-note-title {font-size:17px}
+  .pf-note-title span {font-size:12px;margin-left:6px}
+  .pf-note-copy {font-size:14px;line-height:1.6;margin-top:4px;letter-spacing:0}
+  .pf-observation {margin-top:10px;height:102px}
+  .pf-note-name {font-size:12px;top:94%}
+}
+@container (max-width:336px){
+  .pf-note-copy {font-size:13px;line-height:1.55}
+  .pf-note-title {font-size:16px;line-height:1.25}
+  .pf-note-title span {font-size:11px}
+  .pf-observation {margin-top:6px}
+  body[data-flacon] .pf-composition .hero-en {font-size:18px}
+}
+@media(max-width:800px){
+  body[data-flacon] .hero.sj-product-hero:has(.pf-composition) {
+    --pf-stage:clamp(325px,89vw,448px);
+    grid-template-columns:minmax(0,1fr);padding:72px 3vw 28px;gap:0
+  }
+  .pf-composition {max-width:510px;justify-self:center;height:clamp(382px,104vw,495px)}
+  body[data-flacon] .hero:has(.pf-composition) .sj-detail-view {grid-row:2}
+  body[data-flacon] .hero:has(.pf-composition) .pf-details {grid-column:1;margin:8px auto 0}
+  body[data-flacon] .hero>.babel-film-entry {margin:16px auto!important}
+}
+@media(min-width:769px) and (max-width:800px){body[data-flacon] .hero.sj-product-hero:has(.pf-composition){padding-top:96px}}
+@media(max-width:768px){body[data-flacon] .rain-tools {top:6px;bottom:auto;z-index:205;right:4vw}}
+@media(prefers-reduced-motion:reduce){.pf-sample,.pf-note-name{transition:none}}
+

@@ -285,7 +285,7 @@
       <div class="world-intro-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <button class="world-intro-skip" id="skipWorldIntro" type="button">SKIP · ENTER THE DROP</button>
     </section>
-    <div class="intro"><div class="micro">HALL 02 · REFRACTION OF FEELING</div><h1>一滴雨，<br>七种世界</h1><p>白光进入一滴会呼吸的香水。<br>七种液体，在焦散里拥有自己的颜色。</p><aside class="collector-intro" aria-label="WORLD 典藏瓶介绍"><span>The World Through Me</span><strong>着我之境</strong><p>烟黑棱面收拢白光，七种世界由此折射而生。</p></aside></div>
+    <div class="intro"><div class="micro">HALL 02 · REFRACTION OF FEELING</div><h1>一滴雨，<br>七种世界</h1><p>白光穿过一滴水，分成七种颜色。<br>雨本无色，入暮渐青。</p><aside class="collector-intro" aria-label="WORLD 典藏瓶介绍"><span>The World Through Me</span><strong>着我之境</strong><p>转一转瓶身，看光从哪一面透出来。</p></aside></div>
     <svg class="optics" id="optics" aria-hidden="true">
       <defs>
         <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter><filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter><filter id="blur3"><feGaussianBlur stdDeviation="3.5"/></filter><filter id="glow2"><feGaussianBlur stdDeviation="1.2"/></filter><filter id="glow5"><feGaussianBlur stdDeviation="5"/></filter><filter id="focusGlow"><feGaussianBlur stdDeviation="9"/></filter>
@@ -305,15 +305,15 @@
   <div class="detail-backdrop" id="detail" aria-hidden="true" onclick="if(event.target===this)closeDetail()"><section class="detail exhibit-card" role="dialog" aria-modal="true" aria-labelledby="detailName"><button class="close" onclick="closeDetail()" aria-label="关闭">×</button><div class="detail-index" id="detailIndex"></div><h2 id="detailName"></h2><div class="detail-en" id="detailEn"></div><div class="swatch"></div><div class="detail-poem" id="detailPoem"></div><div class="detail-note">TRANSPARENT LIQUID · PERFUME AS RAIN</div></section></div>
   <script>
     const PRODUCTS=[
-      {n:'01',cn:'脉搏',en:'Pause',color:'#c84e61',rgb:'200,78,97',poem:'雨落下之前，身体先记住了心跳。',notes:{top:'粉红胡椒 · 藏红花 · 柑橘',heart:'土耳其玫瑰 · 五月玫瑰 · 番红花',base:'麝香 · 琥珀 · 檀木'}},
-      {n:'02',cn:'共鸣',en:'Our Melody',color:'#d98245',rgb:'217,130,69',poem:'两种声音相遇，空气开始拥有回声。',notes:{top:'五月玫瑰 · 藏红花 · 荔枝',heart:'土耳其玫瑰 · 沉香 · 广藿香',base:'琥珀 · 麝香 · 乳香'}},
-      {n:'03',cn:'明日',en:'Last Word',color:'#cbb33f',rgb:'203,179,63',poem:'光停在瓶中，等待尚未发生的清晨。',notes:{top:'杜松 · 柏树 · 柠檬皮',heart:'雪松 · 苔藓 · 冷杉香脂',base:'檀木 · 香根草 · 琥珀种子'}},
-      {n:'04',cn:'光合',en:'Respiration',color:'#649260',rgb:'100,146,96',poem:'叶片把雨译成一次缓慢而明亮的呼吸。',notes:{top:'绿叶 · 佛手柑 · 露水',heart:'铃兰 · 白茶 · 蕨类',base:'白麝香 · 雪松木'}},
-      {n:'05',cn:'潮汐',en:'Rising Sunset',color:'#459698',rgb:'69,150,152',poem:'海面升起时，落日仍留在透明的水里。',notes:{top:'海盐 · 柑橘 · 粉红胡椒',heart:'紫罗兰叶 · 鸢尾 · 鼠尾草',base:'浮木 · 龙涎香 · 橡苔'}},
-      {n:'06',cn:'旧心事',en:'Past Dream',color:'#4b6fa6',rgb:'75,111,166',poem:'被雨水洗淡的往事，仍有深蓝的余温。',notes:{top:'焚香 · 佛手柑 · 红茶',heart:'鸢尾 · 纸莎草 · 紫罗兰',base:'檀木 · 香草 · 麝香'}},
-      {n:'07',cn:'我独我',en:'Prejudice',color:'#7c5795',rgb:'124,87,149',poem:'世界退到远处，留下一个完整的自己。',notes:{top:'藏红花 · 粉红胡椒 · 孜然',heart:'大马士革玫瑰 · 沉香 · 没药',base:'皮革 · 琥珀 · 劳丹脂'}}
+      {n:'01',cn:'脉搏',en:'Pause',color:'#c84e61',rgb:'200,78,97',poem:'檐雨忽停，心跳漏了半拍。',notes:{top:'粉红胡椒 · 藏红花 · 柑橘',heart:'土耳其玫瑰 · 五月玫瑰 · 番红花',base:'麝香 · 琥珀 · 檀木'}},
+      {n:'02',cn:'共鸣',en:'Our Melody',color:'#d98245',rgb:'217,130,69',poem:'一弦雨落，满湖应声。',notes:{top:'五月玫瑰 · 藏红花 · 荔枝',heart:'土耳其玫瑰 · 沉香 · 广藿香',base:'琥珀 · 麝香 · 乳香'}},
+      {n:'03',cn:'明日',en:'Last Word',color:'#cbb33f',rgb:'203,179,63',poem:'夜雨迟迟，天将明未明。',notes:{top:'杜松 · 柏树 · 柠檬皮',heart:'雪松 · 苔藓 · 冷杉香脂',base:'檀木 · 香根草 · 琥珀种子'}},
+      {n:'04',cn:'光合',en:'Respiration',color:'#649260',rgb:'100,146,96',poem:'雨歇，整片林子向光舒展。',notes:{top:'绿叶 · 佛手柑 · 露水',heart:'铃兰 · 白茶 · 蕨类',base:'白麝香 · 雪松木'}},
+      {n:'05',cn:'潮汐',en:'Rising Sunset',color:'#459698',rgb:'69,150,152',poem:'雨落潮生，海天共一色。',notes:{top:'海盐 · 柑橘 · 粉红胡椒',heart:'紫罗兰叶 · 鸢尾 · 鼠尾草',base:'浮木 · 龙涎香 · 橡苔'}},
+      {n:'06',cn:'旧心事',en:'Past Dream',color:'#4b6fa6',rgb:'75,111,166',poem:'一场梅雨，旧信里的玫瑰又深了几分。',notes:{top:'焚香 · 佛手柑 · 红茶',heart:'鸢尾 · 纸莎草 · 紫罗兰',base:'檀木 · 香草 · 麝香'}},
+      {n:'07',cn:'我独我',en:'Prejudice',color:'#7c5795',rgb:'124,87,149',poem:'万叶随风，一枝斜出雨外。',notes:{top:'藏红花 · 粉红胡椒 · 孜然',heart:'大马士革玫瑰 · 沉香 · 没药',base:'皮革 · 琥珀 · 劳丹脂'}}
     ];
-    const COLLECTOR_DETAIL={n:'NO.02',cn:'着我之境',en:'The World Through Me',color:'#d1aa5a',rgb:'209,170,90',story:'你不是一块接收光线的幕布——你是改变光线的介质。同一片天空穿过不同的人，折射成完全不同的颜色。着我之境捕捉的正是这种穿透与偏折——你不必去冒险去远方，你已经是一座行走的美术馆：大海在你皮肤上留下盐的刻度，古老街道在你衣领里藏了灰。你不是看过世界——你就是世界被看的方式。',top:'雨滴坠落的一瞬，清冽上扬。<br>苦橙叶·白松香·粉红胡椒',heart:'雨雾在指尖温润弥漫。<br>土耳其玫瑰·沉香·番红花',base:'雨水渗入泥土，留下悠长余韵。<br>皮革·琥珀·苏合香',art:'雨，落在身体美术馆的每一幅画框上。'};
+    const COLLECTOR_DETAIL={n:'NO.02',cn:'着我之境',en:'The World Through Me',color:'#d1aa5a',rgb:'209,170,90',story:'一场雨落遍长街。檐下是青，灯下是金，经过一扇绯红的窗，连水洼里的天空也红了。',top:'苦橙叶·白松香·粉红胡椒',heart:'土耳其玫瑰·沉香·番红花',base:'皮革·琥珀·苏合香',art:'雨本无色，落入眼底才有了青红。'};
     const desktop=[['58.8%','23%',.82,-13],['68.4%','29%',.88,-9],['78.2%','39%',.94,-5],['87.5%','53%',1,1],['74.6%','69.6%',.96,7],['65.3%','74%',.9,11],['57.2%','65%',.84,15]];
     const compact=[['55%','26%',.68,-13],['67%','31%',.72,-9],['78%','39%',.76,-5],['87%','51%',.79,1],['80%','64%',.76,7],['68%','70%',.72,11],['55%','64%',.68,15]];
     const stage=document.getElementById('stage'),bottles=document.getElementById('bottles'),caustics=document.getElementById('caustics'),rays=document.getElementById('rays'),drop=document.getElementById('drop'),optics=document.getElementById('optics'),particleField=document.getElementById('particleField');

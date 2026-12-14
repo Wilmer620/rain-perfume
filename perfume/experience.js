@@ -48,8 +48,7 @@
   </svg>`;
   view.prepend(frame);
   const engraving = window.mountRainEngraving?.(frame);
-  const notes = [...document.querySelectorAll('.chip-name')].map(n=>n.textContent);
-  engraving?.choose(document.body.dataset.flacon, notes);
+  engraving?.choose(document.body.dataset.flacon, document.querySelector('.hero-tag').textContent.trim());
 
   const series = document.querySelector('.hero-kicker');
   const tags = document.querySelectorAll('.hero-tag');
