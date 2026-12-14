@@ -4,10 +4,7 @@
   const veil = document.getElementById('entrance');
   const film = veil.querySelector('video');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const replay = new URLSearchParams(location.search).get('intro') === 'replay';
-  let seen = false;
-  try { seen = sessionStorage.getItem('_rv') === '1'; } catch {}
-  if (reduced.matches || (!replay && (seen || location.hash || window.self !== window.top))) return;
+    if (reduced.matches || window.self !== window.top) return;
 
   const hero = veil.closest('.hero');
   const word = hero.querySelector('.hero-title');
@@ -115,7 +112,7 @@
   function invalidate() { landing = null; lastTime = -1; }
   function guard() {
     clearTimeout(watchdog);
-    if (!document.hidden) watchdog=setTimeout(skip,12000);
+    if (!document.hidden) watchdog=setTimeout(skip,4500);
   }
   listen(veil,'click',skip);
   listen(window,'keydown',e => {
@@ -130,9 +127,7 @@
   listen(reduced,'change',skip);
   listen(film,'error',skip);
   listen(film,'ended',()=>finish(true));
-  listen(film,'playing',()=>{
-    try { sessionStorage.setItem('_rv','1'); } catch {}
-  });
+  listen(film,'playing',()=>{});
   listen(film,'timeupdate',guard);
   listen(document,'visibilitychange',()=>{
     if (document.hidden) film.pause();
