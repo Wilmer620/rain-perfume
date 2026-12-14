@@ -1,0 +1,55 @@
+/* All perfume pages: original bottle, a continuous scent still life, an editorial ending. */
+body[data-perfume-enriched]{--pf-stone:#e7e3da;--pf-slate:#60676a}
+body[data-perfume-enriched] .hero.sj-product-hero{padding-top:112px;padding-bottom:32px;min-height:744px;gap:40px}
+body[data-perfume-enriched] .sj-detail-copy{padding-left:0}
+.pf-details{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:360px;margin-top:40px}
+.pf-details figure{margin:0;min-width:0}
+.pf-detail-window{aspect-ratio:170/132;position:relative;overflow:hidden;background:linear-gradient(135deg,#e9e5db,#f3eee5)}
+.pf-detail-window img{position:absolute;width:var(--detail-w);height:auto;max-width:none;left:var(--detail-x);top:var(--detail-y);transform:none}
+
+
+.pf-details figcaption{padding-top:12px;font-size:11px;letter-spacing:.04em;color:var(--ink2)}
+.pf-details figcaption span{display:block;font:8px/1.8 Inter,sans-serif;letter-spacing:.12em;color:var(--journal-muted);margin-top:4px}
+body[data-perfume-enriched] .scent-chapters{margin-bottom:48px;padding:20px 0}
+body[data-perfume-enriched] .scent-story{column-gap:64px;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+body[data-perfume-enriched] .story-visual img{aspect-ratio:6/5;object-fit:cover}
+body[data-perfume-enriched] .narr-heading{padding-top:8px}
+body[data-perfume-enriched] .narr-text{font-size:14px}
+body[data-perfume-enriched] .notes{padding-top:72px;padding-bottom:48px}
+body[data-perfume-enriched] .composition-heading{padding-bottom:28px;margin-bottom:32px}
+.pf-materials{margin:0 0 32px}
+.pf-materials>img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+.pf-materials figcaption{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--journal-rule);font-size:11px;letter-spacing:.06em;color:var(--ink2)}
+.pf-materials figcaption [lang=en]{font:9px/1.8 Inter,sans-serif;letter-spacing:.12em;color:var(--journal-muted)}
+body[data-perfume-enriched] .pyramid{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;max-width:none}
+body[data-perfume-enriched] .nb{margin-top:0;padding-left:20px;border-left:1px solid var(--journal-rule)}
+body[data-perfume-enriched] .nb::before{display:none}
+body[data-perfume-enriched] .nb-index{font-size:28px;top:0;opacity:.22}
+body[data-perfume-enriched] .nb-stage{margin-bottom:12px}
+body[data-perfume-enriched] .nb-stage .zh{font-size:16px}
+body[data-perfume-enriched] .note-figure{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+body[data-perfume-enriched] .scent-image{flex:0 0 84px;width:84px;aspect-ratio:1;mask-image:none;mix-blend-mode:multiply}
+body[data-perfume-enriched] .note-figure figcaption{display:block;border:0;padding:0;margin:0;font-size:18px}
+body[data-perfume-enriched] .note-figure figcaption span{display:block;font-size:8px;margin-top:4px}
+body[data-perfume-enriched] .nb-note{font-size:12px}
+body[data-perfume-enriched] .note-mood{min-height:0;display:block}
+body[data-perfume-enriched] .note-list{display:block;padding-top:8px;margin-top:4px;font-size:10px}
+body[data-perfume-enriched] .chips{padding-top:32px;padding-bottom:40px}
+.pf-journal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-width:1296px;width:calc(100% - 144px);margin:0 auto 48px;background:var(--pf-stone)}
+.pf-journal-image{display:block;overflow:hidden;min-width:0}
+.pf-journal-image img{display:block;width:100%;height:332px;object-fit:cover;object-position:50% 30%;transition:transform .7s ease}
+.pf-journal-image:hover img{transform:scale(1.025)}
+.pf-journal-copy{padding:40px 48px;align-self:center}
+.pf-overline{font:9px/1.8 Inter,sans-serif;letter-spacing:.16em;color:var(--pf-slate);margin-bottom:22px}
+.pf-journal-copy h2{font:400 27px/1.6 'Noto Serif SC',serif;letter-spacing:.035em}
+.pf-journal-en{font:11px/1.8 Inter,sans-serif;color:var(--journal-muted);margin:8px 0 24px}
+.pf-journal-copy>p:not([class]){font-size:11px;letter-spacing:.06em;color:var(--ink2)}
+.pf-journal-link{display:block;width:max-content;max-width:100%;font-size:12px;color:var(--ink);margin-top:22px;padding-bottom:8px;border-bottom:1px solid var(--journal-rule)}
+.pf-journal-link>span{margin-left:32px;color:var(--gold-d)}
+.pf-journal-link small{display:block;font:8px/1.8 Inter,sans-serif;color:var(--journal-muted);letter-spacing:.12em;margin-top:5px}
+.pf-journal a:focus-visible{outline:2px solid var(--gold-d);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.pf-journal-image img{transition:none}}
+
+body[data-perfume-enriched] .hero.collection .pf-details figcaption{color:#d8c9af}body[data-perfume-enriched] .hero.collection .pf-details figcaption span{color:#b5a890}
+body[data-perfume-enriched] .pf-materials>img{aspect-ratio:3/1;object-fit:cover}body[data-perfume-enriched] .pf-journal-copy h2{font-size:25px}body[data-perfume-enriched] .pf-journal-link{line-height:1.8}
+body[data-perfume-enriched] .pf-botanical-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#eee8dc;padding:12px 24px}body[data-perfume-enriched] .pf-botanical-grid .scent-image{width:100%;aspect-ratio:9/8;flex:none;mask-image:none;mix-blend-mode:multiply}body[data-perfume-enriched] .pf-botanical-grid>div+div{border-left:1px solid #b6aa9026}

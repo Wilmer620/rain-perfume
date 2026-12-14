@@ -1,0 +1,74 @@
+/* RAIN scent journal: product-specific photography, offset botanical studies, quiet typography. */
+body[data-design="scent-journal"]{--journal-rule:rgba(86,72,49,.2);--journal-muted:#796f60;--journal-sheet:#eee7db;--journal-ease:cubic-bezier(.22,1,.36,1)}
+body[data-design] :is(#scent-story,#composition,#ingredients-title){scroll-margin-top:112px}
+body[data-design] .scent-chapters{max-width:1296px;margin:0 auto 64px;padding:24px 0;border-top:1px solid var(--journal-rule);display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.08em;color:var(--journal-muted)}
+body[data-design] .scent-chapters>span{font-family:Georgia,serif;font-style:italic;font-size:13px;letter-spacing:.04em}
+body[data-design] .scent-chapters>div{display:flex;gap:40px}
+body[data-design] .scent-chapters a{color:var(--journal-muted);padding:8px 0;border-bottom:1px solid transparent;transition:color .25s ease,border-color .25s ease}
+body[data-design] .scent-chapters a:hover{color:var(--ink);border-color:var(--gold)}
+body[data-design] .scent-chapters a:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+body[data-design] .scent-story{max-width:1296px;margin:0 auto;padding:0;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:88px;row-gap:24px;align-items:start}
+body[data-design] .story-visual{grid-column:1;grid-row:1 / span 2;margin:0;align-self:center}
+body[data-design] .story-visual img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--journal-sheet)}
+body[data-design] .story-visual figcaption{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--journal-rule);font-size:10px;color:var(--journal-muted);letter-spacing:.08em}
+body[data-design] .story-visual figcaption span:last-child{font-family:Georgia,serif;font-style:italic;font-size:12px;letter-spacing:.02em}
+body[data-design] .narr-heading{grid-column:2;align-self:end;padding:24px 24px 0 0}
+body[data-design] .editorial-eyebrow{font-size:10px;letter-spacing:.16em;margin-bottom:24px;color:var(--journal-muted)}
+body[data-design] .narr-heading h2{font-size:34px;line-height:1.65;letter-spacing:.045em;font-weight:400;max-width:15em}
+body[data-design] .narr-text{grid-column:2;padding-right:24px;font-size:14px;line-height:2.2;color:var(--ink2);letter-spacing:.025em;max-width:42em}
+body[data-design] .narr-text p{margin-bottom:24px;text-align:left}
+body[data-design] .notes{max-width:1296px;padding:112px 0 80px}
+body[data-design] .composition-heading{display:flex;justify-content:space-between;align-items:flex-end;padding:0 0 40px;border-bottom:1px solid var(--journal-rule);margin-bottom:64px}
+body[data-design] .notes-eyebrow{text-align:left;margin-bottom:20px;font-size:10px;letter-spacing:.18em;color:var(--journal-muted)}
+body[data-design] .composition-heading h2{font-family:'Noto Serif SC',serif;font-size:40px;line-height:1.3;font-weight:400;letter-spacing:.08em}
+body[data-design] .composition-aside{font-family:'Noto Serif SC',serif;font-size:14px;color:var(--ink2);line-height:1.8;padding-bottom:2px}
+body[data-design] .composition-aside span{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.18em;color:var(--journal-muted);margin-top:12px}
+body[data-design] .pyramid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,.92fr);gap:72px;align-items:start;max-width:1200px;margin:0 auto}
+body[data-design] .nb{border-bottom:0;padding:0;margin:0;transition:none;overflow:visible}
+body[data-design] .nb--heart{margin-top:64px}
+body[data-design] .nb--base{margin-top:128px}
+body[data-design] .nb::before{content:'';display:block;height:40px;width:1px;background:var(--gold);opacity:.45;margin:0 0 24px}
+body[data-design] .nb--heart::before{height:64px}
+body[data-design] .nb--base::before{height:88px}
+body[data-design] .nb-index{top:0;right:0;font-family:Georgia,serif;font-size:48px;line-height:1;font-weight:400;opacity:.14;color:var(--ink);transition:none}
+body[data-design] .nb:hover .nb-index{opacity:.14;color:var(--ink);transform:none}
+body[data-design] .nb-stage{margin:0 0 24px;gap:16px;align-items:baseline}
+body[data-design] .nb-stage .zh{font-size:18px;font-weight:400;letter-spacing:.12em}
+body[data-design] .nb-stage .en{font-family:Georgia,serif;font-size:12px;letter-spacing:.02em;color:var(--journal-muted);opacity:1}
+body[data-design] .note-figure{position:relative;margin:0 0 24px}
+body[data-design] .scent-image{width:100%;aspect-ratio:9/8;transform:none;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 74%,transparent 91%);transition:filter .6s var(--journal-ease)}
+body[data-design] .note-figure figcaption{display:flex;align-items:baseline;margin-top:8px;padding-top:16px;border-top:1px solid var(--journal-rule);font-size:22px;letter-spacing:.06em;color:var(--ink)}
+body[data-design] .note-figure figcaption span{font-size:9px;color:var(--journal-muted);letter-spacing:.1em}
+body[data-design] .nb-note{font-size:13px;line-height:2}
+body[data-design] .note-mood{min-height:52px;color:var(--ink2)}
+body[data-design] .note-list{padding-top:16px;margin-top:8px;font-size:11px;color:var(--journal-muted);line-height:2.1;letter-spacing:.035em}
+body[data-design] .chips{max-width:1296px;padding:48px 0 72px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;border-top:1px solid var(--journal-rule)}
+body[data-design] .chips-label{font-size:26px;letter-spacing:.08em;margin-bottom:16px}
+body[data-design] .chips-label span{font-size:9px;letter-spacing:.16em;color:var(--journal-muted);margin-left:24px;vertical-align:middle}
+body[data-design] .ingredient-caption{grid-column:1;font-size:12px;margin-bottom:0;color:var(--journal-muted)}
+body[data-design] .chips-toggle{grid-column:2;grid-row:1 / span 2;align-self:center;display:flex;align-items:center;gap:40px;font-size:12px;letter-spacing:.06em;margin:0;padding:16px 0;background:none;border-color:var(--journal-rule)}
+body[data-design] .chips-toggle::after{content:'+';font-family:Georgia,serif;font-size:25px;line-height:1;font-weight:400}
+body[data-design] .chips-toggle[aria-expanded="true"]::after{content:'−'}
+body[data-design] .chips-grid{grid-column:1 / -1;margin-top:40px;gap:32px 64px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-design] .chips-grid:not(.open){margin-top:0}
+body[data-design] .chip{padding:0 0 24px;border-color:var(--journal-rule)}
+body[data-design] .chip-name{font-size:15px;letter-spacing:.06em;margin-bottom:12px}
+body[data-design] .chip-desc{font-size:13px;line-height:2;color:var(--ink2)}
+body[data-design] .snav{max-width:1296px;margin:24px auto 0;padding:32px 0 0;border-top:1px solid var(--journal-rule)}
+body[data-design] .snav-label{text-align:left;font-size:10px;color:var(--journal-muted);letter-spacing:.16em}
+body[data-design] .snav-pn{justify-content:space-between;gap:32px}
+body[data-design] .snav-pn a{border:0;border-radius:0;padding:24px 0;font-size:16px;color:var(--ink);background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-design] .snav-pn a:hover{color:var(--gold-d)}
+body[data-design] .ret{margin:40px 0 64px}
+body[data-design] .ret a{border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:11px;color:var(--journal-muted);letter-spacing:.08em}
+/* A desktop page gutter, shared by every chapter, rather than viewport-specific patches. */
+body[data-design] :is(.scent-chapters,.scent-story,.notes,.chips,.snav){width:calc(100% - 144px)}
+
+/* Sparse editorial emphasis; the logo and product title keep their original styling. */
+body[data-design] .narr-text .scent-keyword{color:var(--gold-d);font-style:normal;font-weight:500;background:none;padding:0}
+
+/* Two short passages: inspiration, then a concrete moment. */
+body[data-design] .story-part+ .story-part{margin-top:24px;padding-top:24px;border-top:1px solid var(--journal-rule)}
+body[data-design] .story-part h3{display:flex;gap:16px;align-items:baseline;font-size:13px;font-weight:400;letter-spacing:.08em;color:var(--ink);margin:0 0 12px}
+body[data-design] .story-part h3 span{font-family:Inter,sans-serif;font-size:9px;font-weight:400;letter-spacing:.15em;color:var(--journal-muted)}
+body[data-design] .story-part p{margin:0;line-height:2.05}

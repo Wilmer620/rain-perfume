@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17100e">
+  <title>灵感盛宴 · A Feast of Instinct | RAIN</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="feast.css">
+  <link rel="stylesheet" href="feast-motion.css">
+  <link rel="stylesheet" href="feast-resilience.css">
+  <link rel="stylesheet" href="../rain-shell.css">
+<link rel="stylesheet" href="../../assets/rain-materials.css">
+</head>
+<body>
+  <header class="rain-shell rain-shell--feast">
+    <a class="rain-shell-logo" href="../../index.html" aria-label="返回 RAIN 主站">
+      <svg viewBox="0 0 260 64" aria-hidden="true"><line class="rain-shell-drop" x1="122" y1="4" x2="122" y2="18" stroke-width=".7"/><line class="rain-shell-drop" x1="130" y1="2" x2="130" y2="20" stroke-width=".9"/><line class="rain-shell-drop" x1="138" y1="6" x2="138" y2="16" stroke-width=".5"/><circle class="rain-shell-gold" cx="130" cy="1" r=".8"/><text class="rain-shell-word" x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10">RAIN</text><line class="rain-shell-gold" x1="28" y1="43.5" x2="232" y2="43.5" stroke-width=".25"/><text class="rain-shell-sub" x="130" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="6" opacity=".55">PERFUME AS RAIN</text><text class="rain-shell-sub" x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="7" letter-spacing="4" opacity=".5">香水之雨</text></svg>
+    </a>
+    <a class="rain-shell-return" href="../index.html"><span class="rain-shell-return-arrow" aria-hidden="true">←</span><span>返回漂浮总馆</span></a>
+  </header>
+  <main class="pavilion" id="pavilion" data-mode="reveal">
+    <div class="scene" aria-hidden="true">
+      <img
+        class="scene-image"
+        src="assets/feast/rain_feast_collector_scene_v02.webp"
+        alt=""
+      >
+      <div class="scene-wash"></div>
+      <div class="rain-field"></div>
+      <div class="candle-glow"></div>
+      
+    </div>
+
+    <div class="theatre-curtain" aria-hidden="true">
+      <div class="curtain-panel curtain-panel--left"><span></span></div>
+      <div class="curtain-panel curtain-panel--right"><span></span></div>
+      <div class="curtain-valance"></div>
+      <div class="curtain-seal"><strong>RAIN</strong><small>THE NIGHT BANQUET</small></div>
+    </div>
+
+    <header class="brand-heading">
+      <p class="eyebrow">RAIN · PERFUME AS RAIN</p>
+      <h1><span>A FEAST OF INSTINCT</span><em>灵感盛宴</em></h1>
+    </header>
+
+    <aside class="entry-narrative" id="entryNarrative" aria-label="灵感盛宴入馆介绍">
+      <p>灵感不是被找到的——<em>是在一顿盛宴中被唤醒的。</em></p>
+      <p>六个瞬间、六种角色、六种不同的沉醉方式。</p>
+      <p>你只需要闻到它们，然后想起自己曾经是谁。</p>
+    </aside>
+
+    <section
+      class="banquet-stage"
+      id="banquetStage"
+      aria-label="可旋转的灵感盛宴香水展台"
+      tabindex="0"
+    >
+      <div class="banquet-table" aria-hidden="true">
+        <span class="table-ring table-ring-outer"></span>
+        <span class="table-ring table-ring-inner"></span>
+      </div>
+
+      <button class="collector-host" id="collectorHost" type="button" aria-label="查看典藏香水今夜唯我详情">
+        <img
+          class="host-mask"
+          id="hostMask"
+          src="assets/feast/rain_feast_nocturne_mask_cutout_v02.webp"
+          alt="夜宴主人的黑金长面具"
+        >
+        <div class="collector-aura" aria-hidden="true"></div>
+        <img
+          class="collector-bottle"
+          src="assets/feast/rain_feast_collector_cutout_v01.webp"
+          alt="RAIN 灵感盛宴典藏款今夜唯我"
+        >
+        <div class="collector-label">
+          <span>THE HOST · 00</span>
+          <strong>今夜唯我</strong>
+          <em>Tonight, Only I Remain</em>
+        </div>
+      </button>
+
+      <div class="banquet-seats" id="banquetSeats" aria-label="灵感盛宴六款香水">
+        <button class="banquet-seat" type="button" data-product="face" style="--x:-430px;--y:44px;--scale:.82;--depth:25">
+          <img class="seat-mask" src="assets/feast/rain_feast_01_face_mask_cutout_v01.webp" alt="Face 皮囊主题面具">
+          <img class="seat-bottle" src="assets/feast/rain_feast_01_face_cutout_v01.webp" alt="Face 皮囊香水瓶">
+          <span class="seat-label"><small>01</small><strong>Face</strong><em>皮囊</em></span>
+        </button>
+        <button class="banquet-seat" type="button" data-product="gone" style="--x:-270px;--y:-112px;--scale:.72;--depth:18">
+          <img class="seat-mask" src="assets/feast/rain_feast_02_gone_mask_cutout_v01.webp" alt="Gone 隐身衣主题面具">
+          <img class="seat-bottle" src="assets/feast/rain_feast_02_gone_cutout_v01.webp" alt="Gone 隐身衣香水瓶">
+          <span class="seat-label"><small>02</small><strong>Gone</strong><em>隐身衣</em></span>
+        </button>
+        <button class="banquet-seat" type="button" data-product="wait" style="--x:270px;--y:-112px;--scale:.72;--depth:18">
+          <img class="seat-mask" src="assets/feast/rain_feast_03_wait_mask_cutout_v01.webp" alt="Wait 等待主题面具">
+          <img class="seat-bottle" src="assets/feast/rain_feast_03_wait_cutout_v01.webp" alt="Wait 等待香水瓶">
+          <span class="seat-label"><small>03</small><strong>Wait</strong><em>等待</em></span>
+        </button>
+        <button class="banquet-seat" type="button" data-product="bliss" style="--x:430px;--y:44px;--scale:.82;--depth:25">
+          <img class="seat-mask" src="assets/feast/rain_feast_04_bliss_mask_cutout_v01.webp" alt="Bliss 欢愉主题面具">
+          <img class="seat-bottle" src="assets/feast/rain_feast_04_bliss_cutout_v01.webp" alt="Bliss 欢愉香水瓶">
+          <span class="seat-label"><small>04</small><strong>Bliss</strong><em>欢愉</em></span>
+        </button>
+        <button class="banquet-seat" type="button" data-product="stay" style="--x:235px;--y:150px;--scale:1.05;--depth:70">
+          <img class="seat-mask" src="assets/feast/rain_feast_05_stay_mask_cutout_v01.webp" alt="Stay 侍者主题面具">
+          <img class="seat-bottle" src="assets/feast/rain_feast_05_stay_cutout_v01.webp" alt="Stay 侍者香水瓶">
+          <span class="seat-label"><small>05</small><strong>Stay</strong><em>侍者</em></span>
+        </button>
+        <button class="banquet-seat" type="button" data-product="decree" style="--x:-235px;--y:150px;--scale:1.05;--depth:70">
+          <img class="seat-mask" src="assets/feast/rain_feast_06_decree_mask_cutout_v01.webp" alt="Decree 号令主题面具">
+          <img class="seat-bottle" src="assets/feast/rain_feast_06_decree_cutout_v01.webp" alt="Decree 号令香水瓶">
+          <span class="seat-label"><small>06</small><strong>Decree</strong><em>号令</em></span>
+        </button>
+      </div>
+
+      <p class="drag-hint"><span aria-hidden="true">←</span> 拖拽旋转夜宴 <span aria-hidden="true">→</span></p>
+    </section>
+
+    <aside class="guest-card" id="guestCard" aria-hidden="true">
+      <p id="guestNumber"></p>
+      <h2><span id="guestTitle"></span><em id="guestZh"></em></h2>
+      <p class="guest-notes" id="guestNotes"></p>
+      <small>点击进入完整香气叙事</small>
+    </aside>
+
+    <section
+      class="detail-panel"
+      id="detailPanel"
+      aria-hidden="true"
+      aria-labelledby="detailTitle"
+      aria-label="香气详情表"
+      role="dialog"
+      aria-modal="true"
+    >
+      <button class="return-button" id="returnToBanquet" type="button">返回宴席</button>
+      <div class="detail-bottle-wrap">
+        <p class="detail-count" id="detailCount">01 / 06</p>
+        <img class="detail-mask" id="detailMask" alt="">
+        <img class="detail-bottle" id="detailBottle" alt="">
+      </div>
+      <div class="detail-copy">
+        <p class="detail-kicker">SCENT DOSSIER <span>香气详情表</span></p>
+        <p class="detail-number" id="detailNumber">01</p>
+        <h2 id="detailTitle" tabindex="-1"><span></span><em></em></h2>
+        <div class="detail-story">
+          <p class="detail-section-label">THE STORY · 叙事</p>
+          <div class="detail-narrative" id="detailNarrative"></div>
+        </div>
+        <div class="detail-editorial">
+          <section class="detail-scent" aria-label="香调金字塔">
+            <p class="detail-section-label">SCENT ARCHITECTURE · 香调金字塔</p>
+            <dl class="scent-pyramid">
+              <div><dt>前调</dt><dd id="detailTop"></dd></div>
+              <div><dt>中调</dt><dd id="detailHeart"></dd></div>
+              <div><dt>尾调</dt><dd id="detailBase"></dd></div>
+            </dl>
+          </section>
+          <section class="detail-vessel" aria-label="瓶身艺术">
+            <p class="detail-section-label">THE VESSEL · 瓶身艺术</p>
+            <p id="detailArt"></p>
+          </section>
+        </div>
+        <div class="detail-ingredients">
+          <p class="detail-section-label">INGREDIENT NOTES · 香料解析</p>
+          <ul class="detail-notes" id="detailNotes" aria-label="香料解析"></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pavilion-footer">
+      <p>让感官先于理智抵达。</p>
+      <span>DRAG · FOCUS · REMEMBER</span>
+    </footer>
+
+    <p class="sr-only" id="statusLive" aria-live="polite"></p>
+
+    <noscript>
+      <section class="no-script-list" aria-label="灵感盛宴产品列表">
+        <h2>灵感盛宴 · A Feast of Instinct</h2>
+        <ul>
+          <li>Face / 皮囊</li>
+          <li>Gone / 隐身衣</li>
+          <li>Wait / 等待</li>
+          <li>Bliss / 欢愉</li>
+          <li>Stay / 侍者</li>
+          <li>Decree / 号令</li>
+        </ul>
+      </section>
+    </noscript>
+  </main>
+
+  <script src="feast-data.js"></script>
+  <script src="feast.js"></script>
+  <script src="../../assets/rain-ingredients.js" defer></script>
+<script src="../../assets/rain-matter.js" data-field="feast" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+:root{--journal-gold:#927039}
+.rs-archive-card h4,.rs-cover-copy h4{transition:color .4s ease}
+.rs-archive-card:hover h4,.rs-archive-card:focus-visible h4,.rs-cover:hover h4,.rs-cover:focus-within h4{color:var(--journal-gold)}
+.rs-archive-card:hover h4 .rain-en,.rs-archive-card:focus-visible h4 .rain-en{color:inherit}
+.journal-perfume-name,.journal-perfume-name .rain-en,.edition-item>span:not(.original-image),.edition-item>span:not(.original-image) .rain-en,.edition-item>small{color:var(--journal-gold)}
+@media(prefers-reduced-motion:reduce){.rs-archive-card h4,.rs-cover-copy h4{transition:none}}

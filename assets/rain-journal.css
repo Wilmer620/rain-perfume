@@ -1,0 +1,266 @@
+#rainSeason {
+  --journal-ink: var(--ink);
+  --journal-muted: #695f51;
+  --journal-rule: #cba464;
+  font-family: var(--rain-song);
+  font-weight: var(--rain-light);
+  color: var(--journal-ink);
+  padding-inline: clamp(20px, 5vw, 48px);
+  cursor: auto;
+  scroll-margin-top: 72px;
+}
+#newRain, #pastRain { scroll-margin-top: 104px }
+#rainSeason :where(.rs-cover, .rs-past) :where(p,h3,h4) { margin: 0 }
+#rainSeason a { text-decoration: none; color: inherit; cursor: pointer }
+#rainSeason :is(.rs-date, .rs-meta) {
+  color: var(--journal-muted);
+  font: var(--rain-small-weight) var(--rain-caption)/1.8 var(--rain-ui);
+  letter-spacing: .07em;
+  font-variant-numeric: tabular-nums;
+}
+.rs-cover {
+  display: grid;
+  grid-template-columns: 52% minmax(0,1fr);
+  align-items: center;
+}
+.rs-cover-image, .rs-scene { display: block; overflow: hidden; background: #ece5d7 }
+.rs-cover-image img, .rs-scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rs-cover-image { aspect-ratio: 4 / 3 }
+.rs-cover-copy {
+  padding-inline-start: clamp(36px, 6.25vw, 92px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+#rainSeason #issueTitle {
+  margin-top: 22px;
+  font: var(--rain-fine) var(--rain-display)/1.35 var(--rain-song);
+  letter-spacing: .065em;
+}
+#rainSeason .rs-english {
+  margin-top: 8px;
+  font: var(--rain-light) 1.125rem/1.45 var(--rain-latin);
+  color: var(--journal-muted);
+  letter-spacing: .035em;
+}
+#rainSeason .rs-lede {
+  margin-top: 32px;
+  font: var(--rain-light) 1.0625rem/1.85 var(--rain-song);
+  letter-spacing: .04em;
+}
+#rainSeason .rs-link {
+  margin-top: 48px;
+  font: var(--rain-light) var(--rain-action)/1.7 var(--rain-song);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 6px;
+}
+.rs-link, .rs-archive-action {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  letter-spacing: .06em;
+}
+.rs-past {
+  position: relative;
+  --archive-gold: #937043;
+  margin-top: clamp(64px, 8vw, 108px);
+}
+#rainSeason #archiveTitle {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 12px;
+  font: var(--rain-fine) var(--rain-subheading)/1.5 var(--rain-song);
+  letter-spacing: .14em;
+}
+#archiveTitle::after {
+  content: "";
+  flex: 1;
+  height: 7px;
+  background:
+    radial-gradient(circle, var(--archive-gold) 2px, transparent 2.6px) right center / 7px 7px no-repeat,
+    linear-gradient(90deg, #97764599, #9776454d) left center / calc(100% - 13px) 1px no-repeat;
+}
+.rs-archive-card {
+  display: grid;
+  grid-template-columns: 19% 24% 44% 13%;
+  grid-template-areas: "date scene copy link";
+  align-items: center;
+  position: relative;
+  padding-block: 46px;
+
+}
+.rs-archive-card:last-child { border-bottom: 1px solid var(--journal-rule) }
+
+.rs-meta { grid-area: date; display: grid; gap: 10px }
+.rs-month {
+  font: italic 300 1.5rem/1.2 var(--rain-latin);
+  letter-spacing: .015em;
+}
+.rs-period { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px }
+.rs-period span { display: flex; gap: 10px; align-items: center }
+.rs-period span::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  background: #af8e5c;
+}
+.rs-scene { grid-area: scene; aspect-ratio: 1.45; width: 100% }
+.rs-rule { position: absolute; left: 0; width: 100%; pointer-events: none }
+.rs-rule {
+  top: -20px; height: 40px;
+  display: grid; grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+}
+.rs-wing, .rs-rain { width: 100%; height: 40px; overflow: visible }
+.rs-wing:last-child { transform: scaleX(-1) }
+.rs-thread { position:absolute; inset:0; width:100%; height:100%; fill:none; overflow:visible; pointer-events:none }
+.rs-wing path { vector-effect: non-scaling-stroke }
+.rs-sheen { stroke-dasharray: 39 334; opacity: .76 }
+@media (prefers-reduced-motion:no-preference) {
+  .rs-sheen { animation: rs-thread-flow 8s linear infinite }
+}
+@keyframes rs-thread-flow { to { stroke-dashoffset: -373 } }
+.rs-glint { stroke-dasharray: 9 91; stroke-dashoffset: 12 }
+.rs-archive-card { --rs-play: paused }
+.rs-archive-card.rs-visible { --rs-play: running }
+.rs-entry { grid-area: copy; min-width: 0; padding-left: clamp(22px,3vw,44px) }
+.rs-entry h4 {
+  font: var(--rain-fine) var(--rain-subheading)/1.5 var(--rain-song);
+  letter-spacing: .055em;
+  text-wrap: balance;
+}
+#rainSeason .rs-entry .rs-english {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+  margin-top: 4px;
+}
+.rs-entry .rs-english::after {
+  content: "";
+  width: clamp(36px,5vw,72px);
+  height: 1px;
+  background: linear-gradient(90deg, #a07b47bb, #a07b4722);
+}
+#rainSeason .rs-excerpt {
+  margin-top: 13px;
+  font: var(--rain-light) var(--rain-body)/1.95 var(--rain-song);
+  letter-spacing: .045em;
+  text-wrap: balance;
+}
+.rs-excerpt q { quotes: "「" "」" }
+#rainSeason .rs-scents {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+  font: var(--rain-light) var(--rain-action)/1.85 var(--rain-song);
+  letter-spacing: .03em;
+  color: var(--journal-muted);
+}
+.rs-collection, .rs-perfumes span { white-space: nowrap }
+.rs-collection {
+  font-weight: var(--rain-light);
+  letter-spacing: .1em;
+  padding-right: 12px;
+  background: linear-gradient(#ad905d99,#ad905d99) right center / 1px .9em no-repeat;
+}
+.rs-perfumes { min-width: 0; text-wrap: pretty }
+.rs-archive-action {
+  grid-area: link;
+  justify-self: end;
+  text-align: right;
+  font: var(--rain-light) var(--rain-action)/1.7 var(--rain-song);
+  padding-bottom: 5px;
+  border-bottom: 1px solid #97764585;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .rs-link span, .rs-archive-action span { transition: transform .26s ease }
+  .rs-link:is(:hover,:focus-visible) span,
+  .rs-archive-card:is(:hover,:focus-visible) .rs-archive-action span { transform: translate(3px,-3px) }
+  .rs-scene img {
+    animation: rs-focus 15s ease-in-out var(--rs-delay) infinite alternate var(--rs-play);
+    transition: scale 1.3s cubic-bezier(.2,.63,.22,1);
+  }
+  .rs-archive-card:nth-of-type(even) img { animation-direction: alternate-reverse; transform-origin: 34% 56% }
+  .rs-archive-card:is(:hover,:focus-visible) img { scale: 1.035 }
+  .rs-glint { animation: rs-trace 7.5s ease-in-out var(--rs-delay) infinite var(--rs-play) }
+  .rs-wing:last-child .rs-glint { animation-direction: reverse }
+  .rs-bead { animation: rs-fall 7.5s ease-in-out var(--rs-delay) infinite var(--rs-play) }
+}
+@keyframes rs-focus { from { transform: scale(1) } to { transform: scale(1.078) } }
+@keyframes rs-trace {
+  0%, 8% { stroke-dashoffset: 10; opacity: 0 }
+  20%, 69% { opacity: 1 }
+  85%, 100% { stroke-dashoffset: -90; opacity: 0 }
+}
+@keyframes rs-fall {
+  0%, 34%, 100% { transform: translateY(0); opacity: 1 }
+  43% { transform: translateY(22px); opacity: 1 }
+  47% { transform: translateY(24px); opacity: 0 }
+  48% { transform: translateY(-3px); opacity: 0 }
+  58% { transform: translateY(0); opacity: 1 }
+}
+@media (min-width:1001px) and (max-width:1390px) {
+  #pastRain { margin-right: 54px }
+  .rs-archive-card { grid-template-columns: 20% 23% 43% 14% }
+}
+@media (max-width:1000px) {
+  .rs-meta { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap }
+  .rs-month { font-size: 1.25rem }
+  .rs-entry { padding-left: 0 }
+  .rs-archive-action { justify-self: start }
+  #rainSeason .rs-excerpt { margin-top: 12px }
+  #rainSeason .rs-scents { margin-top: 12px }
+}
+@media (min-width:680px) and (max-width:1000px) {
+  .rs-cover { grid-template-columns: 49% 51% }
+  .rs-cover-image { height: 370px; aspect-ratio: auto }
+  .rs-archive-card {
+    grid-template-columns: 40% 1fr;
+    grid-template-areas: "scene date" "scene copy" "scene link";
+    column-gap: 5%;
+    row-gap: 12px;
+  }
+  .rs-scene { aspect-ratio: 1.18 }
+
+}
+@media (max-width:760px) {
+  #newRain, #pastRain { scroll-margin-top: 78px }
+}
+@media (max-width:679px) {
+  .rs-cover { grid-template-columns: 1fr }
+  .rs-cover-copy { padding: 30px 0 0 }
+  .rs-archive-card {
+    grid-template-columns: 1fr;
+    grid-template-areas: "date" "scene" "copy" "link";
+    padding-left: 14px;
+    gap: 20px;
+  }
+  .rs-scene { aspect-ratio: 1.85 }
+
+  #rainSeason .rs-lede { margin-top: 20px }
+  #rainSeason .rs-link { margin-top: 28px }
+}
+@media (max-width:768px) {
+  body[data-rain-page=home] :is(.music-btn,.back-top,.fvp) { right: 8px }
+}
+
+
+/* The author is separate from the quoted text and does not shift the controls. */
+#heroLine { min-height: 5.8em }
+#heroLine cite, #rainSeason .rs-excerpt cite {
+  display: block;
+  margin-top: 5px;
+  font: var(--rain-small-weight) var(--rain-caption)/1.6 var(--rain-song);
+  letter-spacing: .045em;
+  color: #766246;
+}

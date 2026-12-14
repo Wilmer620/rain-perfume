@@ -1,0 +1,9 @@
+/* Each issue lists only its featured perfumes; match February's desktop product index. */
+.journal-editions{margin-top:20px;margin-bottom:32px}
+.journal-editions .edition-grid{grid-template-columns:repeat(var(--edition-count),minmax(0,1fr));width:100%;max-width:calc(var(--edition-count) * 230px);margin:0 auto;gap:18px;padding-bottom:55px}
+.journal-editions .original-image{height:260px}
+.journal-editions .edition-item{min-width:0}
+.journal-editions .edition-item>small{line-height:1.7;padding:0 5px}
+.journal-editions .section-heading>span{max-width:60%;text-align:right}
+.july-2026 .issue-title h1{font-size:50px}
+.september-2026 .issue-title h1{font-size:60px}

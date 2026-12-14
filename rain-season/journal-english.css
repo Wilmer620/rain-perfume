@@ -1,0 +1,6 @@
+/* English accompanies the Chinese narrative; desktop editorial hierarchy. */
+.journal-subtitle{font:400 12px/1.8 RainSans,sans-serif;letter-spacing:.045em;color:#83796b;margin-top:12px;max-width:680px}
+.journal-caption{font:400 11px/1.8 RainSans,sans-serif!important;letter-spacing:.015em;color:#82786a;margin:7px 0 19px!important;max-width:540px}
+.inspiration-copy>.journal-english-summary{font:400 11px/1.95 RainSans,sans-serif;color:#82786a;margin:12px 0 24px;max-width:510px}
+.lead-copy h3,.collector-copy h3,.serial-copy h3,.story h4{margin-bottom:0}
+.archive-issue .lead-story>div>.scene img{min-height:660px;height:100%;object-fit:cover}

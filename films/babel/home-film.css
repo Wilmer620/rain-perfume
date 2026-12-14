@@ -1,0 +1,3 @@
+.rain-campaign{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;margin:0;padding:0;overflow:hidden;background:#fdf9ef}
+.rain-campaign-video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;mix-blend-mode:multiply}
+.rain-campaign-video::-webkit-media-controls{display:none!important}

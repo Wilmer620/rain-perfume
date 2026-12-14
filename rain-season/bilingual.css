@@ -1,0 +1,17 @@
+/* English follows the existing Chinese hierarchy without changing the RAIN mark. */
+@font-face{font-family:RainJournalEnglish;src:url('../fragrance-finder/assets/sans-regular.woff2') format('woff2');font-display:swap}
+.rain-en{display:block;font:400 11px/1.8 RainJournalEnglish,sans-serif;letter-spacing:.015em;text-transform:none;color:#83796b;margin:7px 0 0;overflow-wrap:break-word}
+.issue-nav .rain-en,.issue-meta .rain-en,.issue-pagination .rain-en,.issue-footer .rain-en,.journal-next .rain-en,.text-link .rain-en{font-size:9px;line-height:1.6;margin-top:4px}
+.issue-nav nav a{white-space:nowrap}
+.opening>.rain-en,.opening>span>.rain-en{font:400 11px/1.8 RainJournalEnglish,sans-serif;letter-spacing:.015em;margin-top:6px}
+.eyebrow>.rain-en,.author .rain-en{font-size:9px;margin-top:4px}
+.section-heading h2>.rain-en{font-size:10px;margin-top:8px;letter-spacing:.04em}
+.fragrance-notes{grid-template-columns:64px minmax(0,1fr);row-gap:12px}
+.fragrance-notes .rain-en{font-size:9px;line-height:1.65;margin-top:2px}
+.journal-audio{padding-top:6px;padding-bottom:6px}
+.journal-audio .rain-en{font-size:8px;line-height:1.5;margin-top:2px}
+.photo-dialog .rain-en{font-size:10px;margin-top:4px}
+#rainSeason .rain-en{font:400 10px/1.75 RainJournalEnglish,sans-serif;letter-spacing:.015em;text-transform:none;color:#83796b;margin-top:5px}
+#rainSeason .rs-heading nav .rain-en,#rainSeason .rs-section-label .rain-en,#rainSeason .rs-date .rain-en,#rainSeason .rs-author .rain-en,#rainSeason .rs-archive-card time .rain-en{font-size:9px;line-height:1.6;margin-top:3px}
+#rainSeason h2>.rain-en,#rainSeason h3>.rain-en,#rainSeason h4>.rain-en{font-size:10px;letter-spacing:.04em;margin-top:7px}
+#rainSeason .rs-archive-card{height:auto;min-height:195px}

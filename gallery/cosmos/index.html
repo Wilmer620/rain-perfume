@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#444669">
+  <meta name="description" content="RAIN 宙宇寰星展馆——五支香，五种丈量时空的方式。">
+  <title>宙宇寰星 · Orbital Rain — RAIN</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23444669'/%3E%3Ccircle cx='12' cy='11' r='2' fill='%23b8943e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./cosmos.css">
+  <link rel="stylesheet" href="./gravity-well.css">
+  <link rel="stylesheet" href="../rain-shell.css">
+<link rel="stylesheet" href="../../assets/rain-materials.css">
+</head>
+<body class="mode-intro" data-product="flash" data-assets="ready">
+  <div class="museum-shell">
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="light-fall" aria-hidden="true"></div>
+
+    <header class="rain-shell rain-shell--cosmos">
+      <p class="rain-shell-hall-mark">HALL 04 · ORBITAL RAIN</p>
+      <a class="rain-shell-logo" href="../../index.html" aria-label="返回 RAIN 主站">
+        <svg viewBox="0 0 260 64" aria-hidden="true"><line class="rain-shell-drop" x1="122" y1="4" x2="122" y2="18" stroke-width=".7"/><line class="rain-shell-drop" x1="130" y1="2" x2="130" y2="20" stroke-width=".9"/><line class="rain-shell-drop" x1="138" y1="6" x2="138" y2="16" stroke-width=".5"/><circle class="rain-shell-gold" cx="130" cy="1" r=".8"/><text class="rain-shell-word" x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10">RAIN</text><line class="rain-shell-gold" x1="28" y1="43.5" x2="232" y2="43.5" stroke-width=".25"/><text class="rain-shell-sub" x="130" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="6" opacity=".55">PERFUME AS RAIN</text><text class="rain-shell-sub" x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="7" letter-spacing="4" opacity=".5">香水之雨</text></svg>
+      </a>
+      <a class="rain-shell-return" href="../index.html"><span class="rain-shell-return-arrow" aria-hidden="true">←</span><span>返回漂浮总馆</span></a>
+    </header>
+
+    <div class="time-well" aria-hidden="true">
+      <i class="gravity-ring ring-outer"></i><i class="gravity-ring ring-04"></i>
+      <i class="gravity-ring ring-03"></i><i class="gravity-ring ring-02"></i><i class="gravity-ring ring-inner"></i>
+      <div class="well-axis"></div>
+      <div class="collector-beacon"><span class="collector-core"></span><span class="collector-name">THE HOUR OF ENTROPY</span></div>
+    </div>
+
+    <main class="pavilion" aria-live="polite">
+      <section id="intro" class="view intro-view" aria-labelledby="introTitle">
+        <div class="intro-coordinate" aria-hidden="true"><span>TIME MEASURE</span><strong>00—05</strong></div>
+        <div class="intro-copy">
+          <p class="eyebrow">RAIN · PAVILION OF EXPANDED TIME</p>
+          <h1 id="introTitle">宙宇寰星</h1><p class="intro-en">ORBITAL RAIN</p>
+          <div class="intro-rule" aria-hidden="true"><i></i></div>
+          <p class="intro-lead">星光与雨，在湖心相逢。</p>
+          <p class="intro-story">闪电亮起来，又暗下去。<br>等雷声传到窗前，<br>你数了几秒？</p>
+        </div>
+        <p class="intro-foot">沿着轨道，<br>选一颗星。</p>
+      </section>
+
+      <section id="journey" class="view journey-view" aria-labelledby="journeyTitle">
+        <div class="chapter-index" aria-hidden="true"><span id="journeyNumber">01</span><i></i><span>05</span></div>
+        <article id="productStage" class="product-stage" data-product="flash">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <div class="product-visual journey-product" data-product="flash">
+            <div class="product-orb" aria-hidden="true"><span class="orb-neck"></span><span class="orb-glass"></span><span class="orb-signature"></span><span class="orb-label">RAIN</span></div>
+            <img id="journeyImage" class="product-image" alt="" draggable="false">
+          </div>
+          <div class="chapter-copy">
+            <p id="journeyRain" class="rain-line"></p><p id="journeyEn" class="product-en"></p><h2 id="journeyTitle"></h2>
+            <p id="journeyStory" class="product-story"></p>
+            <div class="note-grid" aria-label="香调">
+              <div><span>前调 · TOP</span><p id="journeyTop"></p></div>
+              <div><span>中调 · HEART</span><p id="journeyHeart"></p></div>
+              <div><span>尾调 · BASE</span><p id="journeyBase"></p></div>
+            </div>
+          </div>
+        </article>
+        <div class="journey-controls">
+          <nav id="journeyProgress" class="journey-progress" aria-label="产品章节"></nav>
+        </div>
+      </section>
+
+      <section id="family" class="view family-view" aria-labelledby="familyTitle">
+        <div class="family-heading">
+          <p class="eyebrow">THE FIXED CENTER · FALLING ORBITS</p><h2 id="familyTitle">熵增时的雨，落在时间之外</h2>
+          <p>五款香水围着典藏「熵增时」运行。</p>
+        </div>
+        <div class="family-well" aria-label="宙宇寰星产品家族">
+          <div class="gravity-funnel" aria-hidden="true">
+            <div class="gravity-axis"></div>
+            <i class="funnel-ring" data-ring="flash"></i>
+            <i class="funnel-ring" data-ring="present"></i>
+            <i class="funnel-ring" data-ring="bygone"></i>
+            <i class="funnel-ring" data-ring="lightyear"></i>
+            <i class="funnel-ring" data-ring="origin"></i>
+          </div>
+          <div id="familyProducts" class="family-products"></div>
+        </div>
+        <p class="family-instruction"><i></i> THE HOUR OF ENTROPY · FIXED CENTER</p>
+      </section>
+
+      <section id="detail" class="view detail-view" aria-labelledby="detailTitle">
+        <button id="detailBack" class="detail-back" type="button"><span aria-hidden="true">←</span> 返回产品家族</button>
+        <article class="detail-layout">
+          <div id="detailProduct" class="product-visual detail-product" data-product="flash">
+            <div class="detail-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="product-orb" aria-hidden="true"><span class="orb-neck"></span><span class="orb-glass"></span><span class="orb-signature"></span><span class="orb-label">RAIN</span></div>
+            <img id="detailImage" class="product-image" alt="" draggable="false">
+          </div>
+          <div class="detail-copy">
+            <p id="detailNumber" class="detail-number"></p><p id="detailEn" class="product-en"></p><h2 id="detailTitle"></h2>
+            <p id="detailRain" class="rain-line"></p><p id="detailStory" class="detail-story"></p><p id="detailArt" class="art-note"></p>
+            <div class="detail-notes">
+              <div><span>TOP · 前调</span><p id="detailTop"></p></div>
+              <div><span>HEART · 中调</span><p id="detailHeart"></p></div>
+              <div><span>BASE · 尾调</span><p id="detailBase"></p></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <button id="skipJourney" class="skip-button" type="button">SKIP INTRO · 跳过动画</button>
+
+    <footer class="museum-footer"><p>RAIN · PERFUME AS WEATHER</p><p id="modeReadout">TIME / INTRODUCTION</p></footer>
+  </div>
+  <script type="module" src="./cosmos.js"></script>
+<script src="../../assets/rain-ingredients.js" defer></script>
+<script src="../../assets/rain-matter.js" data-field="cosmos" defer></script>
+</body>
+</html>
