@@ -1,0 +1,168 @@
+/* Four pigments on one continuous landscape. The stage and the film use
+   exactly the same crop, including the collector bottle's contact line. */
+:root{
+  --paper:#fbefdb;--amber:#e4bd80;--ink:#081c25;
+  --song:"Songti SC","STSong","FangSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --roman:"Baskerville","Palatino Linotype","Times New Roman",serif;
+  --glide:cubic-bezier(.21,.66,.2,1)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ink);color:var(--paper)}
+body{font-family:var(--song);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,p{margin:0;font-weight:400}
+button,a{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:1px solid var(--paper);outline-offset:6px}
+img,svg{display:block}
+button svg,#card svg,.stream{fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+#gallery{
+  position:relative;isolation:isolate;overflow:hidden;width:100%;height:100vh;height:100svh;min-height:365px;
+  --accent:#f3ce93;--board-w:100vw;--board-h:100vh;
+  --axis:53.6%;--surface:71.9%;--figure:51.926%;
+  --rise:0px;--soft:#d7dfd7;
+}
+#shore,#entry,#air{position:absolute;inset:0;width:100%;height:100%}
+#shore{isolation:isolate}
+.board{position:absolute;left:50%;top:calc(50% + var(--rise));width:var(--board-w);height:var(--board-h);transform:translate(-50%,-50%);overflow:hidden;pointer-events:none}
+#prints{z-index:0}
+.print,#reel video,#reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.print{display:block;pointer-events:none;user-select:none}
+#air{z-index:1;pointer-events:none}
+#display{z-index:2}
+#bottle{
+  pointer-events:auto;position:absolute;display:block;left:var(--axis);top:var(--surface);
+  transform:translate(-50%,-100%);height:var(--figure);aspect-ratio:.39;
+  cursor:pointer;touch-action:pan-y;
+}
+#bottle:focus-visible{outline-offset:11px;border-radius:55% 55% 42% 42%}
+.specimen,.body,.reflection{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%}
+.body{z-index:1}
+.pack,.shine{position:absolute;left:50%;bottom:var(--trim);height:var(--extent);width:auto;max-width:none;transform:translateX(var(--offset));user-select:none}
+.body .pack{filter:drop-shadow(1px 7px 7px #07131b30)}
+.reflection{transform:scaleY(-.36);opacity:.29;filter:blur(2px);mask-image:linear-gradient(0deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(0deg,#000,transparent 85%)}
+.shine{
+  width:auto;aspect-ratio:var(--ratio);mask:var(--cut) center / 100% 100% no-repeat;
+  -webkit-mask:var(--cut) center / 100% 100% no-repeat;mix-blend-mode:screen;
+  background:linear-gradient(113deg,transparent 37%,#fff7e139 43%,#fff5d9bb 48%,#ffffff61 50%,transparent 57%) 100% 0/370% 100% no-repeat;
+}
+.specimen.arrived .shine{animation:light-cross 1.75s var(--glide) both}
+#bottle:hover .specimen.arrived .shine{animation:light-return 1.5s var(--glide) both}
+@keyframes light-cross{from{background-position:105% 0}to{background-position:-5% 0}}
+@keyframes light-return{from{background-position:-5% 0}to{background-position:105% 0}}
+#caption{
+  position:absolute;left:8.4%;top:45%;z-index:3;transform:translateY(-50%);width:max-content;
+  color:var(--paper);text-shadow:0 2px 14px #00111ed9;pointer-events:none;
+}
+.series{color:var(--accent);display:flex;align-items:center;letter-spacing:.32em;font-size:clamp(12px,.94vw,16px);line-height:1.45;transition:color .48s}
+#category{font-size:.85em;letter-spacing:.19em}
+.short-rule{width:clamp(21px,2.85vw,52px);height:1px;background:currentColor;opacity:.65;margin:0 15px 0 11px}
+h1{
+  margin-top:clamp(18px,3.5vh,45px);font-size:clamp(38px,min(4.06vw,7.65vh),82px);
+  letter-spacing:.125em;line-height:1.24;margin-left:-.065em
+}
+#translation{font:italic clamp(16px,1.49vw,28px)/1.38 var(--roman);letter-spacing:.046em;opacity:.91;margin-top:.33em}
+#line{font-size:clamp(13px,1.04vw,19px);line-height:1.9;letter-spacing:.14em;margin:clamp(21px,4.2vh,56px) 0 0;color:#f1e7d8}
+#card{
+  display:inline-flex;align-items:center;min-height:44px;gap:17px;margin-top:clamp(13px,3.44vh,37px);
+  font-size:clamp(13px,.91vw,17px);letter-spacing:.22em;color:var(--accent);
+  pointer-events:auto;transition:color .4s;
+}
+#card svg{width:54px;stroke-width:.92;transition:transform .56s var(--glide)}
+#card:hover,#card:focus-visible{color:#fff6dd}
+#card:hover svg,#card:focus-visible svg{transform:translateX(9px)}
+.rain-shell{text-shadow:0 1px 10px #021421}
+.rain-shell--seasons{--rain-shell-return:#efebdecc}
+#calendar{
+  z-index:5;position:absolute;bottom:max(3.35%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  width:min(54%,785px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));isolation:isolate;
+}
+#calendar button{
+  display:flex;align-items:center;flex-direction:column;justify-content:center;gap:9px;position:relative;
+  min-width:44px;min-height:54px;padding:5px 0 9px;outline-offset:1px;color:#e8dfcdb8;transition:color .4s;
+}
+#calendar button svg{height:clamp(30px,4.41vh,56px);aspect-ratio:1;overflow:visible;stroke-width:1.15;transition:transform .61s var(--glide),color .41s}
+#calendar button span{font-size:clamp(12px,.92vw,16px);letter-spacing:.21em;padding-left:.21em;white-space:nowrap;position:relative}
+#calendar button::after{content:"";width:4px;height:4px;position:absolute;bottom:-3px;background:var(--accent);transform:scale(0) rotate(45deg);transition:transform .45s}
+#calendar button[aria-pressed=true]{color:var(--accent)}
+#calendar button[aria-pressed=true] svg{transform:translateY(-6px) scale(1.19);filter:drop-shadow(0 0 7px #edc77b3d)}
+#calendar button[aria-pressed=true]::after{transform:scale(1) rotate(45deg)}
+.stream{position:absolute;left:-2%;width:104%;z-index:-1;height:25px;bottom:-14px;color:var(--accent);opacity:.36;stroke-width:.64;mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
+@media(hover:hover){
+ #calendar button:hover{color:var(--paper)}
+ #calendar button[aria-pressed=false]:hover svg{transform:translateY(-5px)}
+}
+#again,#skip{position:absolute;display:inline-flex;align-items:center;justify-content:center;z-index:6;gap:.8em;right:3.15%;bottom:max(3.1%,env(safe-area-inset-bottom));min-height:44px;font-size:12px;line-height:1.35;letter-spacing:.13em;color:#f4e8d9c7;text-shadow:0 1px 5px #011c24;transition:color .26s}
+#again svg{width:16px;height:16px;transition:transform .62s var(--glide)}
+#again:hover,#skip:hover{color:var(--paper)}
+#again:hover svg{transform:rotate(-310deg)}
+#entry{z-index:100;isolation:isolate;background:#0c242b}
+#skip{min-width:46px;bottom:max(3.75%,env(safe-area-inset-bottom));right:2.7%;color:#fff4de}
+#skip svg{width:29px;height:22px;filter:drop-shadow(0 1px 3px #021720)}
+#gallery[data-playing] #calendar,#gallery[data-playing] #caption,#gallery[data-playing] .rain-shell,#gallery[data-playing] #again{visibility:hidden}
+noscript{position:relative;z-index:5;display:block;padding:26vh 8vw;background:var(--ink);line-height:3}
+@media(max-aspect-ratio:13/10){
+  #caption{left:6.25%}
+  h1{font-size:min(5.2vw,6.2vh)}
+  #calendar{width:64%}
+  #line{letter-spacing:.075em}
+  #again{right:2.2%}
+}
+@media(max-aspect-ratio:9/10){
+  #caption{left:4.8%}
+  #line{width:13em}
+  #calendar{width:71%}
+  #again{font-size:0;right:2%;width:44px}
+  #again svg{width:19px;height:19px}
+}
+#gallery[data-format=tall]{--axis:50%;--surface:52%;--figure:34.8645%}
+#gallery[data-format=folio]{--axis:53.5%}
+#gallery[data-format=tall] #caption{
+  top:56%;left:0;width:100%;text-align:center;transform:none;
+}
+#gallery[data-format=tall] #caption .series{font-size:11px;justify-content:center;letter-spacing:.21em}
+#gallery[data-format=tall] .short-rule{width:21px;margin:0 10px 0 7px}
+#gallery[data-format=tall] h1{font-size:clamp(28px,min(8.8vw,4.38svh),51px);margin:1.15svh 0 0;line-height:1.25}
+#gallery[data-format=tall] #translation{font-size:clamp(13px,1.88svh,19px);margin-top:.12em}
+#gallery[data-format=tall] #line{font-size:clamp(12px,1.61svh,16px);letter-spacing:.11em;margin:1.25svh auto 0;width:auto;line-height:1.57}
+#gallery[data-format=tall] #card{font-size:12px;margin-top:.55svh;min-height:40px;gap:11px;letter-spacing:.17em}
+#gallery[data-format=tall] #card svg{width:34px}
+#gallery[data-format=tall] #calendar{width:92%;bottom:max(3.3%,calc(env(safe-area-inset-bottom) + 12px))}
+#gallery[data-format=tall] #calendar button{gap:6px}
+#gallery[data-format=tall] #calendar button svg{height:clamp(27px,3.8svh,40px)}
+#gallery[data-format=tall] #calendar button span{letter-spacing:.12em;font-size:clamp(11px,1.5svh,15px)}
+#gallery[data-format=tall] #again{top:7px;bottom:auto;left:9px}
+@media(max-height:699px){
+ #gallery[data-format=tall] #caption{top:55%}
+ #gallery[data-format=tall] #line{margin-top:.65svh}
+ #gallery[data-format=tall] #card{margin-top:.18svh;min-height:37px}
+ #gallery[data-format=tall] h1{margin-top:.66svh;font-size:26px}
+ #gallery[data-format=tall] #calendar{bottom:2.52%}
+ #gallery[data-format=tall] #calendar button{gap:3px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .rain-shell .rain-shell-logo{top:9px;width:116px;height:29px}
+ .rain-shell .rain-shell-return{top:17px;font-size:10px;right:18px}
+ .rain-shell .rain-shell-hall-mark{top:19px;font-size:8px;left:18px}
+ #caption{left:7%;top:46%}
+ h1{font-size:clamp(23px,4vw,37px);margin-top:11px}
+ #translation{font-size:14px}
+ #line{font-size:12px;margin:13px 0 0}
+ #card{margin-top:1px;min-height:35px}
+ #calendar{bottom:3%}
+ #calendar button{gap:2px;padding-bottom:5px}
+ #calendar button svg{height:25px}
+ #calendar button span{font-size:11px}
+ #again{bottom:2%;right:2%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ #again,#air,#entry,.shine{display:none!important}
+}
+/* Short, wide screens leave the centre of the top edge to the stopper. */
+@media(min-aspect-ratio:2/1){
+  .rain-shell .rain-shell-hall-mark{display:none}
+  .rain-shell .rain-shell-logo{left:max(16px,3vw);transform:none}
+}
+@media(min-aspect-ratio:12/5){
+  #gallery{min-height:41.66vw}
+}

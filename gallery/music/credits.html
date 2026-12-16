@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>展馆配乐 · RAIN</title>
+<style>
+:root{color-scheme:dark;--light:#f3eadc;--gold:#e2c18d;--muted:#c0c9cd;--rule:#e4d9be42}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 72% -25%,#21384a,transparent 68%),#0a1421;color:var(--light);font:16px/1.8 Georgia,"Songti SC",SimSun,serif}
+main{width:min(90%,980px);margin:auto;padding:clamp(22px,7vh,94px) 0 32px}
+header,.head{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:17px;border-bottom:1px solid var(--rule)}
+a,button{color:var(--gold);text-underline-offset:.32em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:hover{color:#fff}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font-size:clamp(17px,2.5vw,22px);letter-spacing:.18em}
+h1 span{display:inline-block;margin-right:1.2em;font-size:1.16em;letter-spacing:.25em}
+header a,.enter{font-size:14px;text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.layout{display:grid;grid-template-columns:21% 1fr;gap:6%;padding:44px 0 34px}
+nav{border-right:1px solid var(--rule)}
+nav a{display:block;line-height:3.05;letter-spacing:.1em;text-decoration:none;color:var(--muted)}
+nav small{font:italic 14px Georgia,serif;margin-right:1.3em;color:#899eab}
+nav a[aria-current],nav a[aria-current] small{color:var(--gold)}
+h2{font-size:clamp(30px,4.1vw,46px);letter-spacing:.085em;line-height:1.4}
+.composer{margin-top:10px;color:var(--gold);font-size:clamp(17px,2vw,21px)}
+.note{color:var(--muted);margin:10px 0 22px}
+.tracks{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:43px;background:transparent;border:1px solid var(--rule);border-radius:3px;font:inherit;font-size:15px;letter-spacing:.04em;color:var(--light);cursor:pointer;padding:4px .95em}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{color:#192339;background:var(--gold);border-color:var(--gold)}
+.player{display:flex;align-items:center;gap:16px;margin:24px 0 12px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+audio{width:100%;flex:1;min-width:0;height:44px}
+#now{font-size:15px;letter-spacing:.06em}
+h3{color:var(--muted);font-size:13px;letter-spacing:.18em;margin:30px 0 4px}
+.credit,footer{color:var(--muted);font-size:14px;line-height:1.96;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-top:16px;font-size:13px}
+@media(max-width:740px){
+ .layout{display:block;padding:8px 0 20px}
+ nav{display:flex;flex-wrap:wrap;gap:0 17px;padding:0 0 10px;border:none;border-bottom:1px solid var(--rule);margin-bottom:24px}
+ nav a{font-size:14px;letter-spacing:.035em}
+ nav a[aria-current]{text-decoration:underline}
+ nav small{display:none}
+ .player{flex-direction:column;align-items:flex-start;gap:7px;margin-top:18px}
+ audio{flex:none}
+ h3{margin-top:22px}
+ button{padding:4px .77em}
+ .note{font-size:15px}
+}
+.actions{display:flex;align-items:center;gap:clamp(12px,3vw,32px)}
+#watch{font-size:14px;padding:4px 14px;color:var(--gold)}
+#screening{position:fixed;inset:0;border:0;background:#08101a;color:var(--light);width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0}
+#screening[open]{display:grid;grid-template-rows:1fr auto}
+#screening::backdrop{background:#08101a}
+#screening .stage{position:relative;min-height:0}
+#screening iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:opacity .55s}
+#screening .transport{display:flex;align-items:center;padding:4px max(3vw,12px) max(4px,env(safe-area-inset-bottom));gap:clamp(12px,3vw,32px)}
+#screening output{margin-right:auto;font-size:15px;white-space:nowrap}
+#screening button{border:0;font-size:14px;padding:0 3px;color:var(--gold);white-space:nowrap}
+#screening button:hover{color:white}
+body:has(#screening[open]){overflow:hidden}
+@media(max-width:520px){
+ header{display:block} .actions{margin-top:10px;justify-content:space-between}
+ #screening output,#screening button{font-size:13px}
+ #screening .transport{gap:10px}
+}
+</style>
+</head>
+<body><main>
+<header><h1><span>RAIN</span>展馆配乐</h1><div class="actions"><button id="watch" type="button" aria-haspopup="dialog">连看七馆</button><a href="../index.html">展馆总览 ↗</a></div></header>
+<div class="layout">
+<nav aria-label="选择展馆">
+<a href="#feast"><small>01</small>灵感盛宴</a>
+<a href="#sojourn"><small>02</small>驻足苦旅</a>
+<a href="#world"><small>03</small>世界之色</a>
+<a href="#cosmos"><small>04</small>宙宇寰星</a>
+<a href="#seasons"><small>05</small>四季所生</a>
+<a href="#herbarium"><small>06</small>草木间</a>
+<a href="#after"><small>07</small>雨后</a>
+</nav>
+<div>
+<section id="feast" >
+  <div class="head"><h2>灵感盛宴</h2><a class="enter" href="../feast/index.html?intro=1&amp;v=51">进入展馆 ↗</a></div>
+  <p class="composer">柴可夫斯基 《花之圆舞曲》</p>
+  <p class="note">六席随木管的起音陆续亮起。杯沿相碰，羽冠沿着一串上行音展开，镜头随圆舞曲回到桌边。</p>
+  <div class="tracks" role="group" aria-label="灵感盛宴试听片段">
+   <button type="button" aria-pressed="false" data-src="feast/journey.mp3">入场连听至等待区</button>
+   <button type="button" aria-pressed="false" data-src="feast/intro.mp3">入场</button>
+   <button type="button" aria-pressed="false" data-src="feast/room.mp3">等待区</button>
+   <button type="button" aria-pressed="false" data-src="feast/1.mp3">皮囊</button>
+   <button type="button" aria-pressed="false" data-src="feast/2.mp3">隐身衣</button>
+   <button type="button" aria-pressed="false" data-src="feast/3.mp3">等待</button>
+   <button type="button" aria-pressed="false" data-src="feast/4.mp3">欢愉</button>
+   <button type="button" aria-pressed="false" data-src="feast/5.mp3">侍者</button>
+   <button type="button" aria-pressed="false" data-src="feast/6.mp3">号令</button>
+   <button type="button" aria-pressed="false" data-src="feast/7.mp3">今夜唯我</button>
+  </div>
+  <h3>录音与署名</h3>
+  <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:Waltz_of_the_Flowers_-_Concert_Band_-_United_States_Air_Force_Band.mp3" target="_blank" rel="noopener">花之圆舞曲</a>　United States Air Force Band, Concert Band · Lawrence Odom 编曲 · 美国公有领域</p>
+</section>
+<section id="sojourn" hidden>
+  <div class="head"><h2>驻足苦旅</h2><a class="enter" href="../sojourn/index.html?intro=1&amp;v=51">进入展馆 ↗</a></div>
+  <p class="composer">拉威尔 《波莱罗》</p>
+  <p class="note">小鼓领着列车驶近。车窗掠过，楼群在下一拍拔地而起。日月合拢，乐声稍收，镜头穿过裂隙，沿水面抬升。</p>
+  <div class="tracks" role="group" aria-label="驻足苦旅试听片段">
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/journey.mp3">入场连听至等待区</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/overture.mp3">入场</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/water.mp3">等待区</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/1.mp3">花非花·雾非雾</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/2.mp3">结</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/3.mp3">风骚</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/4.mp3">摩登巅</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/5.mp3">围城</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/6.mp3">再别</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/7.mp3">瞳孔</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/8.mp3">日月煎</button>
+   <button type="button" aria-pressed="false" data-src="../sojourn/assets/music/9.mp3">我故臆想</button>
+  </div>
+  <h3>录音与署名</h3>
+  <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:Bol%C3%A9ro_%E2%80%93_Maurice_Ravel.ogg" target="_blank" rel="noopener">波莱罗</a>　Omega13a 使用 MuseScore 4 和 MuseSounds 制作的数字演绎 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>　<a href="../sojourn/assets/music/credits.html">剪辑说明</a></p>
+</section>
+<section id="world" hidden>
+  <div class="head"><h2>世界之色</h2><a class="enter" href="../world/index.html?intro=1&amp;v=51">进入展馆 ↗</a></div>
+  <p class="composer">圣桑 《水族馆》</p>
+  <p class="note">七次换色，七次触键。两架钢琴的余音从画面里一直流进展厅。</p>
+  <div class="tracks" role="group" aria-label="世界之色试听片段">
+   <button type="button" aria-pressed="false" data-src="world/journey.mp3">入场连听至等待区</button>
+   <button type="button" aria-pressed="false" data-src="world/intro.mp3">入场</button>
+   <button type="button" aria-pressed="false" data-src="world/room.mp3">等待区</button>
+   <button type="button" aria-pressed="false" data-src="world/1.mp3">脉搏</button>
+   <button type="button" aria-pressed="false" data-src="world/2.mp3">共鸣</button>
+   <button type="button" aria-pressed="false" data-src="world/3.mp3">明日</button>
+   <button type="button" aria-pressed="false" data-src="world/4.mp3">光合</button>
+   <button type="button" aria-pressed="false" data-src="world/5.mp3">潮汐</button>
+   <button type="button" aria-pressed="false" data-src="world/6.mp3">旧心事</button>
+   <button type="button" aria-pressed="false" data-src="world/7.mp3">我独我</button>
+   <button type="button" aria-pressed="false" data-src="world/8.mp3">着我之境</button>
+  </div>
+  <h3>录音与署名</h3>
+  <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg" target="_blank" rel="noopener">动物狂欢节 · 水族馆</a>　Neil 与 Nancy O’Doan 双钢琴 · Seattle Youth Symphony · Vilem Sokol 指挥 · Al Goldstein Collection · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="license noopener">CC BY-SA 2.0</a></p>
+</section>
+<section id="cosmos" hidden>
+  <div class="head"><h2>宙宇寰星</h2><a class="enter" href="../cosmos/index.html?intro=1&amp;v=51">进入展馆 ↗</a></div>
+  <p class="composer">霍尔斯特 《行星组曲 · 金星》</p>
+  <p class="note">秒针划过，木管的声音渐近。三环打开，金光漫过表盘，乐队的长音随之铺开。</p>
+  <div class="tracks" role="group" aria-label="宙宇寰星试听片段">
+   <button type="button" aria-pressed="false" data-src="cosmos/journey.mp3">入场连听至等待区</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/intro.mp3">入场</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/room.mp3">等待区</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/1.mp3">起源</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/2.mp3">光年</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/3.mp3">彼时</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/4.mp3">此刻</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/5.mp3">瞬息</button>
+   <button type="button" aria-pressed="false" data-src="cosmos/6.mp3">熵增时</button>
+  </div>
+  <h3>录音与署名</h3>
+  <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:Holst-_venus.ogg" target="_blank" rel="noopener">金星，和平使者</a>　U.S. Air Force Heritage of America Band · Merlin Patterson 改编 · Capt. Lang 与 MSgt Aldo Forte 修订 · 美国公有领域</p>
+</section>
+<section id="seasons" hidden>
+  <div class="head"><h2>四季所生</h2><a class="enter" href="../seasons/index.html?intro=1&amp;v=51">进入展馆 ↗</a></div>
+  <p class="composer">维瓦尔第 《四季 · 冬》第二乐章</p>
+  <p class="note">同一段广板走过四季。拨弦托着花叶，小提琴的颤音落进雪里。</p>
+  <div class="tracks" role="group" aria-label="四季所生试听片段">
+   <button type="button" aria-pressed="false" data-src="seasons/journey.mp3">入场连听至等待区</button>
+   <button type="button" aria-pressed="false" data-src="seasons/intro.mp3">入场</button>
+   <button type="button" aria-pressed="false" data-src="seasons/room.mp3">等待区</button>
+   <button type="button" aria-pressed="false" data-src="seasons/1.mp3">春之生</button>
+   <button type="button" aria-pressed="false" data-src="seasons/2.mp3">夏之长</button>
+   <button type="button" aria-pressed="false" data-src="seasons/3.mp3">新时代迁流</button>
+   <button type="button" aria-pressed="false" data-src="seasons/4.mp3">秋之收</button>
+   <button type="button" aria-pressed="false" data-src="seasons/5.mp3">冬之藏</button>
+  </div>
+  <h3>录音与署名</h3>
+  <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg" target="_blank" rel="noopener">冬 Ⅱ · 广板</a><br>John Harrison 小提琴 · Robert Turizziani 指挥 · Wichita State University Chamber Players · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a></p>
+</section>
+<section id="herbarium" hidden>
+  <div class="head"><h2>草木间</h2><a class="enter" href="../herbarium/index.html?intro=1&amp;v=51">进入展馆 ↗</a></div>
+  <p class="composer">德彪西 《月光》</p>
+  <p class="note">钢琴的触键沿着藤蔓一路攀升。门扇打开，最后一串琶音轻轻落进花房。</p>
+  <div class="tracks" role="group" aria-label="草木间试听片段">
+   <button type="button" aria-pressed="false" data-src="herbarium/journey.mp3">入场连听至等待区</button>
+   <button type="button" aria-pressed="false" data-src="herbarium/intro.mp3">入场</button>
+   <button type="button" aria-pressed="false" data-src="herbarium/room.mp3">等待区</button>
+   <button type="button" aria-pressed="false" data-src="herbarium/1.mp3">草雨</button>
+   <button type="button" aria-pressed="false" data-src="herbarium/2.mp3">木生</button>
+   <button type="button" aria-pressed="false" data-src="herbarium/3.mp3">草木间</button>
+  </div>
+  <h3>录音与署名</h3>
+  <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg" target="_blank" rel="noopener">贝加莫组曲 · 月光</a>　Laurens Goedhart 钢琴 · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener">CC BY 3.0</a></p>
+</section>
+<section id="after" hidden>
+  <div class="head"><h2>雨后</h2><a class="enter" href="../after/index.html?intro=1&amp;v=53">进入展馆 ↗</a></div>
+  <p class="composer">格里格 《晨景》</p>
+  <p class="note">水珠触到花苞，弦乐接过《晨景》的旋律。百合初绽，远处传来一声合唱。弦乐再度扬起，最后一片花瓣迎光舒展。</p>
+  <div class="tracks" role="group" aria-label="雨后试听片段">
+   <button type="button" aria-pressed="false" data-src="after/journey.mp3">入场连听至等待区</button>
+   <button type="button" aria-pressed="false" data-src="after/intro.mp3">入场</button>
+   <button type="button" aria-pressed="false" data-src="after/room.mp3">等待区</button>
+   <button type="button" aria-pressed="false" data-src="after/1.mp3">自天穹</button>
+   <button type="button" aria-pressed="false" data-src="after/2.mp3">穿云间</button>
+   <button type="button" aria-pressed="false" data-src="after/3.mp3">碎地霜</button>
+   <button type="button" aria-pressed="false" data-src="after/4.mp3">致新生</button>
+  </div>
+  <h3>录音与署名</h3>
+  <p class="credit"><a href="https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg" target="_blank" rel="noopener">格里格 · 《培尔·金特》第一组曲《晨景》</a>　Musopen Symphony Orchestra（捷克国家交响乐团） · 公有领域。入场从第 45.55 秒起，原速接入等待区。四款香水的选段均取自这版演奏。<br>花开时的合唱取自布鲁克纳 <a href="https://commons.wikimedia.org/wiki/File:Harmonica_-_Locus_iste_-_live.ogg" target="_blank" rel="noopener">Locus iste · 此乃圣地</a>　Harmonica 合唱团 · 2016 年 Villa Överås 现场录音 · Sofie Sigrinn / Harmonica · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>。节选第 92.94 至 96.57 秒的持续和声，滤去部分频段，调整响度并加入空间反射。含合唱的入场与连听版混音沿用 CC BY-SA 4.0。</p>
+</section>
+<div class="player"><span id="now" aria-live="polite">入场</span><audio controls preload="metadata" aria-label="配乐试听"></audio></div>
+</div>
+</div>
+<footer>每馆以同一版录音贯穿入场、等待区和特写。点选香水时，播放器在当前乐句的收束处接入对应选段。单独试听等待区或香水时，选段会循环播放。<br>录音按画面剪辑、调整响度。《水族馆》入场保留原有的局部速度调整。各录音的原始文件和许可见上方链接。标有 CC BY-SA 的剪辑沿用相应录音的同版本许可。</footer>
+</main>
+<dialog id="screening" aria-label="七馆入场连映">
+ <div class="stage"></div>
+ <div class="transport"><output aria-live="polite"></output><button type="button" class="restart">重播</button><button type="button" class="next">下一馆</button><button type="button" class="leave">退出</button></div>
+</dialog>
+<script src="phrases.js?v=53"></script>
+<script>
+const now=document.getElementById('now'),screen=document.getElementById('screening');
+const halls=[...document.querySelectorAll('section')],links=[...document.querySelectorAll('nav a')];
+let audio=document.querySelector('audio'),selected,controller,tail,fadeFrame;
+let level=.74;
+audio.volume=level;
+function release(a){
+ if(!a)return;
+ a.pause();
+ if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src)
+}
+function settle(){
+ cancelAnimationFrame(fadeFrame);
+ if(tail){release(tail);tail=null;audio.volume=level}
+}
+function silence(){
+ settle();
+ if(selected)controller?.abort();
+ audio.pause()
+}
+// A room preview begins at the arrival point of the corresponding long take.
+function handoff(hall,button){
+ if(!selected||audio.paused||selected.closest('section')!==hall||selected===button)return null;
+ const [arrival,repeat]={sojourn:[23,23],after:[14,32.65],seasons:[13,23.025],cosmos:[12,18.75],
+  herbarium:[5.98,20.59],feast:[24,39.655],world:[13.53,43.75]}[hall.id];
+ const track=b=>b.dataset.src.split('/').pop().split('.')[0];
+ const a=track(selected),b=track(button);
+ if(!/^\d+$/.test(b)&&!['room','water'].includes(b))return null;
+ const from=/^\d+$/.test(a)?a:'journey',to=/^\d+$/.test(b)?b:'journey';
+ const start=['room','water'].includes(a)?arrival:0;
+ if(from===to||from==='journey'&&audio.currentTime+start<arrival)return null;
+ const plan=window.rainPhraseChange(hall.id,from,to,audio.currentTime+start,audio.duration+start,repeat);
+ if(plan&&to==='journey')plan.offset-=arrival;
+ return plan
+}
+async function choose(button,play){
+ const hall=button.closest('section');
+ const label=hall.querySelector('h2').textContent+' · '+button.textContent;
+ controller?.abort();settle();
+ controller=new AbortController();
+ const {signal}=controller,clip=document.createElement('audio');
+ clip.controls=true;clip.preload='auto';clip.setAttribute('aria-label',label);
+ clip.loop=!/\/(journey|intro|overture)\.mp3$/.test(button.dataset.src);
+ let used=false;
+ signal.addEventListener('abort',()=>{if(!used){release(clip);now.textContent=audio.getAttribute('aria-label')}},{once:true});
+ try{
+  let src=button.dataset.src+'?v='+(hall.id==='after'?'53':'50');
+  if(location.protocol!=='file:'){
+   const response=await fetch(src,{signal});
+   if(!response.ok)throw Error(response.status);
+   const data=await response.arrayBuffer();
+   if(signal.aborted)return;
+   src=URL.createObjectURL(new Blob([data],{type:'audio/mpeg'}));
+  }
+  clip.src=src;
+  const plan=handoff(hall,button);
+  if(plan){
+   now.textContent='待乐句落下 · '+button.textContent;
+   clip.currentTime=Math.max(0,plan.offset);
+   await new Promise(resolve=>{
+    const timer=setTimeout(resolve,plan.wait*1000);
+    signal.addEventListener('abort',()=>{clearTimeout(timer);resolve()},{once:true})
+   });
+   if(signal.aborted)return;
+   if(audio.paused)play=false
+  }
+  const old=audio,blend=play&&!screen.open&&!old.paused;
+  level=old.volume;clip.volume=blend?0:level;clip.muted=old.muted;
+  if(blend){
+   try{await clip.play()}catch{}
+   if(signal.aborted)return
+  }
+  selected?.setAttribute('aria-pressed','false');
+  selected=button;selected.setAttribute('aria-pressed','true');
+  old.replaceWith(clip);audio=clip;used=true;
+  now.textContent=label;
+  if(blend&&!clip.paused){
+   tail=old;
+   const start=performance.now(),ms=plan?plan.duration*1000:390;
+   function fade(t){
+    const x=Math.max(0,Math.min(1,(t-start)/ms));
+    const p=(1-Math.cos(x*Math.PI))*Math.PI/4;
+    old.volume=level*Math.cos(p)**1.24;
+    clip.volume=level*Math.sin(p)**1.24;
+    if(x<1)fadeFrame=requestAnimationFrame(fade);
+    else settle()
+   }
+   fadeFrame=requestAnimationFrame(fade)
+  }else{
+   release(old);clip.volume=level;
+   if(play&&!screen.open)await clip.play()
+  }
+ }catch(e){
+  if(!signal.aborted)now.textContent=e.name==='NotAllowedError'?'请点播放键试听':'片段加载失败，请重试';
+ }
+}
+function navigate(play=false){
+ const hall=halls.find(s=>'#'+s.id===location.hash)||halls[0];
+ halls.forEach((s,i)=>{
+  s.hidden=s!==hall;
+  if(s===hall)links[i].setAttribute('aria-current','location');
+  else links[i].removeAttribute('aria-current')
+ });
+ hall.querySelector('.tracks').after(document.querySelector('.player'));
+ choose(hall.querySelector('button'),play);
+}
+document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>choose(b,true)));
+links.forEach(a=>a.addEventListener('click',event=>{
+ if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(a.hash!==location.hash)history.pushState(null,'',a.hash);
+ navigate(true)
+}));
+addEventListener('popstate',()=>navigate(!audio.paused));
+addEventListener('pagehide',silence);
+navigate();
+// Play the actual gallery pages. Each one keeps control of its own picture
+// clock and score. A short view of the room follows its last frame.
+const stage=screen.querySelector('.stage'),where=screen.querySelector('output');
+const reel=document.getElementById('watch');
+const gates={sojourn:'#journey',world:'#entrance',after:'#intro',feast:'#intro',cosmos:'#film',seasons:'#entry',herbarium:'#arrival'};
+let screenIndex=0,playlist=[],check=0,nextTimer=0,frame=null;
+if(location.protocol==='file:')reel.hidden=true;
+function stopFrame(){
+ clearInterval(check);clearTimeout(nextTimer);
+ stage.replaceChildren();
+ frame=null
+}
+function nextHall(){
+ if(!screen.open)return;
+ if(++screenIndex===playlist.length){screen.close();return}
+ showHall()
+}
+function showHall(){
+ stopFrame();
+ const section=playlist[screenIndex],id=section.id;
+ where.textContent=(screenIndex+1)+' / 7　'+section.querySelector('h2').textContent;
+ const child=document.createElement('iframe');
+ frame=child;
+ child.name='rainScreen';child.allow='autoplay';
+ child.title=section.querySelector('h2').textContent+'入场';
+ child.src=section.querySelector('.enter').href;
+ child.addEventListener('load',()=>{
+  if(child!==frame)return;
+  const doc=child.contentDocument;
+  if(!doc)return;
+  doc.addEventListener('keydown',e=>{if(e.key==='Escape')screen.close()});
+  if(!doc.querySelector(gates[id]))return;
+  let running=false,landed=0;
+  const opened=performance.now();
+  check=setInterval(()=>{
+   if(document.hidden||child!==frame){landed=0;return}
+   const gate=doc.querySelector(gates[id]);
+   const showing=id==='herbarium'?doc.documentElement.classList.contains('arriving'):gate&&!gate.hidden;
+   if(showing){running=true;landed=0;return}
+   if(!running&&performance.now()-opened<4500)return;
+   if(!landed)landed=performance.now();
+   if(performance.now()-landed<1780)return;
+   clearInterval(check);
+   child.contentWindow.dispatchEvent(new child.contentWindow.Event('rain-screen-fade'));
+   child.style.opacity=0;
+   nextTimer=setTimeout(nextHall,620)
+  },85)
+ },{once:true});
+ stage.append(child)
+}
+reel.addEventListener('click',()=>{
+ silence();
+ const first=halls.findIndex(h=>!h.hidden);
+ playlist=halls.slice(first).concat(halls.slice(0,first));
+ screenIndex=0;
+ screen.showModal();
+ showHall()
+});
+screen.querySelector('.leave').onclick=()=>screen.close();
+screen.querySelector('.next').onclick=nextHall;
+screen.querySelector('.restart').onclick=showHall;
+screen.addEventListener('close',()=>{stopFrame();reel.focus({preventScroll:true})});
+</script>
+</body>
+</html>

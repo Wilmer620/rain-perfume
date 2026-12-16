@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const suites = {
-    sojourn: {blur:'bb9f6e', conflicts:'673e29', flirt:'cc6249', babel:'62727b', breach:'493126', adieu:'b1772b', iris:'563584', sunandmoon:'cf770c', figment:'633b20'},
+    sojourn: {blur:'bb9f6e', conflicts:'435c32', flirt:'cc6249', babel:'62727b', breach:'493126', adieu:'b1772b', iris:'563584', sunandmoon:'cf770c', figment:'193357'},
     world: {pause:'991f2a', 'our-melody':'d55b14', 'last-word':'f1b516', respiration:'657844', 'rising-sunset':'138482', 'past-dream':'244876', prejudice:'734995', adorn:'60534e'},
     feast: {face:'df9565', gone:'322d39', wait:'c57509', bliss:'ee6b5b', stay:'abaf70', decree:'8d151c', tonight:'722f18'},
     cosmos: {flash:'6079a4', present:'b5b973', bygone:'b57043', lightyear:'292b7f', origin:'654223', entropy:'292838'},
@@ -20,6 +20,10 @@
   function study(id, drawingTime) {
     const suite = Object.keys(suites).find(key => suites[key][id]);
     const color = '#' + suites[suite][id];
+    const reflection = {
+      conflicts: { light:'#b6c577', shade:'#243e29', foot:'#c1a151' },
+      figment: { light:'#98bccd', shade:'#10233d', foot:'#b88249' }
+    }[id];
     const number = Object.keys(suites[suite]).indexOf(id) + 1;
     let seed = [...id].reduce((a,c) => a*31+c.charCodeAt(0)|0, 17);
     const rand = () => ((seed = Math.imul(1664525,seed)+1013904223 >>> 0) / 4294967296);
@@ -78,13 +82,19 @@
         const x=(i/count*2-1)*w;
         const y=top+vary(15), end=bottom+vary(24);
         const x1=x+w*.21, x2=x-w*.21;
-        const tint=id==='migration'?['#dd7565','#d6ad23','#8aa455','#7c98c3'][Math.min(3,Math.floor(i/count*4))]:tone;
+        let tint=id==='migration'?['#dd7565','#d6ad23','#8aa455','#7c98c3'][Math.min(3,Math.floor(i/count*4))]:tone;
         const strength=(Math.abs(x/w+.55)<.12?.045:.12+rand()*.09)+(i/count)**4*.14;
-        line(x1,y,x2,end,4*w/count,strength,tint,10,clip);
+        // Leave the paper showing through the fine reflection on the left.
+        if(reflection) {
+          if(i>=5 && i<=9) tint=reflection.light;
+          if(i>=27) tint=reflection.shade;
+        }
+        line(x1,y,x2,end,4*w/count,reflection?strength*1.48:strength,tint,10,clip);
       }
       for(let i=0;i<22;i++){
         const y=bottom-(bottom-top)*i/21;
-        line(w*.48+vary(.45*w),y+18,w+2,y-18,1+rand()*2,.45,tone,9,clip);
+        const glint=reflection && i<3 ? reflection.foot : tone;
+        line(w*.48+vary(.45*w),y+18,w+2,y-18,1+rand()*2,.45,glint,9,clip);
       }
       pen(d,1.35,.7,tone,2);
     }
@@ -144,8 +154,8 @@
       fine('M-100 391L-99 129L98 129L100 391Z');
       pen('M-105 126L-88 144Q0 152 88 143L106 126');
       shade('M-88 143Q0 149 88 143L76 324Q75 350 53 351H-53Q-77 351 -78 325Z',87,144,350);
-      dark('M88 144L77 317Q76 350 60 351L-54 351');
-      fine('M-91 135L-82 327Q-80 359 -54 359L54 359Q84 359 83 321L92 138');
+      dark('M88 144L77 317Q76 350 60 351L-54 351',reflection?.shade);
+      fine('M-91 135L-82 327Q-80 359 -54 359L54 359Q84 359 83 321L92 138',reflection?.light);
       fine('M-108 399L-83 375Q-5 362 84 375L107 398');
       hatch(92,145,12,194,6,6);hatch(-90,360,190,28,34,14,ink,.95);
       if(id==='iris'||id==='sunandmoon')for(let r=35;r>0;r-=6){

@@ -1,0 +1,200 @@
+/* Four engraved surfaces around the visible (trimmed) bottle. Coordinates
+   shared by the player, bottle, contour engraving and scent compositor. */
+:root{
+  --pad:max(14px,min(3.4vh,3.5vw));
+  --ink:#020e1f;--paper:#f7ead4;--gold:#efc180;
+  --song:"STSong","Songti SC","Noto Serif SC","FangSong","SimSun",serif;
+  --roman:"Baskerville",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.23,.69,.18,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,html{margin:0;overflow:hidden;background:var(--ink);color:var(--paper)}
+body{font-family:var(--song);-webkit-font-smoothing:antialiased}
+a,button{appearance:none;border:0;background:none;font:inherit;color:inherit;cursor:pointer;margin:0;padding:0;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+img,svg{display:block}
+button svg,#card svg{stroke:currentColor;fill:none;stroke-width:1.3}
+#gallery{
+ position:relative;isolation:isolate;width:100vw;height:100vh;height:100dvh;overflow:hidden;
+ --accent:var(--gold);--level:64.6%;--body-height:50.4vh;--caption:70%;
+ --side:clamp(18px,3.45vw,82px);--type:clamp(15px,min(1.5vw,2.8vh),33px);
+ --small:clamp(12px,min(1.09vw,2.18vh),20px);
+}
+#shore,#entry,#air{position:absolute;inset:0;overflow:hidden}
+#shore{isolation:isolate;background:radial-gradient(ellipse 69% 70% at center,#102941,transparent 88%),#0a1b30}
+#shore{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+#shore[data-dragging],#shore[data-dragging] *{cursor:grabbing}
+#prints,#prints>*,#grain,#warmth,#air{position:absolute;pointer-events:none;user-select:none}
+#prints{left:0;top:0;width:100%;height:100%;background:#0d2034}
+#prints>*{inset:0;width:100%;height:100%}
+.print{object-fit:cover;object-position:center;filter:saturate(.74);opacity:.86}
+.shade{
+ background-color:#384e6422;
+ background-image:linear-gradient(#010d20b9,transparent 18%,transparent 78%,#010b1ab0),
+ radial-gradient(ellipse 75% 82% at 50% 47%,transparent 28%,#030e214e 74%,#0005129e);
+}
+#inlay{visibility:hidden;contain:strict}
+#inlay.ready{visibility:visible}
+#shore:not([data-scent=migration]) .shade{opacity:.51}
+.shade{transition:opacity .9s ease}
+#grain,#warmth{top:var(--level);left:50%;transform:translate(-50%,-64.61%);height:calc(var(--body-height)*1.9852);width:auto}
+#warmth{width:calc(var(--body-height)*1.54);background:radial-gradient(ellipse 50% 43% at 50% 39%,var(--accent),transparent);opacity:.155}
+#river{position:absolute;inset:0;width:100%;height:100%;contain:strict;pointer-events:none;opacity:0;transition:opacity .54s ease}
+#grain,#warmth{transition:opacity .72s ease}
+#shore[data-scent=migration] #river{opacity:1;transition:opacity .94s ease}
+#shore[data-scent=migration] #grain{opacity:.16}
+#shore[data-scent=migration] #warmth{opacity:.085}
+#air{width:100%;height:100%;contain:strict}
+#bottle{position:absolute;left:50%;top:var(--level);width:calc(var(--body-height)*.355);height:var(--body-height);transform:translate(-50%,-100%);z-index:3}
+@media(prefers-reduced-motion:no-preference){
+ #bottle{transform-origin:50% 100%;transition:transform .82s var(--ease)}
+ #caption{transition:opacity .7s ease,translate .82s var(--ease)}
+ #shore[data-tour-rest] #bottle:not(:focus-visible){transform:translate(-50%,-100%) scale(.74)}
+ #shore[data-tour-rest] #caption:not(:focus-within){opacity:.62;translate:0 5px}
+ #gallery #shore[data-tour-rest] #warmth{opacity:.04}
+}
+.specimen{position:absolute;left:50%;bottom:0;pointer-events:none;width:var(--width);height:var(--height);transform:translate(var(--x),var(--y))}
+.pack,.glint{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;user-select:none}
+.pack{filter:drop-shadow(1px 8px 10px #00030a60)}
+.glint{mask:var(--alpha) center/100% 100% no-repeat;-webkit-mask:var(--alpha) center/100% 100% no-repeat;overflow:hidden}
+/* The existing glass mask clips a warm caustic, a narrower reflected lip
+   and a moving specular crest. The movie supplies their only timebase. */
+.honey{position:absolute;inset:0 31% 0 28%;opacity:0;transform-origin:50% 0}
+.honey::before,.honey::after{content:"";position:absolute;inset:-15% 0 auto;height:30%}
+.honey::before{
+ background:
+ radial-gradient(ellipse 96% 71% at 55% -16%,transparent 95%,#f6b34b63 98%,#ffebacb8 99.5%,#fcbd5959 100%,transparent 102%),
+ radial-gradient(ellipse 135% 80% at 45% -30%,
+   transparent 58%,#be6c1514 69%,#dc8b293b 82%,#fdbb535c 89%,
+   #ffdf928c 94%,#b9691c66 97%,#f9bf59b3 99%,#fff5c9ef 100%,
+   #ffd888aa 101%,#ef931f47 105%,transparent 118%);
+}
+.honey::after{
+ transform:translateX(var(--crest,0%));
+ background:
+ radial-gradient(ellipse 20% 1.35% at 50% 49.5%,#fffdeb 0%,#fff4c9ae 48%,transparent 100%),
+ radial-gradient(ellipse 32% 13% at 50% 49.5%,#fff6d9e3 0%,#ffe79f85 38%,#f8b55038 67%,transparent 100%);
+}
+.glint::after{content:"";position:absolute;inset:8% 35% 18% 33%;background:linear-gradient(111deg,transparent 33%,#ffe9cb28 44%,#ffffffa6 49.5%,#fff3c359 51%,transparent 61%);transform:translateX(-125%);opacity:0}
+@keyframes light{0%{transform:translateX(-125%);opacity:0}20%,74%{opacity:.87}100%{transform:translateX(120%);opacity:0}}
+.arrival .glint::after{animation:light 1.56s var(--ease) .1s both}
+@media(any-hover:hover){
+ .glint::before{
+  content:"";position:absolute;width:29%;height:31%;top:-15.5%;left:-14.5%;
+  background:radial-gradient(ellipse 8% 48%,#ffffea61,transparent),
+             radial-gradient(ellipse 43% 37%,#fff0bf35,transparent);
+  opacity:0;transform:translate3d(var(--light-x,0px),var(--light-y,0px),0) rotate(19deg);
+  transition:opacity .36s ease,transform .19s ease-out
+ }
+ #gallery:not([data-playing]) #bottle[data-lit] .specimen:last-child .glint::before{opacity:.86}
+}
+#calendar{display:contents}
+#calendar button{position:absolute;z-index:4;display:flex;align-items:center;gap:clamp(4px,.6vw,12px);min-height:44px;
+ white-space:nowrap;font-size:var(--type);letter-spacing:.15em;color:#f0e2cb;text-shadow:0 0 9px #000715,0 1px 4px #000c19;
+ transition:color .25s;transform:translate(-50%,-50%)}
+#calendar button:not(.collector)::before{content:"";inset:0;position:absolute;z-index:-1;background:radial-gradient(ellipse closest-side at 57% 50%,#011226cb,#00132865 64%,transparent);transform:scale(1.47,1.65)}
+#calendar .spring{left:31.3%;top:31.5%}
+#calendar .summer{left:28.3%;top:71.3%}
+#calendar .autumn{left:68.1%;top:29.6%;flex-direction:row-reverse}
+#calendar .winter{left:69.7%;top:63.1%;flex-direction:row-reverse}
+#calendar .pin{width:clamp(34px,4.1vw,87px);color:#e2ad67;stroke-width:.9}
+#calendar :is(.autumn,.winter) .pin{transform:scaleX(-1)}
+#calendar button:not(.collector)::after{content:"";position:absolute;right:95%;width:min(7vw,100px);height:10vh}
+#calendar :is(.autumn,.winter)::after{right:auto!important;left:95%}
+#calendar button:is(:hover,:focus-visible,[data-poised]){color:#fff}
+#calendar button[aria-pressed=true]:not(.collector){color:var(--accent)}
+#calendar button[aria-pressed=true]:not(.collector)::before{
+ background:radial-gradient(ellipse closest-side at center,#031023ed 23%,#031023a8 51%,transparent 92%);
+}
+#calendar button:is(:hover,[aria-pressed=true],:focus-visible,[data-poised]) .pin{color:#fff7cb;filter:drop-shadow(0 0 4px #ffc65e)}
+#calendar button:not(.collector) span{position:relative}
+#calendar button:not(.collector) span:after{content:"";position:absolute;left:0;right:0;bottom:-.37em;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(0);transition:transform .56s var(--ease)}
+#calendar button:not(.collector):is(:hover,[aria-pressed=true],:focus-visible,[data-poised]) span:after{transform:scaleX(1)}
+#calendar button.collector{
+ position:absolute;bottom:max(var(--pad),env(safe-area-inset-bottom));font:var(--small) var(--song);
+ color:#eed9b5;letter-spacing:.15em;min-height:40px;display:flex;align-items:center;gap:8px;
+ text-shadow:0 1px 5px #000;transform:none;
+}
+#calendar button.collector{right:var(--side)}
+#calendar button.collector[aria-pressed=true]{color:#e8d2b3;cursor:default}
+#calendar button.collector[aria-pressed=false]:before{content:"↶";font-family:var(--roman);color:var(--accent)}
+#caption{position:absolute;top:var(--caption);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 3px 14px #000713;pointer-events:none}
+#caption h2,#caption p{font-weight:400;margin:0}
+#name{font-size:clamp(22px,min(2.78vw,4.64vh),53px);letter-spacing:.155em;padding-left:.155em;line-height:1.28;color:#fff0d6}
+#caption #original{font:italic clamp(14px,min(1.28vw,2.34vh),24px)/1.2 var(--roman);letter-spacing:.055em;color:var(--accent);margin-top:clamp(3px,.8vh,10px)}
+#caption #verse{font-size:clamp(14px,min(1.31vw,2.3vh),24px);line-height:1.6;letter-spacing:.159em;margin-top:clamp(7px,2.4vh,35px);color:#efe4cf}
+#card{pointer-events:auto;color:#f6d6a0;font-size:clamp(14px,min(1.24vw,2.12vh),23px);letter-spacing:.16em;display:inline-flex;align-items:center;justify-content:center;gap:1em;min-height:41px;margin-top:clamp(6px,2.18vh,38px)}
+#card svg{width:2.72em;transition:transform .34s var(--ease)}
+#card:hover svg{transform:translateX(6px)}
+#shore .rain-shell-return{color:#f3e2c9;font-size:clamp(11px,1.05vw,18px);text-shadow:0 1px 4px #000;right:var(--side)}
+#shore .rain-shell-hall-mark{font:clamp(12px,1.14vw,20px) var(--song);color:#f7e8d2;letter-spacing:.18em;left:var(--side);text-shadow:0 2px 5px #000}
+#entry{background:#0b1e34;z-index:90;isolation:isolate}
+#reel{position:absolute;inset:0;background:#041123;pointer-events:none}
+#reel video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#gallery[data-playing] :is(#caption,#again,#calendar button,.rain-shell){visibility:hidden}
+noscript{position:fixed;inset:auto 0 0;z-index:120;text-align:center;padding:20px;background:#06142a}
+
+@media (max-aspect-ratio:7/5){
+ #calendar .pin{width:3.25vw}
+ #calendar .spring{left:28%} #calendar .autumn{left:72%}
+ #calendar .summer{left:25%} #calendar .winter{left:75%}
+}
+@media (max-aspect-ratio:11/10){
+ #prints{top:calc(43% - 32.64vw);height:65.28vw;width:116%;left:-8%;mask-image:linear-gradient(transparent,#000 16%,#000 74%,transparent)}
+ #calendar .spring{left:21.5%}#calendar .summer{left:19%}
+ #calendar .autumn{left:78.5%}#calendar .winter{left:81%}
+}
+@media(max-aspect-ratio:41/50){
+ #prints{left:-17%;width:134%;height:75.42vw;top:calc(39% - 37.71vw);mask-image:linear-gradient(transparent,#000 12%,#000 87%,transparent)}
+ :root{--pad:max(10px,2.2vh)}
+ #gallery{--type:clamp(14px,3.73vw,25px);--small:clamp(12px,2.92vw,17px);--side:5vw}
+ #calendar button:not(.collector){flex-direction:column;gap:0;min-width:18vw;min-height:55px;justify-content:center;text-shadow:0 1px 4px #010b17,0 0 12px #010919}
+ #calendar button:not(.collector)::before{transform:scale(1.75,1.38);background:radial-gradient(ellipse closest-side,#001021fa,#001329b5 53%,transparent)}
+ #calendar button:not(.collector)::after{inset:-1.75vh -2vw;width:auto;height:auto;margin:0}
+ #calendar .spring,#calendar .summer{left:14%}
+ #calendar .autumn,#calendar .winter{left:86%}
+ #calendar .spring,#calendar .autumn{top:calc(39% - 15vw)}
+ #calendar .summer,#calendar .winter{top:calc(39% + 20vw)}
+ #calendar .pin{width:clamp(33px,9.2vw,54px);margin-bottom:5px}
+ #caption{max-width:96vw}
+ #name{font-size:clamp(23px,6.6vw,38px)}
+ #caption #verse{font-size:clamp(14px,3.65vw,20px);letter-spacing:.1em;margin-top:clamp(12px,3vh,34px)}
+ #caption #original{font-size:clamp(14px,3.52vw,18px)}
+ #card{font-size:clamp(15px,3.88vw,23px);margin-top:clamp(8px,2.45vh,30px)}
+ #shore .rain-shell-return{font-size:11px}
+}
+@media (max-width:768px){
+ #shore .rain-shell-hall-mark{display:block;font-size:0}
+ #shore .rain-shell-hall-mark::before{content:'四季所生';font-size:12px}
+ #shore .rain-shell-return{font-size:10px;gap:3px}
+}
+@media (max-width:365px){
+ #calendar button.collector{letter-spacing:.05em}
+ #shore .rain-shell-logo{width:112px}
+}
+@media(max-height:650px){
+ #caption #verse{margin-top:6px}
+ #caption #original{margin-top:2px}
+ #card{margin-top:4px;min-height:35px}
+}
+@media(max-height:510px){
+ :root{--pad:6px}
+ #gallery{--type:14px;--small:12px}
+ #shore .rain-shell-logo{top:6px;width:111px;height:27px}
+ #shore .rain-shell-return,#shore .rain-shell-hall-mark{top:15px}
+ #caption #verse{display:none}
+ #caption #original{font-size:12px}
+ #name{font-size:19px}
+ #card{font-size:13px;margin-top:0;min-height:34px}
+}
+@media(max-height:344px){
+ #caption #original{display:none}
+ #card{min-height:26px}
+ #name{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ #again,#air,#entry,.glint{display:none!important}
+ #gallery *,#gallery *::before,#gallery *::after{transition:none!important;animation:none!important}
+}
+

@@ -1,0 +1,152 @@
+/* Keep the tour beside the hall's replay control, including inside the nine-bottle dialog. */
+html[data-hall] #rainTourToggle {
+  position: absolute;
+  z-index: 1002;
+  top: var(--top);
+  left: calc(var(--start) + 125px + 4.28 * var(--control));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 8px;
+  height: 44px;
+  min-width: 44px;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--legend);
+  font: 400 var(--control)/1 var(--folio);
+  text-shadow: 0 1px 4px var(--shadow), 0 0 9px var(--shadow);
+  letter-spacing: .07em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+html[data-hall] #rainTourToggle[hidden] {display: none}
+#rainTourToggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 2px var(--shadow));
+}
+#rainTourToggle svg circle:first-child {opacity: .38}
+#rainTourToggle .sweep {stroke-dasharray: 1;stroke-dashoffset: 1}
+#rainTourToggle .pause {stroke-width: 1.65}
+#rainTourToggle .play {fill: currentColor}
+#rainTourToggle[data-paused="false"] .play,
+#rainTourToggle[data-paused="true"] .pause {display: none}
+#rainTourToggle:focus-visible {outline: 1px solid currentColor;outline-offset: 3px}
+#rainTourToggle:hover svg {color: var(--metal)}
+html[data-hall] dialog #rainTourToggle {left: calc(var(--start) + 65px + 2.14 * var(--control))}
+@media (max-width: 820px), (max-height: 510px) {
+  #rainTourToggle span {display:none}
+}
+@media (max-width: 760px), (max-height: 510px) {
+  html[data-hall] #rainTourToggle {left: calc(var(--start) + 84px)}
+  html[data-hall] dialog #rainTourToggle {left: calc(var(--start) + 40px)}
+}
+@media (max-width: 407px) {
+  html[data-hall] body > #rainTourToggle {
+    left: calc(var(--start) + 40px);
+    top: calc(var(--top) + 44px);
+  }
+}
+
+/* One drop falls onto the selection. The two rings keep moving as the
+   hall takes over, so the contact and reveal share a few frames. */
+#rainTourDrop {
+  --ink: 255 224 159;
+  position: fixed;
+  display: block;
+  z-index: 1001;
+  pointer-events: none;
+  width: var(--pool, 74px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--ink) / .42), transparent 68%);
+  animation: tour-glow .62s both;
+}
+html:is([data-hall="after"],[data-hall="world"]) #rainTourDrop {--ink: 145 87 18}
+html:is([data-hall="feast"],[data-hall="sojourn"]) #rainTourDrop {--pool: 112px}
+#rainTourDrop i, #rainTourDrop::before, #rainTourDrop::after {
+  position: absolute;
+  content: "";
+  display: block;
+  pointer-events: none;
+}
+#rainTourDrop i {
+  width: 12px;
+  height: 12px;
+  inset: calc(50% - 6px);
+  background: radial-gradient(circle at 33% 62%, #fff 0 9%, #ffe9b2 24%, #d4a04e 68%, #fff0cb);
+  border-radius: 50% 0 50% 50%;
+  box-shadow: 0 1px 2px 1px #63380ead, 0 0 12px 3px rgb(var(--ink) / .65);
+  animation: tour-fall .62s both;
+}
+#rainTourDrop::before, #rainTourDrop::after {
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--ink));
+  box-shadow: inset 0 0 12px rgb(var(--ink) / .28), 0 0 5px rgb(var(--ink) / .22);
+  animation: tour-ripple .69s .43s cubic-bezier(.18,.58,.28,1) both;
+}
+#rainTourDrop::after {inset: 12%; animation-delay: .54s}
+@keyframes tour-glow {
+  0%, 100% {background-size: 0 0; background-repeat: no-repeat; background-position: center}
+  58% {background-size: 100% 100%; background-repeat: no-repeat; background-position: center}
+}
+@keyframes tour-fall {
+  0% {opacity: 0; transform: translateY(-32px) rotate(-45deg) scale(.2)}
+  39% {opacity: 1; transform: translateY(-24px) rotate(-45deg) scale(.92)}
+  70% {opacity: 1; transform: translateY(0) rotate(-45deg);border-radius: 50%}
+  81% {opacity: .95; transform: scale(1.35,.62);border-radius: 50%}
+  100% {opacity: 0; transform: scale(.28);border-radius: 50%}
+}
+@keyframes tour-ripple {
+  0% {opacity: 0; transform: scale(.09)}
+  16% {opacity: .96}
+  100% {opacity: 0; transform: scale(1.1)}
+}
+@keyframes tour-touch {
+  0%,100% {scale: 1}
+  55% {scale: 1.055; filter: drop-shadow(0 0 7px #ebc47eaa)}
+  79% {scale: .93; filter: drop-shadow(0 0 4px #ffdc8dc9)}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .form[data-tour-cue] > :is(.vision,.vessel),
+  .planet[data-tour-cue] > :is(.inscription,.vessel),
+  #choices [data-tour-cue] > :is(svg,span),
+  #calendar [data-tour-cue] > :is(.pin,span),
+  .exhibit-select [data-tour-cue] {
+    animation: tour-touch .62s cubic-bezier(.33,.03,.35,1);
+  }
+  #calendar [data-tour-cue] .pin {color: #fff7cb}
+  #calendar [data-tour-cue] span::after {transform: scaleX(1)}
+  .spatial #system .planet[data-tour-cue]::before {opacity: 1; transform: scale(1)}
+  .form[data-tour-cue] .caption {
+    visibility: visible;
+    opacity: 1;
+    translate: 0;
+    transition: opacity .3s, translate .35s;
+  }
+  #choices .station[data-tour-cue] {color: #8a5419}
+  #choices button[data-tour-cue] svg {color: var(--hue)}
+  .atelier .exhibit-select [data-tour-cue] {color: #ffdf9d}
+  .atelier .exhibit-select [data-tour-cue] .charm {opacity: 1; translate: 0}
+
+  /* Only the inscriptions dissolve at the moment of contact. */
+  html[data-tour-phase="cueing"][data-hall="after"] #reading,
+  html[data-tour-phase="cueing"][data-hall="herbarium"] .atelier .exhibit-copy,
+  html[data-tour-phase="cueing"][data-hall="seasons"] #identity {
+    opacity: .1;
+    transition: opacity .51s .08s ease-in-out;
+  }
+}

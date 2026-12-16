@@ -3,10 +3,32 @@ const exhibits=[{"id": "grass-rain", "cn": "草雨", "en": "Rain on Grass", "lin
 (() => {
  const root=document.querySelector('.atelier');
  const buttons=[...document.querySelectorAll('[data-exhibit]')];
- let active=exhibits[0];
+ const copy=root.querySelector('.exhibit-copy');
+ const linked=exhibits.find(item=>item.id===location.hash.slice(1));
+ let active=linked||exhibits[0];
+ const tour=window.RainTour({
+  order:exhibits.map((_,i)=>i),
+  target:i=>buttons[i],anchor:'small',
+  open(i){show(exhibits[i],false,true);return 570},
+  close(){root.setAttribute('data-receding','');return 740}
+ });
+ function hold(){
+  root.removeAttribute('data-receding');
+  copy.setAttribute('aria-live','polite');
+  tour.manual(exhibits.indexOf(active));
+ }
+ root.addEventListener('hallintro',()=>{
+  root.removeAttribute('data-receding');
+  tour.intro();
+ });
+ root.addEventListener('hallready',()=>tour.room(exhibits.indexOf(active)));
  const notes=document.getElementById('exhibitNotes');
- function show(item){
+ function show(item,selected=true,automatic=false){
   active=item;
+  root.removeAttribute('data-receding');
+  copy.setAttribute('aria-live',automatic?'off':'polite');
+  if(selected)tour.manual(exhibits.indexOf(item));
+  if(selected)window.RainGalleryMusic?.focus(exhibits.indexOf(item));
   document.getElementById('exhibitBottle').src='../../'+item.image;
   document.getElementById('exhibitBottle').alt=item.cn+'香水瓶';
   document.getElementById('exhibitKind').textContent=(item.collector?'典藏款':'普通款')+' · '+item.tag;
@@ -33,6 +55,14 @@ const exhibits=[{"id": "grass-rain", "cn": "草雨", "en": "Rain on Grass", "lin
    buttons[next].focus();show(exhibits[next]);
   });
  });
- document.getElementById('exhibitRead').addEventListener('click',()=>document.getElementById(active.id).showModal());
- show(active);
+ document.getElementById('exhibitRead').addEventListener('click',()=>{
+  window.RainGalleryMusic?.focus(exhibits.indexOf(active));
+  document.getElementById(active.id).showModal();
+ });
+ // A note study or an open journal belongs to the reader.
+ copy.addEventListener('click',hold,true);
+ notes.addEventListener('focusin',hold);
+ show(active,false);
+ if(linked)hold();
+ else if(root.dataset.phase==='idle')tour.room(exhibits.indexOf(active));
 })();

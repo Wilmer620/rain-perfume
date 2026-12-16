@@ -1,37 +1,39 @@
-# HANDOFF — 灵感盛宴 · 六款香气档案
+# RAIN 灵感盛宴 · 暗红丝带
+2026-12-16，RAIN-修改版/gallery/feast，桌面本地预览，未发布。
 
-## 状态
-- 阶段完成：桌面端六款常规产品与中央典藏产品聚焦档案已实现并自检。
-- 分支：`codex/feast-night-banquet`。
-- 范围未扩大：不接入总馆、不做移动端、不加入“重力井”。
+## 体验入口
+- 在 RAIN-修改版 运行 node server.js。完整入场 http://127.0.0.1:3186/gallery/feast/index.html?intro=1&v=51
+- ?intro=0 直达圆桌。?intro=0#stay 直达侍者特写。?intro=1&canvas=1 查看实时绘制版本。
 
-## 内容与交互
-- 点击任一香水瓶或主题面具立即打开聚焦层；无需等待揭幕或转正动画。
-- 香水产品区域不会启动宴席拖拽，避免正常点击被吞掉；宴席空白区域仍可拖拽。
-- 聚焦层展示：序号/总数、中文名、完整英文名、完整叙事、前中后调、瓶身艺术、四条香料解析。
-- 中央典藏 `Tonight, Only I Remain / 今夜唯我` 同样可点击，展示叙事、香调金字塔、香料解析与瓶身艺术。
-- 关闭按钮和 Escape 均返回宴席，并恢复原角度与运动状态。
-- 六款名称和香气正文逐字来自 `C:/Users/Ara/rain-website/perfume/{face,gone,wait,bliss,stay,decree}.html`。
-- 瓶身艺术字段因详情页无此段，逐字来自官方 `C:/Users/Ara/rain-website/perfume-bottle-design.md`。
+## 七馆自动选香
+- 七馆共用 gallery/tour.js 和 gallery/tour.css。灵感盛宴由 bal/passage.js 接入七席。入场第一次播放与重播采用 v51 运镜，沿用 v50 录音与原曲目顺序。
+- 进入圆桌或手动回桌后静候 5 秒。雨滴轻触下一席，红丝带随之牵出，约 620 毫秒后接面具化瓶。瓶身完整亮相后随一小段约 8 秒的旋律展示，乐句收尾时还原面具、拉回圆桌，自动回桌后间隔 3 秒继续。
+- gallery/music/phrases.js 在每款原录音的乐句标记间选取短句。flow.js 在运镜期间准备音频，按短句末尾的配对位置衔接等待区音乐。静音时沿用相同长度，手动选香仍可自由停留。
+- 点击空白处重新静候 5 秒。点面具、换香、点烛或从指定香水链接进入时由访客接管。可按左上角继续轮播，系统减少动态效果时不自动播放。
+- 在 work/gallery-tour 中用 music.cjs、score-silent.cjs、interaction.cjs 和 controls.cjs 复查。output/playwright/gallery-tour 下的 feast-music.json 记录首曲实播，feast-silent.json 记录全七席静音计时。
 
-## 产物
-- `index.html`：完整档案语义结构与 dialog 属性。
-- `feast.css`：桌面双栏聚焦布局、叙事/金字塔/瓶身艺术/香料区。
-- `feast.js`：`buildDossierView` 与六款详情渲染。
-- `feast-data.js`、`work/export-feast-data.py`：六款瓶身艺术权威数据。
-- `tests/feast-product-dossier*.test.mjs`：权威文案、投影、页面、布局测试。
-- `tests/feast-browser-cleanliness.test.mjs`：本地运行无 favicon 404。
-- `work/qa/product-dossiers/`：六款 1440×900 浏览器截图。
-- `work/qa/product-dossiers-contact-sheet.png`：六款桌面 QA 拼图。
+## 入场节奏
+- 24 秒，1440×810，每秒 30 帧。保留雨夜庄园、开门与圆桌俯角。全程无人物、椅子或香水瓶。
+- 以《花之圆舞曲》原录音第 105.245 秒为起点。3.725 秒典藏解开，六席随乐队起音左右交替落笔，时间分别为 5.135、5.46、5.82、6.215、6.565、6.93 秒。
+- 10.60 秒举杯，11.825 秒镜头在杯沿前稍停，12.135 秒碰杯。12.81 秒六席静下来，13.63 秒羽片翻起。
+- 14.965 秒织面，16.27 秒成形。16.55 秒展开羽冠，18.075 秒全开。环绕到 21.115 秒，21.805 秒加速退镜，24 秒落回圆桌。
 
-## 验证
-- 全量 Node 测试：33/33 通过，0 失败。
-- JavaScript 语法检查与资产校验：通过。
-- Playwright 1440×900：六款瓶身均立即打开对应详情（最慢 149ms），面具点击正确，退出正常。
-- 典藏针对性浏览器自检：135ms 打开，名称、三段香调、4 条解析和瓶身艺术正确。
-- 六款正文 `scrollHeight === clientHeight`；页面无横向溢出。
-- 浏览器控制台：0 error / 0 warning。
-- 拼图元数据：1440×664、4 通道 RGBA；人工拼图审查通过。
+## 暗红丝带
+- 丝带从典藏左鬓松脱，两端沿桌缘左右分行。每个起音都有一端挑出短金丝抵达相应席位，先左后右，从远及近。绸面有亮暗翻折、卷叶织纹与一对细金边。
+- 碰杯时桌心留空，后缘抬起，接触时折光沿两端移动。六副面具化羽时带尾随之逆卷。典藏戴好羽冠后，丝带在烛风中轻动。退镜时长端落到七瓣花心。
+- 圆桌悬停或用键盘聚焦，花心沿相同的红绸金边引向各席，主位沿既有丝带反向走光。特写时收起丝带。
 
-## 下一步
-- 等待用户在新任务中决定视觉验收或合并；不自动开始下一阶段。
+## 等待区和双烛
+- 保留圆桌镜头、七个席位与原有面具。雨珠落在七瓣花心，金纹沿花瓣流动，桌面跟随指针泛起少量涟漪。悬停及键盘聚焦时，对应花瓣牵出暗红金边丝带。
+- 皮囊的珠饰、隐身衣的烟丝、等待的流沙、欢愉的气泡、侍者的叶露、号令的翼线、今夜唯我的尖菱小扇随席位点亮。
+- 从圆桌首次进入特写时双烛已亮。左右键或箭头在 680 毫秒内直接换香，同时熄灭双烛。点一盏保留香水，亲手点亮第二盏触发金丝还原面具，点面具可恢复香水，再点瓶身前往详情。
+- 变形中可直接切下一款或按 Esc 回桌。系统减少动态效果时直达圆桌，停用循环动效，点烛逻辑保留。
+
+## 文件与复查
+- bal/ball.js 中 waltz 表记录音乐时间、舞台时间和速度。filmTime 仅在入场时生效，camera 负责三维视角变化。bal/passage.js 播放 bal/waltz-51.mp4。上一版 bal/selvedge.mp4 保留。
+- 从工作区根目录运行 output/playwright/sojourn-study/cinema51/waltz.cjs 可按分层源稿重绘。timing.cjs feast 检查网页实播，关键帧见同目录 waltz.jpg。历史制作目录 work/feast-nocturne 中的 v17 片段早于本次运镜。
+- 本地含声预览位于 output/RAIN-灵感盛宴-配乐预览.mp4。复看时留意碰杯、典藏成形以及回到等待区的连续性。
+## 七馆等待区题字与控制
+- 2026-12-16，灵感盛宴的假面与红绸题字在 ../lettering/feast.webp。七馆共用 ../exhibition.css，保留文字标题及字体回退。左上配乐，入场时右上跳过动画，入馆后左上可重映。
+- 复查入口为 http://127.0.0.1:3186/gallery/feast/?intro=1 。桌面和手机均已走完七席。复查图见项目根目录 output/playwright/gallery-type/ 下的 seven-titles.png、final1440.jpg 和 final390.jpg。
+- 2026-12-16，七馆采用第三款字样。../exhibition.css?v=6 用寒蝉锦书宋常规体排香水名，轻体排短句，直立的 Cormorant Garamond 排英文香水名。馆名题字和英文花体保持原样。实测记录见 output/playwright/gallery-type/bookFinal.json。

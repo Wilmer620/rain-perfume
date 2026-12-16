@@ -1,0 +1,178 @@
+/* Hall VII. The horizon of the plinth stays at 74% as the image crops. */
+:root{--gilt:#edcf8c;--cream:#fff5d8;--fir:#091d19}
+body{background:var(--fir)}
+body .rain-shell{position:absolute;background:none!important;--rain-shell-ink:var(--cream);--rain-shell-return:#fff4d9;--rain-shell-gold:var(--gilt);text-shadow:0 2px 5px #000}
+body .rain-shell-logo{filter:drop-shadow(0 1px 5px #08140d)}
+.atelier{
+ --size:min(50vh,36vw,560px);--edge:6vw;
+ padding:0;height:100svh;min-height:680px;max-height:none;background:#0e2620;
+ color:var(--cream);text-shadow:0 2px 8px #001613;
+}
+.atelier-scene{background:url(conservatory.webp) 50% 74%/cover;filter:none;z-index:-5}
+.atelier:before{z-index:-3;background:linear-gradient(90deg,#04100fd1,#04141189 22%,transparent 41% 59%,#061714ae 76%,#02110fe6),linear-gradient(#02100ec4,transparent 20% 71%,#04120fa6 88%,#091d19)}
+.atelier:after{display:none}
+.forest-light{position:absolute;inset:0;z-index:-4;transition:background-color .9s;mix-blend-mode:soft-light;background-color:#a8b882}
+[data-exhibit=woodrise] .forest-light{background-color:#ff9350}
+[data-exhibit=herbarium] .forest-light{background-color:#65b2d2}
+.atelier-heading{display:block;position:absolute;top:26%;left:var(--edge);border:none;padding:0}
+.atelier-heading h1{font-size:clamp(50px,5.6vw,108px);line-height:1.32;letter-spacing:.12em;margin:10px 0 16px}
+.atelier-heading small{font:12px Georgia,serif;letter-spacing:.23em;color:var(--gilt)}
+.atelier-heading p{color:var(--cream);letter-spacing:.18em;font-size:16px}
+.atelier-heading p:before{content:"";display:inline-block;width:32px;height:1px;margin:0 13px 5px 0;background:var(--gilt)}
+.atelier .exhibit{display:contents}
+.exhibit-bottle{position:absolute;width:var(--size);height:calc(var(--size) + 52px);left:50%;translate:-50% 0;top:calc(74% - var(--size)*.95);min-height:0}
+.exhibit-bottle #exhibitBottle{max-height:none;height:var(--size);filter:drop-shadow(2px 10px 9px #13291370)}
+.exhibit-bottle:after{content:"";width:48%;height:6%;position:absolute;bottom:calc(52px + 2%);background:radial-gradient(ellipse,#141008cc,transparent 70%);z-index:-1}
+.exhibit-bottle figcaption,#lightHint{color:#fff1cc;text-shadow:0 1px 4px #000}
+#lightHint{bottom:0;font-size:12px}
+
+.atelier .exhibit-copy{
+ position:absolute;right:5%;width:23%;max-width:400px;max-height:72%;top:49%;transform:translateY(-50%);padding:12px 6px;scrollbar-color:#aa975c transparent
+}
+.exhibit-copy :is(h2,em,small,dt),.exhibit-copy .exhibit-actions{color:var(--cream)}
+.exhibit-copy :is(small,em,dt),.exhibit-actions a{color:var(--gilt)}
+.exhibit-copy h2{font-size:clamp(36px,3.65vw,64px);margin:12px 0 0}
+.exhibit-copy p{font-size:16px;line-height:1.9;margin:16px 0 20px}
+.exhibit-copy dl{margin:0;padding:18px 0 0;border-color:#e8cc875c;gap:6px 12px}
+.exhibit-actions{gap:20px;flex-wrap:wrap;margin-top:20px}
+.exhibit-actions>*{font:14px/1.55 SimSun,serif;letter-spacing:.05em;border-color:#dabc7e99}
+#exhibitNotes button[aria-expanded=true],.exhibit-copy .note-description{color:#fff9e1}
+.note-study{grid-template-columns:68px 1fr;gap:12px}
+.note-image{height:64px;border-radius:50%}
+.atelier .exhibit-select{position:absolute;left:var(--edge);top:56%;margin:0;display:flex;flex-direction:column;width:min(230px,22vw)}
+.exhibit-select button{position:relative;display:flex;align-items:center;text-align:left;gap:24px;padding:12px 0;min-width:0;background:none;color:#e4dfc7;border:0;border-bottom:1px solid #f6d48a45;font-size:20px;text-shadow:0 1px 4px #000}
+.exhibit-select small{font:italic 15px Georgia;letter-spacing:.08em}
+.atelier .exhibit-select [aria-pressed=true]{color:#ffdf9d;border-top:0}
+.exhibit-select button:after{display:none}
+
+.exhibit-select button:hover{color:white;text-decoration:none}
+
+.atelier :is(button,a):focus-visible{outline-color:#ffe3a3}
+
+#arrival{display:none}
+html.arriving{overflow:hidden}
+
+.arriving #arrival{display:block;position:fixed;inset:0;z-index:500}
+#arrival canvas{width:100%;height:100%;display:block}
+.arriving:not(.bloom) .atelier-scene{filter:brightness(.6) saturate(.25)}
+.arriving :is(.rain-shell,.atelier-heading,.exhibit-bottle,.exhibit-copy,.exhibit-select,.atelier:before,.forest-light){visibility:hidden}
+.arriving #arrival{background:#081d19}
+.arriving.rolling #arrival{background:none}
+.arriving.through :is(.atelier-heading,.exhibit-bottle,.atelier:before,.forest-light){visibility:visible;pointer-events:none}
+.arriving.through .atelier:before{animation:evening 1s ease-out}
+.arriving .exhibit-bottle figcaption{visibility:hidden}
+.motes{position:absolute;inset:0;pointer-events:none;z-index:-2;overflow:hidden}
+.motes i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff9cb;box-shadow:0 0 5px 1px #ffdc6e;opacity:0;animation:pollen ease-in-out infinite}
+@keyframes pollen{0%{transform:translate(0,45px)}45%{opacity:.86}100%{transform:translate(50px,-80px)}}
+@keyframes evening{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.motes{display:none}}
+@media(max-width:1100px){
+ .atelier{--edge:4vw}
+ .atelier .exhibit-copy{width:26%;right:3%}
+ .atelier-heading small{font-size:10px}
+ .atelier-heading p{font-size:14px}
+ .exhibit-actions{gap:10px}
+}
+@media(max-width:850px){
+ .atelier{--frame:clamp(450px,61svh,680px);--size:calc(var(--frame)*.48);height:auto;min-height:100svh;padding:var(--frame) 6vw 42px}
+ .atelier-scene,.forest-light,.atelier:before{height:var(--frame);bottom:auto}
+ .atelier:before{background:radial-gradient(ellipse 52% 21% at 50% 20%,#061c16a3,transparent),linear-gradient(#00100dda,#02181048 23%,transparent 38% 71%,#0e2620 99%)}
+ .atelier-heading{top:64px;left:0;width:100%;text-align:center}
+ .atelier-heading h1{font-size:36px;margin:0;line-height:1.2}
+ .atelier-heading small{font-size:9px;margin-bottom:5px}
+ .atelier-heading p,#lightHint{display:none}
+ .exhibit-bottle{top:calc(var(--frame)*.74 - var(--size)*.95)}
+
+ .atelier .exhibit-select{top:calc(var(--frame) - 42px);width:88%;left:6%;flex-direction:row}
+ .exhibit-select button{flex:1;justify-content:center;gap:6px;font-size:16px;letter-spacing:.03em;padding:10px 0}
+ 
+ .exhibit-select small{font-size:12px}
+ .atelier .exhibit-copy{width:100%;max-width:530px;margin:22px auto 0;position:relative;inset:auto;transform:none;max-height:none;padding:4px 0}
+ .exhibit-copy h2{display:inline-block;font-size:33px;margin:3px 12px 0 0}
+ .exhibit-copy em{font-size:17px}
+ .exhibit-copy p{margin:7px 0 12px}
+ .exhibit-copy dl{padding-top:12px;gap:4px 14px}
+ .exhibit-actions{gap:22px;margin-top:12px}
+
+ .spread{grid-template-columns:1fr}
+ .spread>img{height:26vh;width:100%;object-fit:cover}
+ .spread>div{padding:24px}
+
+
+}
+@media(prefers-reduced-motion:reduce){.forest-light{transition:none}}
+/* Each leaf has its own hinge. The stationary pilasters overlap the pivots. */
+#arrival canvas{position:absolute;inset:0}
+.gate{
+ --r:min(29vh,34vw);position:absolute;left:50%;top:46%;width:calc(var(--r)*2);height:calc(var(--r)*2);
+ margin:calc(-1*var(--r));opacity:0;will-change:transform;
+}
+.wings{position:absolute;inset:0}
+.wings{perspective:calc(var(--r)*3.7)}
+.arch,.door{position:absolute;background-size:100% 100%;background-repeat:no-repeat}
+.arch{width:121.622%;height:263.514%;top:-24.324%;background-image:url(arch.svg)}
+.east{left:50%}
+.west{right:50%;scale:-1 1}
+.door{width:50.15%;height:239.19%;background-image:url(doors.svg);backface-visibility:hidden}
+.door.east{left:49.85%;transform-origin:right;transform:rotateY(var(--swing,0deg))}
+.door.west{right:49.85%;transform-origin:left;scale:none;transform:rotateY(calc(-1*var(--swing,0deg))) scaleX(-1) translateX(-100%)}
+.jamb{position:absolute;inset:0;width:100%;fill:none}
+.glint{filter:drop-shadow(0 0 5px #ffc164);mask-image:linear-gradient(transparent calc(var(--gleam) - 9%),#000 var(--gleam),transparent calc(var(--gleam) + 9%));mask-size:100% 42%;mask-repeat:no-repeat}
+.gate:before{content:"";position:absolute;inset:-140% -100% -175%;background:linear-gradient(#071718 0%,#051711d6 24%,transparent 48%);pointer-events:none}
+.keystone{position:absolute;width:15.13%;left:42.435%;top:-19%;filter:drop-shadow(0 3px 3px #03170e)}
+.overture{position:absolute;top:69%;left:0;right:0;text-align:center;color:var(--gilt);text-transform:uppercase;letter-spacing:.34em;font:12px Georgia,serif;opacity:0}
+.overture span{display:flex;align-items:center;justify-content:center;gap:17px;font:italic 30px Georgia;margin-bottom:17px;color:#fff3c5}
+.overture span:before,.overture span:after{content:"";width:min(28vw,170px);height:1px;background:linear-gradient(to right,transparent,#c59744,#fff5c7)}
+.overture span:after{scale:-1}
+.arriving.through .exhibit-bottle #exhibitBottle{opacity:0}
+.arriving.through.bloom .exhibit-bottle #exhibitBottle{opacity:1}
+.arriving.through:not(.bloom) .atelier-heading{visibility:hidden}
+@media(max-width:600px){.overture{font-size:10px}.overture span{font-size:23px}}
+.arch{mask-image:linear-gradient(to bottom,transparent,#000 5% 82%,transparent),linear-gradient(to right,#000 64%,transparent);mask-composite:intersect}
+.door{mask-image:linear-gradient(#000 85%,transparent)}
+.botanical-growth{transform-origin:50% 94%}
+/* A single drop marks the active perfume. */
+.charm{position:absolute;right:4px;width:21px;opacity:0;translate:0 -4px;transition:opacity .38s,translate .45s}
+[aria-pressed=true] .charm{opacity:.92;translate:0 0;filter:drop-shadow(0 1px 6px #ffdd8773)}
+.species{position:absolute;width:clamp(66px,6.1vw,105px);right:4%;top:1%;opacity:.79;pointer-events:none;rotate:16deg}
+.atelier .exhibit-select button{border:none;background:linear-gradient(90deg,#ddbe7840,transparent) bottom left/100% 1px no-repeat}
+.atelier .exhibit-select button[aria-pressed=true]{background:linear-gradient(90deg,#e7c78e,#eac68453 69%,transparent) bottom left/100% 1px no-repeat}
+.atelier .exhibit-select button[aria-pressed=true] small{color:#ffeba7}
+.atelier .exhibit-select button:hover{color:#fff4d3}
+.exhibit-copy dl{border:0;background:linear-gradient(to right,#c19c5f91,transparent) top left/100% 1px no-repeat}
+.exhibit-copy .exhibit-actions>*{border-color:#ecc57975}
+#exhibitNotes button{border-bottom:1px dotted #dac5978f}
+.atelier .exhibit-bottle:after{left:26%}
+@media(max-width:850px){
+ .species{width:52px;right:0;top:0}
+ .charm{top:-12px;left:calc(50% - 7px);width:14px}
+ .atelier .exhibit-select button[aria-pressed=true]{background-image:linear-gradient(90deg,transparent,#ffe0a1,transparent)}
+}
+@media(max-width:480px){.species{width:42px}}
+@media(prefers-reduced-motion:reduce){.charm{transition:none}}
+.motes b{position:absolute;top:-4%;height:2.7%;width:1px;background:linear-gradient(transparent,#d3e7ce);opacity:0;rotate:3deg;animation:shower linear infinite}
+@keyframes shower{20%{opacity:.22}74%{opacity:0}100%{translate:-32px 83vh}}
+
+.arch,.door{filter:saturate(.62) brightness(.81)}
+.keystone{filter:saturate(.51) brightness(.76) drop-shadow(1px 3px 5px #06251b)}
+@media(max-width:850px){
+ .motes{height:var(--frame)}
+ .arriving .atelier-scene{mask-image:linear-gradient(#000 71%,transparent)}
+ .arriving:not(.through) .atelier::before{visibility:hidden}
+ .arriving.through .atelier::before{height:var(--canopy-edge,var(--frame))}
+}
+
+/* Let the foliage come forward as the bottle settles into the conservatory. */
+@media (prefers-reduced-motion: no-preference) {
+  .atelier[data-phase="idle"] .exhibit-bottle {
+    transform-origin: 50% 78%;
+    transition: scale .57s ease-out;
+  }
+  .atelier[data-phase="idle"] .exhibit-copy {transition: opacity .45s ease-out}
+  .atelier[data-receding] .exhibit-bottle {
+    scale: .84;
+    transition-duration: .74s;
+    transition-timing-function: cubic-bezier(.32,.02,.23,1);
+  }
+  .atelier[data-receding] .exhibit-copy {opacity:.68}
+}

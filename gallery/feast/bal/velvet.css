@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+html,body,main,#night,.shade{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+:root{font-family:"Noto Serif SC",STSong,SimSun,serif;--edge:clamp(28px,3.4vw,76px);--foot:clamp(18px,3.6vh,50px);--gold:#ddbc84;color:#f8efde;background:#090405;color-scheme:dark;user-select:none}
+[hidden]{display:none!important}
+main{background:linear-gradient(#06010072,#08020072),url(noir.webp) center/cover,#060201}
+.shade{pointer-events:none;background:linear-gradient(#09020042,transparent 13%,transparent 89%,#050100b8),radial-gradient(ellipse 74% 80% at center,transparent 60%,#02000098)}
+button,a{touch-action:manipulation;cursor:pointer;font:inherit;color:inherit;outline-offset:6px}
+button{position:absolute;appearance:none;padding:0;background:none;border:0;line-height:32px;letter-spacing:.13em}
+button:hover,a:hover{color:#ffe3ad}
+button:focus-visible,a:focus-visible{outline:1px solid var(--gold)}
+h1,h2,p{margin:0;font-weight:400}
+.rain-shell{transition:opacity .8s}
+[data-view=film] .rain-shell{visibility:hidden;opacity:0}
+.rain-shell-logo,.rain-shell-return{filter:drop-shadow(0 1px 4px #100605)}
+#chapter{position:absolute;top:77%;left:50%;transform:translateX(-50%);text-shadow:0 1px 5px #070304;text-align:center;font:italic 21px Georgia,serif;color:#ead7ae;opacity:0}
+#chapter span:before,#chapter span:after{content:"";display:inline-block;vertical-align:middle;width:66px;height:1px;margin:0 13px;background:linear-gradient(to right,transparent,#cda675)}
+#chapter span:after{transform:rotate(180deg)}
+#chapter p,.mark,#edition,#position{font:normal clamp(10px,.74vw,15px)/1.6 Georgia,serif;letter-spacing:.21em;text-transform:uppercase;color:var(--gold)}
+#chapter p{margin-top:12px;letter-spacing:.29em;font-size:11px}
+.mark{position:absolute;top:35px;left:var(--edge);font-size:clamp(9px,.66vw,14px);letter-spacing:.15em}
+#masks{position:absolute;inset:0;pointer-events:none}
+.mask{pointer-events:auto;border-radius:50%;transform:translate(-50%,-50%)}
+.mask:focus-visible{outline:1px solid #f4d998aa;outline-offset:5px}
+#hint,#home,#turn{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+#hint,#home{bottom:var(--foot);font-size:clamp(12px,.91vw,18px);letter-spacing:.15em;color:#e6d4b9;line-height:32px;text-shadow:0 1px 6px #0a0404}
+#hint{letter-spacing:.23em;font-size:clamp(12px,.87vw,16px);color:#dfcaa7;bottom:1.15vh;white-space:nowrap}
+#hint[data-caption=true]{color:#eedbb2;font-size:clamp(13px,1.02vw,20px)}
+[data-view=focus] .shade{background:linear-gradient(90deg,#08020494 0%,#08020459 27%,transparent 41%,transparent 59%,#08020460 74%,#08020494)}
+#focus{position:absolute;inset:0;pointer-events:none}#focus a,#focus button{pointer-events:auto}
+#nameplate,#detail{position:absolute;top:48%;transform:translateY(-50%);text-shadow:0 2px 16px #090403,0 2px 7px black;width:24%}
+#nameplate{left:9vw}#detail{left:70vw}
+#name{font-size:clamp(40px,min(4vw,7vh),82px);letter-spacing:.15em;line-height:1.55;margin:1.6vh 0 .6vh}
+#en{font:italic clamp(17px,1.44vw,32px)/1.45 "Cormorant Garamond",Georgia,serif;color:#e3c08d;letter-spacing:.05em}
+#detail>span{color:var(--gold);font-size:clamp(12px,.88vw,18px);letter-spacing:.34em}
+#verse{white-space:pre-line;font-size:clamp(16px,1.43vw,30px);letter-spacing:.1em;line-height:2;margin:2vh 0 3.5vh}
+#read{font-size:clamp(13px,.96vw,20px);letter-spacing:.16em;text-decoration:none;padding:8px 0;border-bottom:1px solid #d2ad7277}
+#productHit{left:50%;top:48%;transform:translate(-50%,-50%);width:min(22vw,30vh);height:min(49vh,32vw)}
+#turn{display:flex;gap:18px;align-items:center;top:78%}
+#turn button{position:static;font:22px Georgia;width:42px;height:42px}
+#wickNote{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:.16em;color:#dfcaa7;font-size:clamp(12px,.85vw,16px);line-height:1.5;transition:opacity .32s}
+#wickNote:empty{opacity:0}
+#position{font-size:13px}
+#fail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#take{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wick{left:calc(50% + var(--side) * min(28.3vh,18.38vw));bottom:calc(51.5% - min(24.4vh,15.844vw));width:min(11vh,7.143vw);height:min(33vh,21.43vw);transform:translateX(-50%);border-radius:45%}
+#leftWick{--side:-1}#rightWick{--side:1;height:min(28vh,18.182vw)}
+
+#take{isolation:isolate;transform:translateZ(0)}
+#take:not([hidden]) ~ .shade{opacity:0}
+#take.landing:not([hidden]) ~ .shade{opacity:1;transition:opacity .94s ease-out}
+

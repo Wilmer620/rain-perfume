@@ -1,22 +1,94 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>草木间 · RAIN 系列展馆</title><link rel="stylesheet" href="../rain-shell.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../assets/rain-materials.css">
-</head><body><header class="rain-shell rain-shell--after">
-      <p class="rain-shell-hall-mark">HALL 07 · BETWEEN LEAF AND WOOD</p>
+<!doctype html><html lang="zh-CN" data-hall="herbarium"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>草木间 · RAIN 系列展馆</title><link rel="stylesheet" href="../rain-shell.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="conservatory.css?v=51-folio1-tour3">
+  <link rel="preload" href="../lettering/herbarium.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="../exhibition.css?v=6">
+  <link rel="stylesheet" href="../tour.css?v=3">
+  <script defer src="../tour.js?v=4"></script>
+<link rel="preload" as="image" href="conservatory.webp">
+<link rel="preload" as="image" href="dew.webp" media="(prefers-reduced-motion: no-preference)">
+<script>
+  if(!location.hash && new URLSearchParams(location.search).get('intro')!=='0' && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'){
+    document.documentElement.classList.add('arriving');
+    window.entryTimeout=setTimeout(()=>document.documentElement.classList.remove('arriving'),14500);
+  }
+</script>
+<script src="../music/phrases.js?v=50-tour4" defer></script>
+<script src="../music/flow.js?v=51.1-tour4" defer></script>
+<script src="../music/player.js?v=50" data-hall="herbarium" defer></script>
+<script src="entry.js?v=51.1-folio1-tour2" defer></script>
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2=".9" y2=".45">
+    <stop stop-color="#9f7639"/><stop offset=".29" stop-color="#ffe598"/><stop offset=".52" stop-color="#c09144"/><stop offset=".7" stop-color="#fff3be"/><stop offset="1" stop-color="#deb464"/>
+  </linearGradient>
+  <g id="bud" stroke="url(#gold)" stroke-width="1">
+    <path d="M0 0Q-21 -10 -15 -32Q0 -25 0 0M0 0Q-9 -11 -15 -32M-3 -5L-12 -15M-7 -13L-8 -24" fill="none"/>
+    <path d="M-15 -31Q-4 -24 -4 -14Z" fill="#eed28b" stroke="none"/>
+  </g>
+  <g id="rain-gem" stroke="#f9de97" fill="none" stroke-width=".85">
+    <path d="M0 -16Q2 -9 7 -3Q12 6 0 14Q-12 6 -7 -3Q-2 -9 0 -16Z"/>
+    <path d="M0 -8Q10 5 0 10Q-10 5 0 -8Z" fill="url(#gold)" stroke="none"/>
+    <circle cy="19" r="1.3" fill="#fff4ba"/>
+  </g>
+  <g id="spray" stroke="url(#gold)" stroke-width=".9" fill="none">
+    <path d="M0 0Q-22 -34 -4 -90M-8 -18Q-18 -38 -44 -42M-7 -29Q-4 -34 15 -50"/>
+    <use href="#bud" transform="translate(-9 -33) rotate(-10) scale(.87)"/>
+    <use href="#bud" transform="translate(-8 -58) scale(.65)"/>
+    <use href="#bud" transform="translate(-10 -44) scale(-.72 .82)"/>
+    <use href="#bud" transform="translate(-7 -76) rotate(33) scale(.6)"/>
+    <use href="#bud" transform="translate(-24 -36) rotate(-27) scale(.7)"/>
+    <use href="#bud" transform="translate(9 -45) rotate(10) scale(-.61 .64)"/>
+    <path d="M-9 -9Q-37 -35 -46 -24Q-51 -18 -44 -16Q-38 -16 -42 -20M-8 -9Q3 -36 22 -30Q32 -25 25 -20Q19 -18 21 -23"/>
+    <circle cx="-24" cy="-57" r="2"/><circle cx="18" cy="-40" r="1.6"/>
+  </g>
+</defs>
+</svg>
+<div id="arrival" role="region" aria-label="草木间入场动画">
+  <button type="button" id="skip" class="hall-skip" aria-label="跳过入场动画">跳过动画</button>
+  <div class="gate" aria-hidden="true">
+    <div class="wings"><div class="door west"></div><div class="door east"></div></div>
+    <div class="arch west"></div><div class="arch east"></div>
+    <svg class="jamb" viewBox="-370 -370 740 1770">
+      <defs>
+        <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#ffd990"/><stop offset=".08" stop-color="#b48c43"/>
+          <stop offset=".17" stop-color="#fff2af"/><stop offset=".24" stop-color="#b38d48"/>
+          <stop offset=".37" stop-color="#e9c078"/><stop offset=".67" stop-color="#775b2e" stop-opacity="0"/>
+        </linearGradient>
+        <path id="arch-rim" d="M-367 1400V0a367 367 0 0 1 734 0V1400"/>
+      </defs>
+      <use href="#arch-rim" stroke="#352610" stroke-width="8"/>
+      <use href="#arch-rim" stroke="url(#brass)" stroke-width="4.4"/>
+      <use class="glint" href="#arch-rim" stroke="#fff4b7" stroke-width="6"/>
+    </svg>
+    <svg class="keystone" viewBox="-56 -105 112 215">
+      <path d="M0 -99C-9 -53 -40 -56 -53 -23C-20 6 -7 49 0 80C7 49 20 6 53 -23C40 -56 9 -53 0 -99Z" fill="#102619" stroke="#c69448" stroke-width="3"/>
+      <path d="M0 -82C-9 -29 -69 -43 0 46C69 -43 9 -29 0 -82ZM0 -57Q-44 -21 0 29Q44 -21 0 -57ZM0 35V87" fill="none" stroke="#f6d07a" stroke-width="2"/>
+      <path d="M0 -45Q-30 0 0 8Q30 0 0 -45M0 79Q-12 98 0 102Q12 98 0 79" fill="#ecc776"/>
+    </svg>
+  </div>
+  <canvas></canvas>
+  <div class="overture" aria-hidden="true"><span>VII</span>Between Leaf &amp; Wood</div>
+</div><header class="rain-shell rain-shell--after">
       <a class="rain-shell-logo" href="../../index.html" aria-label="返回 RAIN 主站">
         <svg viewBox="0 0 260 64" aria-hidden="true"><line class="rain-shell-drop" x1="122" y1="4" x2="122" y2="18" stroke-width=".7"/><line class="rain-shell-drop" x1="130" y1="2" x2="130" y2="20" stroke-width=".9"/><line class="rain-shell-drop" x1="138" y1="6" x2="138" y2="16" stroke-width=".5"/><circle class="rain-shell-gold" cx="130" cy="1" r=".8"/><text class="rain-shell-word" x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10">RAIN</text><line class="rain-shell-gold" x1="28" y1="43.5" x2="232" y2="43.5" stroke-width=".25"/><text class="rain-shell-sub" x="130" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="6" opacity=".55">PERFUME AS RAIN</text><text class="rain-shell-sub" x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="7" letter-spacing="4" opacity=".5">香水之雨</text></svg>
       </a>
-      <a class="rain-shell-return" href="../index.html"><span class="rain-shell-return-arrow" aria-hidden="true">←</span><span>返回漂浮总馆</span></a>
+      <button id="replay" class="hall-replay" type="button" aria-label="重映序章"><span>重映</span></button>
+      <a class="rain-shell-return" href="../index.html">返回总馆</a>
     </header><main><section class="atelier" aria-labelledby="gallery-title">
-<div class="atelier-scene" aria-hidden="true"></div><canvas class="sun-garden" aria-hidden="true"></canvas>
-<header class="atelier-heading"><small>BETWEEN LEAF AND WOOD</small><h1 id="gallery-title">草木间</h1><p>林雨入苔，木纹渐深。</p></header>
-<div class="exhibit"><figure class="exhibit-bottle"><img id="exhibitBottle" src="../../fragrance-finder/assets/bottle-grass-rain-edition.png" alt="草雨香水瓶"><figcaption><button class="sun-reset" type="button" aria-describedby="lightHint">重置光照</button><span id="lightHint">移动光束，停留让草木生长</span></figcaption></figure>
-<div class="exhibit-copy" aria-live="polite"><small id="exhibitKind">普通款 · 绿叶调</small><h2 id="exhibitName">草雨</h2><em id="exhibitEnglish">Rain on Grass</em><p id="exhibitLine">细雨没过草尖，青意漫至远坡。</p><dl id="exhibitNotes"></dl><div class="note-study" hidden><div class="note-image" role="img"></div><p class="note-description" role="status"></p></div><div class="exhibit-actions"><button id="exhibitRead">展开香气札记 ↗</button><a id="exhibitLink" href="../../perfume/grass-rain.html">探索瓶身 →</a></div></div></div>
-<nav class="exhibit-select" aria-label="选择展出的香水"><button data-exhibit="grass-rain" aria-pressed="true"><small>香水</small>草雨</button><button data-exhibit="woodrise" aria-pressed="false"><small>香水</small>木生</button><button data-exhibit="herbarium" aria-pressed="false"><small>典藏</small>草木间</button></nav><a class="exhibit-all" href="#specimens">三款全景 ↓</a></section><section id="specimens" aria-label="两款普通香水与一款典藏香水"><header class="hall-heading"><div><small>THE HERBARIUM</small><h2>三种林间气息</h2></div><a href="../index.html">返回系列总馆 ↗</a></header><div class="shelf"><article class="plate" style="--scene:url(grass-rain-scene.webp)"><div class="plate-photo"><img src="../../fragrance-finder/assets/bottle-grass-rain-edition.png" alt="草雨香水瓶"></div><div class="caption"><small>普通款 · 绿叶调</small><h2>草雨</h2><em>Rain on Grass</em><p>细雨没过草尖，青意漫至远坡。</p><button data-open="grass-rain">查看香气札记 ↗</button></div></article><article class="plate" style="--scene:url(woodrise-scene.webp)"><div class="plate-photo"><img src="../../fragrance-finder/assets/bottle-woodrise-edition.png" alt="木生香水瓶"></div><div class="caption"><small>普通款 · 木质调</small><h2>木生</h2><em>Woodrise</em><p>雨入深林，木纹渐显。</p><button data-open="woodrise">查看香气札记 ↗</button></div></article><article class="plate" style="--scene:url(herbarium-scene.webp)"><div class="plate-photo"><img src="../../fragrance-finder/assets/bottle-herbarium-edition.png" alt="草木间香水瓶"></div><div class="caption"><small>典藏款 · 绿意木质调</small><h2>草木间</h2><em>Between Leaf and Wood</em><p>林间雨细，草木相接处有微光。</p><button data-open="herbarium">查看香气札记 ↗</button></div></article></div></section></main><dialog id="grass-rain" aria-labelledby="name-grass-rain"><div class="spread"><img src="grass-rain-scene.webp" alt="草尖留雨"><div><button class="close" aria-label="关闭札记">×</button><small>普通款 · 绿叶调</small><h2 id="name-grass-rain">草雨</h2><em>Rain on Grass</em><p>春草最深的颜色，藏在雨水弯折的地方。</p><dl><dt>前调</dt><dd>青柠 · 雨水</dd><dt>中调</dt><dd>青草 · 紫罗兰叶</dd><dt>尾调</dt><dd>白麝香 · 湿土</dd></dl><a href="../../perfume/grass-rain.html">探索瓶身与完整故事 →</a></div></div></dialog><dialog id="woodrise" aria-labelledby="name-woodrise"><div class="spread"><img src="woodrise-scene.webp" alt="木纹向里"><div><button class="close" aria-label="关闭札记">×</button><small>普通款 · 木质调</small><h2 id="name-woodrise">木生</h2><em>Woodrise</em><p>一株树将历年的丰雨与干旱，写成宽窄不一的圆。</p><dl><dt>前调</dt><dd>杜松 · 柏叶</dd><dt>中调</dt><dd>雪松 · 榛木</dd><dt>尾调</dt><dd>香根草 · 苔藓</dd></dl><a href="../../perfume/woodrise.html">探索瓶身与完整故事 →</a></div></div></dialog><dialog id="herbarium" aria-labelledby="name-herbarium"><div class="spread"><img src="herbarium-scene.webp" alt="林间一隙"><div><button class="close" aria-label="关闭札记">×</button><small>典藏款 · 绿意木质调</small><h2 id="name-herbarium">草木间</h2><em>Between Leaf and Wood</em><p>一座森林的缩影，藏在一截倒木上。</p><dl><dt>前调</dt><dd>露水 · 苦橙叶</dd><dt>中调</dt><dd>鼠尾草 · 柏木</dd><dt>尾调</dt><dd>橡苔 · 檀香</dd></dl><a href="../../perfume/herbarium.html">探索瓶身与完整故事 →</a></div></div></dialog><script>
-for (const trigger of document.querySelectorAll('[data-open]')) {
-  const dialog = document.getElementById(trigger.dataset.open);
-  trigger.addEventListener('click', () => dialog.showModal());
+<div class="atelier-scene" aria-hidden="true"></div><div class="forest-light" aria-hidden="true"></div><canvas class="sun-garden" aria-hidden="true"></canvas>
+<header class="atelier-heading"><h1 class="hall-name" id="gallery-title">草木间<img class="hall-art" alt="" src="../lettering/herbarium.webp" draggable="false" onerror="this.remove()"></h1>
+        <p class="hall-translation" lang="en">Between Leaf and Wood</p>
+        <p class="inscription">林雨入苔，木纹渐深。</p></header>
+
+<div class="exhibit"><figure class="exhibit-bottle"><img id="exhibitBottle" src="../../fragrance-finder/assets/bottle-grass-rain-edition.png" alt="草雨香水瓶"><figcaption><span id="lightHint">移动光束，停留让草木生长</span></figcaption></figure>
+<div class="exhibit-copy" aria-live="polite"><svg aria-hidden="true" class="species" viewBox="-60 -116 112 126"><use href="#spray" transform="rotate(15)"/><use href="#rain-gem" transform="translate(-36 -17) scale(.58)"/><path d="M-36 -24V-32" stroke="#dcbb78"/></svg><small id="exhibitKind">普通款 · 绿叶调</small><h2 id="exhibitName">草雨</h2><em id="exhibitEnglish">Rain on Grass</em><p id="exhibitLine">细雨没过草尖，青意漫至远坡。</p><dl id="exhibitNotes"></dl><div class="note-study" hidden><div class="note-image" role="img"></div><p class="note-description" role="status"></p></div><div class="exhibit-actions"><button id="exhibitRead">展开香气札记 ↗</button><a id="exhibitLink" href="../../perfume/grass-rain.html">探索瓶身 →</a></div></div></div>
+<nav class="exhibit-select" aria-label="选择展出的香水"><button data-exhibit="grass-rain" aria-pressed="true"><svg aria-hidden="true" class="charm" viewBox="-17 -23 34 46"><use href="#rain-gem"/></svg><small>01</small>草雨</button><button data-exhibit="woodrise" aria-pressed="false"><svg aria-hidden="true" class="charm" viewBox="-17 -23 34 46"><use href="#rain-gem"/></svg><small>02</small>木生</button><button data-exhibit="herbarium" aria-pressed="false"><svg aria-hidden="true" class="charm" viewBox="-17 -23 34 46"><use href="#rain-gem"/></svg><small>03</small>草木间</button></nav>
+</section></main><dialog id="grass-rain" aria-labelledby="name-grass-rain"><div class="spread"><img src="grass-rain-scene.webp" alt="草尖留雨"><div><button class="close" aria-label="关闭札记">×</button><small>普通款 · 绿叶调</small><h2 id="name-grass-rain">草雨</h2><em>Rain on Grass</em><p>春草最深的颜色，藏在雨水弯折的地方。</p><dl><dt>前调</dt><dd>青柠 · 雨水</dd><dt>中调</dt><dd>青草 · 紫罗兰叶</dd><dt>尾调</dt><dd>白麝香 · 湿土</dd></dl><a href="../../perfume/grass-rain.html">探索瓶身与完整故事 →</a></div></div></dialog><dialog id="woodrise" aria-labelledby="name-woodrise"><div class="spread"><img src="woodrise-scene.webp" alt="木纹向里"><div><button class="close" aria-label="关闭札记">×</button><small>普通款 · 木质调</small><h2 id="name-woodrise">木生</h2><em>Woodrise</em><p>一株树将历年的丰雨与干旱，写成宽窄不一的圆。</p><dl><dt>前调</dt><dd>杜松 · 柏叶</dd><dt>中调</dt><dd>雪松 · 榛木</dd><dt>尾调</dt><dd>香根草 · 苔藓</dd></dl><a href="../../perfume/woodrise.html">探索瓶身与完整故事 →</a></div></div></dialog><dialog id="herbarium" aria-labelledby="name-herbarium"><div class="spread"><img src="herbarium-scene.webp" alt="林间一隙"><div><button class="close" aria-label="关闭札记">×</button><small>典藏款 · 绿意木质调</small><h2 id="name-herbarium">草木间</h2><em>Between Leaf and Wood</em><p>一座森林的缩影，藏在一截倒木上。</p><dl><dt>前调</dt><dd>露水 · 苦橙叶</dd><dt>中调</dt><dd>鼠尾草 · 柏木</dd><dt>尾调</dt><dd>橡苔 · 檀香</dd></dl><a href="../../perfume/herbarium.html">探索瓶身与完整故事 →</a></div></div></dialog><script>
+for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 }
-</script><script src="exhibit.js" defer></script><script src="sensory.js" defer></script><script src="plants.js" defer></script><script src="growth.js" defer></script><script src="sunlight.js" defer></script><script src="../../assets/rain-ingredients.js" defer></script>
-<script src="../../assets/rain-matter.js" data-field="herbarium" defer></script>
-</body></html>
+</script><script src="exhibit.js?v=music1-tour2" defer></script><script src="sensory.js" defer></script><script src="plants.js" defer></script><script src="climbers.js" defer></script><script src="growth.js" defer></script><script src="sunlight.js" defer></script></body></html>

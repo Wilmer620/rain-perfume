@@ -153,7 +153,7 @@
   function crop(){
     const scale=max(w/scene.naturalWidth,h/scene.naturalHeight);
     const sw=scene.naturalWidth*scale,sh=scene.naturalHeight*scale;
-    return [(w-sw)/2,(h-sh)*({'grass-rain':.43,woodrise:.37,herbarium:.46})[id],sw,sh];
+    return [(w-sw)/2,(h-sh)*.74,sw,sh];
   }
   function rootAt(x,y){
     if(!scene.naturalWidth)return {x,y:y+105};
@@ -259,7 +259,7 @@
     if(lamp.on||lamp.power>.003)frame=requestAnimationFrame(advance);
   }
   function schedule(){
-    if(frame||document.hidden||!motion.matches||!visible||stage.dataset.botany==='paused')return;
+    if(frame||document.hidden||!motion.matches||!visible)return;
     previous=performance.now();frame=requestAnimationFrame(advance);
   }
   function halt(){cancelAnimationFrame(frame);frame=0}
@@ -268,7 +268,7 @@
     halt();plots.length=0;lamp.power=0;lamp.on=lamp.pressed=false;
     stage.removeAttribute('data-lit');ctx.clearRect(0,0,w,h);
     id=stage.dataset.exhibit;
-    scene=new Image();scene.src=id+'-scene.webp';
+    scene=new Image();scene.src='conservatory.webp';
   }
   function measure(){
     const box=stage.getBoundingClientRect(),b=stage.querySelector('.exhibit-bottle').getBoundingClientRect();
@@ -281,8 +281,8 @@
     ctx.setTransform(ratio,0,0,ratio,0,0);schedule();
   }
   function aim(e){
-    if(!motion.matches||e.pointerType==='touch'||stage.dataset.botany==='paused')return;
-    if(e.target.closest('button,a,.exhibit-select,.growth-controls')){leave();return}
+    if(!motion.matches||e.pointerType==='touch')return;
+    if(e.target.closest('button,a,.exhibit-select')){leave();return}
     const b=stage.getBoundingClientRect();
     lamp.tx=e.clientX-b.x;lamp.ty=e.clientY-b.y;
     if(!lamp.on){lamp.x=lamp.tx;lamp.y=lamp.ty}
@@ -295,14 +295,12 @@
   stage.addEventListener('pointercancel',leave);
   window.addEventListener('blur',leave);
   window.addEventListener('scroll',leave,{passive:true});
-  stage.querySelector('.sun-reset').addEventListener('click',reset);
+
   stage.addEventListener('scentchange',reset);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){leave();halt()}else schedule()});
   motion.addEventListener('change',reset);
   new ResizeObserver(measure).observe(stage);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)schedule();else halt()}).observe(stage);
-  new MutationObserver(()=>{if(stage.dataset.botany==='paused')halt();else schedule()})
-    .observe(stage,{attributes:true,attributeFilter:['data-botany']});
+
   measure();reset();
 })();
-

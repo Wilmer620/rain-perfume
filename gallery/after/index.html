@@ -1,150 +1,85 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-hall="after">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e4d8bf">
+  <meta name="description" content="自天穹、穿云间、碎地霜、致新生。天光与水相接。RAIN 雨后系列香水展馆。">
   <title>雨后 · After the Rain — RAIN</title>
   <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="after.css">
   <link rel="stylesheet" href="../rain-shell.css">
-<link rel="stylesheet" href="../../assets/rain-materials.css">
+  <link rel="stylesheet" href="after.css?v=32-folio1-tour3">
+  <link rel="preload" href="../lettering/after.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="../exhibition.css?v=6">
+  <link rel="stylesheet" href="../tour.css?v=3">
+  <script defer src="../tour.js?v=4"></script>
+  <link rel="preload" as="image" href="sanctuary.webp">
+  <script defer src="../../fragrance-finder/catalog.js"></script>
+  <script src="../music/phrases.js?v=53-tour4" defer></script>
+  <script src="../music/flow.js?v=53-tour4" defer></script>
+  <script src="../music/player.js?v=52" data-hall="after" defer></script>
+  <script defer src="court.js?v=53"></script>
+  <script defer src="after.js?v=53-tour2"></script>
 </head>
 <body>
-  <main id="pavilion" class="pavilion" data-mode="intro" data-phase="fall">
-    <header class="rain-shell rain-shell--after">
-      <p class="rain-shell-hall-mark">HALL 06 · AFTER THE RAIN</p>
-      <a class="rain-shell-logo" href="../../index.html" aria-label="返回 RAIN 主站">
-        <svg viewBox="0 0 260 64" aria-hidden="true"><line class="rain-shell-drop" x1="122" y1="4" x2="122" y2="18" stroke-width=".7"/><line class="rain-shell-drop" x1="130" y1="2" x2="130" y2="20" stroke-width=".9"/><line class="rain-shell-drop" x1="138" y1="6" x2="138" y2="16" stroke-width=".5"/><circle class="rain-shell-gold" cx="130" cy="1" r=".8"/><text class="rain-shell-word" x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10">RAIN</text><line class="rain-shell-gold" x1="28" y1="43.5" x2="232" y2="43.5" stroke-width=".25"/><text class="rain-shell-sub" x="130" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="6" opacity=".55">PERFUME AS RAIN</text><text class="rain-shell-sub" x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="7" letter-spacing="4" opacity=".5">香水之雨</text></svg>
-      </a>
-      <a class="rain-shell-return" href="../index.html"><span class="rain-shell-return-arrow" aria-hidden="true">←</span><span>返回漂浮总馆</span></a>
-    </header>
-
-    <section class="world" aria-label="雨水从天空到地面的旅程">
-      <div class="skylight" aria-hidden="true"></div>
-      <div class="sky-grain" aria-hidden="true"></div>
-      <div class="cloud cloud-a" aria-hidden="true"></div>
-      <div class="cloud cloud-b" aria-hidden="true"></div>
-      <div class="cloud cloud-c" aria-hidden="true"></div>
-      <div class="horizon" aria-hidden="true"></div>
-      <div class="wet-ground" aria-hidden="true"></div>
-      <div class="puddle" aria-hidden="true">
-        <span class="puddle-ring ring-a"></span>
-        <span class="puddle-ring ring-b"></span>
-        <span class="puddle-glint"></span>
+  <main id="pavilion" data-mode="loading">
+    <section id="eden" aria-label="雨后系列香水">
+      <div id="vista">
+        <div id="plate">
+          <img id="architecture" src="sanctuary.webp" alt="晨光穿过素白鎏金的拱门，两岸的古希腊宫殿倒映在水面。" fetchpriority="high" draggable="false">
+          <div class="light"></div>
+          <div class="sunbeams"></div>
+        </div>
+        <a id="focus" href="../../perfume/renew.html" aria-label="探索致新生">
+          <img id="bottle" draggable="false" alt="">
+          <canvas id="reflection" aria-hidden="true"></canvas>
+        </a>
+        <canvas id="court-ink" data-cloud="cirrus.webp" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <svg id="gilding" viewBox="0 0 1586 992" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        <canvas id="arch-growth" aria-hidden="true"></canvas>
+        <canvas id="garden-growth" data-atlas="meadow.webp" data-leaves="silk-leaf.webp" aria-hidden="true"></canvas>
       </div>
-
-      <svg class="rain-map" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
-        <path id="rainArc" d="M 382 34 C 332 168, 602 198, 574 358 C 560 456, 486 552, 510 682" pathLength="1"></path>
-        <path class="rain-echo" d="M 382 34 C 332 168, 602 198, 574 358 C 560 456, 486 552, 510 682" pathLength="1"></path>
-        <defs>
-          <radialGradient id="dropVolume" cx="29%" cy="23%" r="78%">
-            <stop offset="0" stop-color="#ffffff" stop-opacity=".18"></stop>
-            <stop offset=".42" stop-color="#e6f2f1" stop-opacity=".08"></stop>
-            <stop offset=".72" stop-color="#91aeb2" stop-opacity=".2"></stop>
-            <stop offset=".92" stop-color="#49676e" stop-opacity=".46"></stop>
-            <stop offset="1" stop-color="#edf8f5" stop-opacity=".3"></stop>
-          </radialGradient>
-          <linearGradient id="dropRim" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffffff" stop-opacity=".68"></stop>
-            <stop offset=".34" stop-color="#eff8f6" stop-opacity=".12"></stop>
-            <stop offset=".7" stop-color="#4c6870" stop-opacity=".48"></stop>
-            <stop offset="1" stop-color="#dcefed" stop-opacity=".58"></stop>
-          </linearGradient>
-          <filter id="dropOrganic" x="-90%" y="-90%" width="280%" height="280%">
-            <feTurbulence type="fractalNoise" baseFrequency=".055 .09" numOctaves="2" seed="11" result="surface"></feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="surface" scale=".7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-          </filter>
-        </defs>
-        <g id="rainDrop">
-          <path class="drop-speedline" d="M0 -27 C-.4 -22 .3 -17 -.1 -12"></path>
-          <g class="drop-lens" filter="url(#dropOrganic)">
-            <path class="drop-volume" d="M-8.6 -.8 C-8.2 -5.1 -4.4 -7.9 .5 -8.2 C5.3 -8.5 8.8 -4.9 8.8 -.3 C8.8 4.5 5 7.8 -.3 8 C-5.5 8.1 -9 4.3 -8.6 -.8Z"></path>
-            <path class="drop-edge" d="M-8.6 -.8 C-8.2 -5.1 -4.4 -7.9 .5 -8.2 C5.3 -8.5 8.8 -4.9 8.8 -.3 C8.8 4.5 5 7.8 -.3 8 C-5.5 8.1 -9 4.3 -8.6 -.8Z"></path>
-            <ellipse class="drop-reflex" cx="-3.6" cy="-3.7" rx="2.05" ry="1.15" transform="rotate(-32 -3.6 -3.7)"></ellipse>
-            <path class="drop-caustic" d="M-3.8 5.5 C-.7 7 3.2 6.2 5.1 3.7"></path>
-            <circle class="drop-spark" cx="-4.7" cy="-4.2" r=".52"></circle>
-          </g>
-        </g>
-      </svg>
-
-      <section id="intro" class="intro-layer" aria-label="自动入场叙事">
-        <div class="intro-copy" aria-live="polite">
-          <p class="intro-sequence" id="introSequence"></p>
-          <h1 id="introTitle"></h1>
-          <p class="intro-en" id="introEnglish"></p>
-          <p class="intro-line" id="introLine"></p>
+      <div class="hall-title">
+        <h1 class="hall-name">雨后<img class="hall-art" alt="" src="../lettering/after.webp" draggable="false" onerror="this.remove()"></h1>
+        <p class="hall-translation" lang="en">After the Rain</p>
+      </div>
+      <nav id="choices" aria-label="选择展出的香水">
+        <div class="pair">
+          <button type="button" class="station" data-id="fall"><i>01</i><span>自天穹</span></button>
         </div>
-        <div class="intro-asset" id="introAsset" aria-hidden="true" data-asset-product="fall"></div>
-        <div class="intro-progress" aria-hidden="true"><span></span></div>
-        <button id="skipIntro" class="quiet-control skip-intro" type="button">SKIP INTRO · 跳至雨后全景</button>
-      </section>
-
-      <section id="idle" class="idle-layer" aria-label="雨所走过的四款香水全景" aria-hidden="true">
-        <div class="idle-heading">
-          <p>AFTER THE RAIN</p>
-          <h1>雨所走过的</h1>
-          <span>一滴雨，四次抵达</span>
+        <div class="pair">
+          <button type="button" class="station" data-id="drift"><i>02</i><span>穿云间</span></button>
         </div>
-
-        <article class="station station-fall" data-product="fall">
-          <button class="product-trigger" type="button" data-open-product="fall" aria-label="">
-            <span class="asset-slot" data-asset-slot="fall"></span>
-            <span class="station-label"><i></i><strong></strong><em></em></span>
-          </button>
-        </article>
-
-        <article class="station station-drift" data-product="drift">
-          <button class="product-trigger" type="button" data-open-product="drift" aria-label="">
-            <span class="asset-slot" data-asset-slot="drift"></span>
-            <span class="station-label"><i></i><strong></strong><em></em></span>
-          </button>
-        </article>
-
-        <article class="station station-shatter" data-product="shatter">
-          <button class="product-trigger" type="button" data-open-product="shatter" aria-label="">
-            <span class="asset-slot" data-asset-slot="shatter"></span>
-            <span class="station-label"><i></i><strong></strong><em></em></span>
-          </button>
-        </article>
-
-        <article class="station station-renew" data-product="renew">
-          <button class="product-trigger" type="button" data-open-product="renew" aria-label="">
-            <span class="asset-slot reflected" data-asset-slot="renew"></span>
-            <span class="station-label"><i></i><strong></strong><em></em></span>
-          </button>
-        </article>
-
-        <p class="idle-hint">选一滴雨，闻闻它落在哪里。</p>
-        <button id="replayIntro" class="quiet-control replay-intro" type="button">重新观看</button>
-      </section>
-
-      <section id="detail" class="detail-layer" role="dialog" aria-modal="true" aria-labelledby="detailTitle" aria-hidden="true">
-        <div class="detail-veil" aria-hidden="true"></div>
-        <article class="detail-card" id="detailCard">
-          <button id="detailBack" class="detail-back" type="button"><span aria-hidden="true">←</span> 返回全景</button>
-          <p class="detail-sequence" id="detailSequence"></p>
-          <h2 id="detailTitle"></h2>
-          <p class="detail-en" id="detailEnglish"></p>
-          <p class="detail-short" id="detailShort"></p>
-          <div class="detail-notes" id="detailNotes"></div>
-          <p class="detail-narrative" id="detailNarrative"></p>
-        </article>
-        <div class="detail-asset" id="detailAsset" aria-hidden="true" data-asset-product="fall"></div>
-      </section>
+        <div class="pair">
+          <button type="button" class="station" data-id="shatter"><i>03</i><span>碎地霜</span></button>
+        </div>
+        <div class="pair">
+          <button type="button" class="station" data-id="renew"><i>04</i><span>致新生</span><small>典藏</small></button>
+        </div>
+      </nav>
+      <article id="reading" aria-live="polite" aria-labelledby="scent">
+        <p id="kind" hidden>臻品典藏</p>
+        <h2 id="scent"></h2>
+        <em id="english" lang="en"></em>
+        <p id="line"></p>
+        <div class="actions">
+          <a id="read" href="../../perfume/renew.html">探索瓶身 <i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+      <header class="rain-shell rain-shell--after">
+        <a class="rain-shell-logo" href="../../index.html" aria-label="返回 RAIN 主站">
+          <svg viewBox="0 0 260 64" aria-hidden="true"><line class="rain-shell-drop" x1="122" y1="4" x2="122" y2="18" stroke-width=".7"/><line class="rain-shell-drop" x1="130" y1="2" x2="130" y2="20" stroke-width=".9"/><line class="rain-shell-drop" x1="138" y1="6" x2="138" y2="16" stroke-width=".5"/><circle class="rain-shell-gold" cx="130" cy="1" r=".8"/><text class="rain-shell-word" x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10">RAIN</text><line class="rain-shell-gold" x1="28" y1="43.5" x2="232" y2="43.5" stroke-width=".25"/><text class="rain-shell-sub" x="130" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="6" opacity=".55">PERFUME AS RAIN</text><text class="rain-shell-sub" x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="7" letter-spacing="4" opacity=".5">香水之雨</text></svg>
+        </a>
+        <button id="replayIntro" class="hall-replay" type="button" aria-label="重映序章"><span>重映</span></button>
+        <a class="rain-shell-return" href="../index.html">返回总馆</a>
+      </header>
     </section>
-
-    <div class="journey-key" aria-hidden="true">
-      <span>天穹</span><span>云间</span><span>大地</span><span>倒影</span>
-    </div>
-    <p class="status-announcer" id="statusAnnouncer" aria-live="polite"></p>
+    <section id="intro" aria-label="一滴雨穿过花丛，落在含苞的百合上。花瓣在中央次第舒展，晨光里显现素白拱门。" hidden>
+      <video id="first-light" data-film="unfurl.mp4?v=53" data-medium="unfurl-wide.mp4?v=53" data-narrow="unfurl-phone.mp4?v=53" preload="none" muted playsinline disablepictureinpicture aria-hidden="true" hidden></video>
+      <button type="button" id="skipIntro" class="hall-skip" aria-label="跳过入场动画">跳过动画</button>
+    </section>
+    <noscript><a href="../../perfume/renew.html">致新生 · 查看香水</a></noscript>
   </main>
-  <noscript>请启用 JavaScript 观看「雨后」展馆。</noscript>
-  <script type="module" src="after.js"></script>
-<script src="../../assets/rain-ingredients.js" defer></script>
-<script src="../../assets/rain-matter.js" data-field="after" defer></script>
 </body>
 </html>

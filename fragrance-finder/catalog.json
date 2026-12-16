@@ -206,7 +206,7 @@
     "tag": "辛香调",
     "image": "assets/bottle-conflicts.webp",
     "exact": true,
-    "scene": "assets/scene-sojourn.webp",
+    "scene": "../perfume/assets/studio/conflicts-dusk.webp",
     "detail": "../perfume/conflicts.html",
     "bottle": {
       "w": 1.326241,
@@ -350,7 +350,7 @@
     "tag": "辛香调",
     "image": "assets/bottle-figment.webp",
     "exact": true,
-    "scene": "assets/scene-sojourn.webp",
+    "scene": "../perfume/assets/studio/figment-day.webp",
     "detail": "../perfume/figment.html",
     "bottle": {
       "w": 0.944444,

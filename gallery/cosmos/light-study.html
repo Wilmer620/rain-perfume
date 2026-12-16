@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#040919">
+  <meta name="description" content="从起源到瞬息，跟随一束光穿过五种时间。RAIN 宙宇寰星系列香水。">
+  <meta name="robots" content="noindex,nofollow">
+  <title>宙宇寰星 · 月相与时钟试映 — RAIN</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../rain-shell.css">
+  <link rel="stylesheet" href="./cosmos.css?v=17">
+  <link rel="preload" as="image" crossorigin="anonymous" href="./assets/perfume/cutouts/rain_cosmos_entropy_cutout_v01.webp">
+  <link rel="modulepreload" href="../../fragrance-finder/assets/sojourn-3d/three.module.js">
+  <link rel="modulepreload" href="./orrery.js?v=32">
+  <link rel="modulepreload" href="./metals.js?v=17">
+  <script defer src="./atlas.js?v=32"></script>
+  <script defer src="./light-study.js?v=30"></script>
+  <script defer src="./etching.js?v=30"></script>
+  <script defer src="./gold.js?v=30"></script>
+  <script defer src="./watch.js?v=32"></script>
+  <script defer src="./movement.js?v=34"></script>
+  <script defer src="./celestial.js?v=17"></script>
+  <script defer src="./cosmos.js?v=34"></script>
+</head>
+<body>
+  <main>
+    <canvas id="firmament" aria-hidden="true"></canvas>
+    <section id="orrery" hidden aria-labelledby="series">
+    <header class="rain-shell rain-shell--cosmos">
+      <p class="rain-shell-hall-mark">HALL 04　 /　 ORBITAL RAIN</p>
+      <a class="rain-shell-logo" href="../../index.html" aria-label="返回 RAIN 主站">
+        <svg viewBox="0 0 260 64" aria-hidden="true"><line class="rain-shell-drop" x1="122" y1="4" x2="122" y2="18" stroke-width=".7"/><line class="rain-shell-drop" x1="130" y1="2" x2="130" y2="20" stroke-width=".9"/><line class="rain-shell-drop" x1="138" y1="6" x2="138" y2="16" stroke-width=".5"/><circle class="rain-shell-gold" cx="130" cy="1" r=".8"/><text class="rain-shell-word" x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10">RAIN</text><line class="rain-shell-gold" x1="28" y1="43.5" x2="232" y2="43.5" stroke-width=".25"/><text class="rain-shell-sub" x="130" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="6" opacity=".55">PERFUME AS RAIN</text><text class="rain-shell-sub" x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="7" letter-spacing="4" opacity=".5">香水之雨</text></svg>
+      </a>
+      <a class="rain-shell-return" href="../index.html"><span class="rain-shell-return-arrow" aria-hidden="true">←</span><span>返回漂浮总馆</span></a>
+    </header>
+      <div class="signature">
+        <h1 id="series">宙宇寰星</h1>
+        <p lang="en">Orbital Rain</p>
+        <button type="button" id="again"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重映序章</button>
+      </div>
+      <nav id="system" aria-label="选择香水"></nav>
+      <a id="specimen" aria-label="查看熵增时香水卡片" href="../../perfume/entropy.html" hidden></a>
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        <div id="identity" hidden><h2 id="perfume"></h2><i id="original" lang="en"></i></div>
+        <p id="sensation"></p>
+        <a id="more" href="../../perfume/entropy.html">查看香水 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section id="film" aria-label="宙宇寰星入场动画" hidden>
+      <canvas id="engraving" aria-hidden="true"></canvas>
+      <button type="button" id="skipJourney" aria-label="跳过入场动画">
+        <svg viewBox="0 0 28 22" width="26" height="20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M4 4l9 7-9 7M13 4l9 7-9 7M24 4v14"/></svg>
+      </button>
+    </section>
+    <noscript><a href="../../perfume/entropy.html">熵增时 · 进入香水卡片</a></noscript>
+  </main>
+</body>
+</html>

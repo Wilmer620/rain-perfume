@@ -1,59 +1,74 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN" data-hall="sojourn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#d9cbb5">
-  <title>驻足苦旅 · RAIN 系列展厅</title>
-  <meta name="description" content="RAIN 驻足苦旅系列展厅：一滴雨循丝而行，八次驻足让旅程显形。">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./sojourn.css?v=11">
-  <link rel="stylesheet" href="../rain-shell.css">
-  <script src="./sojourn.js?v=10" defer></script>
-<link rel="stylesheet" href="../../assets/rain-materials.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060e20">
+<title>驻足苦旅 · The Long Sojourn — RAIN</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="sojourn.css?v=43-folio1">
+  <link rel="preload" href="../lettering/sojourn.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="../exhibition.css?v=6">
+  <link rel="stylesheet" href="../tour.css?v=3">
+  <script defer src="../tour.js?v=4"></script>
+<script>document.documentElement.classList.add("boot")</script>
+<script defer src="engraving.js?v=51"></script>
+<link rel="author" href="assets/music/credits.html" title="配乐署名">
+<script defer src="../music/phrases.js?v=50-tour4"></script>
+<script defer src="../music/flow.js?v=51-tour4"></script>
+<script defer src="score.js?v=48"></script>
+<script defer src="sojourn.js?v=51-tour4"></script>
 </head>
-<body data-tour-phase="settle" data-active-station="1">
-  <div class="paper-noise" aria-hidden="true"></div>
-  <header class="rain-shell rain-shell--sojourn">
-    <p class="rain-shell-hall-mark">HALL 01 · THE LONG SOJOURN</p>
-    <a class="rain-shell-logo" href="../../index.html" aria-label="返回 RAIN 主站">
-      <svg viewBox="0 0 260 64" aria-hidden="true"><line class="rain-shell-drop" x1="122" y1="4" x2="122" y2="18" stroke-width=".7"/><line class="rain-shell-drop" x1="130" y1="2" x2="130" y2="20" stroke-width=".9"/><line class="rain-shell-drop" x1="138" y1="6" x2="138" y2="16" stroke-width=".5"/><circle class="rain-shell-gold" cx="130" cy="1" r=".8"/><text class="rain-shell-word" x="130" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="10">RAIN</text><line class="rain-shell-gold" x1="28" y1="43.5" x2="232" y2="43.5" stroke-width=".25"/><text class="rain-shell-sub" x="130" y="53" text-anchor="middle" font-family="Inter,sans-serif" font-size="6" letter-spacing="6" opacity=".55">PERFUME AS RAIN</text><text class="rain-shell-sub" x="130" y="62" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="7" letter-spacing="4" opacity=".5">香水之雨</text></svg>
-    </a>
-    <a class="rain-shell-return" href="../index.html"><span class="rain-shell-return-arrow" aria-hidden="true">←</span><span>返回漂浮总馆</span></a>
-  </header>
-  <main class="route-book" id="routeBook" aria-labelledby="route-book-title">
-    <aside class="chapter-rail" id="chapterRail">
-      <p class="eyebrow">SOJOURN · A ROAD WRITTEN IN RAIN</p>
-      <h1 id="route-book-title">雨<br>等待苦旅之中<br>驻足的人</h1>
-      <p class="route-dedication">一程山雨，几度聚散。</p>
-      <article class="station-chapter" id="stationChapter" aria-live="polite">
-        <div class="chapter-index"><span id="chapterNumber">01</span><i></i><span>08</span></div>
-        <p class="chapter-en" id="chapterEnglish">Blur</p><h2 id="chapterChinese">花非花·雾非雾</h2>
-        <p class="chapter-opening" id="chapterOpening">雾里花未见，雨中香已近。</p>
-        <dl class="chapter-notes"><div><dt>前调</dt><dd id="chapterTop"></dd></div><div><dt>中调</dt><dd id="chapterHeart"></dd></div><div><dt>尾调</dt><dd id="chapterBase"></dd></div></dl>
-      </article>
-    </aside>
-    <section class="route-stage" aria-label="驻足苦旅八站自动雨路">
-      <div class="route-paper route-reveal-halo" id="routeRevealHalo" aria-hidden="true"><svg class="contours" viewBox="0 0 1000 700" preserveAspectRatio="none"><path d="M170 230 C290 100 550 100 700 235 S800 500 622 552 S260 512 152 370 S75 306 170 230Z"></path><path d="M230 254 C338 158 520 157 637 260 S690 435 566 474 S318 441 226 354 S152 306 230 254Z"></path><path d="M316 278 C391 220 514 220 579 287 S599 394 523 416 S374 392 316 344 S263 316 316 278Z"></path></svg></div>
-      <svg class="auto-route" id="autoRoute" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-        <defs><filter id="wetGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><filter id="fiber" x="-20%" y="-30%" width="140%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".012 .14" numOctaves="2" seed="17" result="noise"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"></feDisplacementMap></filter></defs>
-        <path class="route-emboss" d="M75 570 C190 654 290 535 360 465 C450 377 520 486 605 405 C702 312 636 185 760 147 C868 115 888 277 918 350"></path>
-        <path class="route-silk" d="M75 570 C190 654 290 535 360 465 C450 377 520 486 605 405 C702 312 636 185 760 147 C868 115 888 277 918 350"></path>
-        <path class="route-wet-progress" id="routeWetProgress" pathLength="100" d="M75 570 C190 654 290 535 360 465 C450 377 520 486 605 405 C702 312 636 185 760 147 C868 115 888 277 918 350"></path>
-      </svg>
-      <div class="route-drop" id="routeDrop" aria-hidden="true"><i></i></div><div class="station-traces" id="stationTraces" aria-hidden="true"></div><div class="stations" id="stations" role="list" aria-label="驻足苦旅八款香水"></div>
-      <button class="collector-station" id="collectorStation" type="button" aria-label="查看典藏，我故臆想"><span class="collector-lamp" aria-hidden="true"></span><span class="collector-book-page" aria-hidden="true"><i class="collector-spine"></i><i class="collector-papyrus"></i></span><img id="collectorBottle" src="../../images/sojourn/sojourn-collector-the-fable-i-tell-myself.webp" alt="我故臆想典藏香水瓶"><span class="collector-copy"><small>COLLECTOR'S EDITION</small><b>我故臆想</b><em>The Fable I Tell Myself</em><span>记忆从不负责记录——<br>它负责重新安排。</span></span></button>
-      <div class="tour-controls"><p id="tourStatus">雨滴正在第一站驻足</p><button id="tourToggle" type="button" aria-pressed="false">暂停旅程</button><button id="tourReplay" type="button">重走雨路</button></div>
-      <p class="route-folio" aria-hidden="true">RTE. 01—08 · ARC. 0565 · THE JOURNEY IS WRITTEN BY PAUSE</p>
-    </section>
-  </main>
-  <section class="focus-panel" id="focusPanel" role="dialog" aria-modal="true" aria-labelledby="focusTitle" hidden>
-    <button class="focus-close" id="focusClose" type="button"><span aria-hidden="true">←</span> 返回雨路</button>
-    <div class="focus-art"><span class="focus-count" id="focusCount"></span><div class="focus-halo" aria-hidden="true"></div><div class="focus-motion" id="focusMotionScene" aria-hidden="true"></div><img id="focusBottle" src="" alt=""></div>
-    <article class="focus-copy"><p class="eyebrow" id="focusKicker"></p><h2 id="focusTitle"></h2><p class="focus-cn" id="focusChinese"></p><div class="focus-story" id="focusStory"></div><div class="focus-editorial"><section class="focus-scent" aria-label="闻香结构"><p class="focus-section-label">SCENT ARCHITECTURE · 闻香结构</p><dl><div><dt>前调</dt><dd id="focusTop"></dd></div><div><dt>中调</dt><dd id="focusHeart"></dd></div><div><dt>尾调</dt><dd id="focusBase"></dd></div></dl></section><section class="focus-bottle-art" aria-label="瓶身艺术"><p class="focus-section-label">THE VESSEL · 瓶身艺术</p><p id="focusArtText"></p></section></div><nav class="focus-nav" aria-label="切换香水"><button id="focusPrev" type="button" aria-label="上一款">←</button><button id="focusNext" type="button" aria-label="下一款">→</button></nav></article>
-  </section>
-  <noscript>此展厅需要启用 JavaScript 才能观看完整旅程。</noscript>
-<script src="../../assets/rain-ingredients.js" defer></script>
-<script src="../../assets/rain-matter.js" data-field="sojourn" defer></script>
+<body>
+<!-- Normalised to the original 1122 x 1402 packshots. The contour is shared
+     by the hover layer, the flight and the large view. -->
+<svg class="contours" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <clipPath id="iris-profile" clipPathUnits="objectBoundingBox">
+   <path transform="scale(.0008912656 .0007132668)" d="M396 229H741Q747 229 747 235V270L744 277 745 282V306Q744 313 727 334L709 349Q702 355 700 364Q693 390 670 391V443L682 445V459L676 463V479L682 484V500H781Q809 500 809 529L808 1094Q808 1119 781 1120H351Q326 1120 326 1095V526Q326 500 352 500H453V484L460 480V462L453 458V445L466 442V392Q443 390 436 367L432 353 412 336 392 307V282L393 276 391 270V236Q391 229 396 229Z"/>
+  </clipPath>
+  <clipPath id="tea-profile" clipPathUnits="objectBoundingBox">
+   <path transform="scale(.0008912656 .0007132668)" d="M402 233H720Q724 233 724 238V272L722 276 723 281V304Q720 315 705 331L686 347Q682 352 681 358Q675 382 655 383V429L666 432V445L659 449V463L666 469V485H757Q785 485 785 512L787 886 785 1040Q785 1063 766 1063H354Q334 1063 334 1040L336 510Q336 485 362 485H455V469L461 463V449L455 444V432L467 429V383Q447 382 441 362L434 346 415 330Q401 314 398 304V280L399 276 397 270V238Q397 233 402 233Z"/>
+  </clipPath>
+ </defs>
+</svg>
+<section id="journey" hidden aria-label="无字序章">
+ <video id="film" muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+ <canvas id="fallback" hidden aria-hidden="true"></canvas>
+ <button type="button" id="skip" class="hall-skip" aria-label="跳过入场动画">跳过动画</button>
+</section>
+<main>
+<section class="proof" id="room" aria-label="驻足苦旅系列，九款香水">
+ <canvas id="art" class="silk" width="1920" height="1080" aria-hidden="true"></canvas>
+ <header>
+  <a class="logo" href="../../index.html" aria-label="返回 RAIN 主页"><img src="../../images/rain-logo.svg" alt="RAIN 香水之雨"></a>
+  <button id="replay" class="hall-replay" type="button" aria-label="重映序章"><span>重映</span></button>
+  <a class="rain-shell-return" href="../index.html">返回总馆</a>
+ </header>
+ <div class="hall-title">
+        <h1 class="hall-name">驻足苦旅<img class="hall-art" alt="" src="../lettering/sojourn.webp" draggable="false" onerror="this.remove()"></h1>
+        <p class="hall-translation" lang="en">The Long Sojourn</p>
+      </div>
+ <div class="arrangement" id="installation" role="group" aria-label="选择一道瓶影，查看原瓶特写"></div>
+</section>
+</main>
+<dialog id="detail" class="closeup" aria-labelledby="name">
+ <div class="focus-scene">
+  <div id="scenery" aria-hidden="true">
+   <canvas id="previous" hidden></canvas>
+   <div id="projection"><canvas id="landscape"></canvas></div>
+  </div>
+  <div id="rain" aria-hidden="true"></div>
+  <canvas id="passage" aria-hidden="true"></canvas><div class="dialog-bar"><button id="back"><span>←</span>返回九瓶</button><small lang="en">The Long Sojourn</small></div>
+  <div class="real" id="real"><img id="original" alt=""></div>
+  <div class="reading">
+   <p class="category"><span id="kind"></span><i></i><span id="family"></span></p>
+   <h2 id="name"></h2><p id="en" lang="en"></p><p id="line"></p>
+   <a id="read" class="read" href="#" target="_blank" rel="noopener">查看香水 <span>↗</span></a>
+  </div>
+  <div class="flip"><button id="prev">←　上一款</button><small id="count"></small><button id="next">下一款　→</button></div>
+ </div>
+</dialog>
+<noscript><a href="../../perfume/blur.html">花非花·雾非雾</a>　<a href="../index.html">返回总馆</a></noscript>
 </body>
 </html>

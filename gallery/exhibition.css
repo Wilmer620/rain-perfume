@@ -1,0 +1,499 @@
+/* The same type and controls sit above seven independent scene renderers. */
+@font-face {
+  font-family: "Rain Inscription";
+  src: url("lettering/titles.woff2?v=4") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rain Initials";
+  src: url("lettering/initials.woff2") format("woff2");
+  font-display: swap;
+}
+/* Chill Jinshu Song, regular for names and light for the accompanying text. */
+@font-face {
+  font-family: "Rain Perfume";
+  src: url("lettering/perfume.woff2?v=2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rain Folio";
+  src: url("lettering/folio.woff2?v=3") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rain Cormorant";
+  src: url("lettering/roman.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rain Cormorant";
+  src: url("lettering/italic.woff2?v=2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --folio: "Rain Folio", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --perfume: "Rain Perfume", var(--folio);
+  --script: "Rain Cormorant", "Cormorant Garamond", Georgia, serif;
+  --legend: oklch(96% .03 85);
+  --metal: oklch(84% .087 80);
+  --shadow: #020810;
+  --inset: clamp(22px, 2.8vw, 66px);
+  --start: max(var(--inset), env(safe-area-inset-left));
+  --end: max(var(--inset), env(safe-area-inset-right));
+  --top: max(clamp(8px, 1.9svh, 22px), env(safe-area-inset-top));
+  --control: clamp(14px, 1.04vw, 18px);
+  --prose: clamp(16px, 1.18vw, 22px);
+  --title-size: clamp(43px, min(5.2vw, 8.5svh), 108px);
+  --translation-size: clamp(18px, min(1.56vw, 2.75svh), 32px);
+}
+:root:is([data-hall="after"], [data-hall="world"]) {
+  --legend: oklch(32% .036 60);
+  --metal: oklch(46% .081 65);
+  --shadow: #fffbf2;
+}
+:root[data-hall="world"]:has(#entrance:is([data-shade="night"],[data-shade="eye"]):not([hidden])) {
+  --legend: #fff4df;
+  --metal: #efd4a0;
+  --shadow: #170d16;
+}
+
+/* Paired corners. Absolute positioning keeps both controls with the picture
+   when the botanical notes or a short screen require scrolling. */
+html[data-hall] .rain-shell {position:absolute}
+html[data-hall] :is(#rainGallerySound, .listen, .hall-skip, .hall-replay, .rain-shell-return) {
+  position: absolute;
+  inset: var(--top) var(--right,auto) auto var(--left,var(--start));
+  z-index: 1001;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: auto;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 0;
+  color: var(--legend);
+  background: transparent;
+  backdrop-filter: none;
+  filter: none;
+  font: 400 var(--control)/1 var(--folio);
+  letter-spacing: .07em;
+  text-shadow: 0 1px 4px var(--shadow), 0 0 9px var(--shadow);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-hall] :is(.hall-skip,#rainGallerySound,.listen) {
+  filter:drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow) 75%, transparent));
+}
+html[data-hall] :is(.hall-skip,.rain-shell-return) {
+  --left: auto;
+  --right: var(--end);
+}
+html[data-hall] .hall-replay {
+  --left: calc(var(--start) + 65px + 2.14 * var(--control));
+}
+html[data-hall] :is(.rain-shell-return,.hall-replay,.hall-skip,#rainGallerySound,.listen):focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+html[data-hall] .rain-shell-return:hover,
+html[data-hall] .rain-shell-return:focus-visible {border: none!important}
+html[data-hall] :is(.rain-shell-logo, #room .logo) {
+  top: calc(var(--top) + 3px);
+  height: 38px;
+  width: 155px;
+  min-height: 0;
+}
+#room .logo img {width: 100%; object-fit: contain}
+html[data-hall] .listen svg, #rainGallerySound svg {display: none}
+:is(#rainGallerySound, .listen)::after {content: "配乐"}
+:is(#rainGallerySound, .listen)[aria-pressed="false"]::after {content: "静音"}
+:is(#rainGallerySound,.listen,.hall-replay,.rain-shell-return)::before,
+.hall-skip::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 22px;
+  background-color: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+  transition: transform .55s cubic-bezier(.22,.7,.25,1);
+}
+:is(#rainGallerySound,.listen) {
+  --glyph: url("lettering/sound.svg");
+}
+:is(#rainGallerySound,.listen)[aria-pressed="false"] {
+  --glyph: url("lettering/mute.svg?v=2");
+}
+.hall-skip::after,.rain-shell-return::before {
+  --glyph: url("lettering/arrow.svg");
+  width: 34px;
+}
+.rain-shell-return::before {scale: -1 1}
+.hall-replay::before {
+  --glyph: url("lettering/replay.svg");
+  width: 19px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(#rainGallerySound,.listen)[aria-pressed="true"]::before {animation: score 3.6s ease-in-out infinite}
+  @keyframes score {0%,100% {transform:scaleY(.78)} 32% {transform:scaleY(1.06)} 55% {transform:scaleY(.65)} 75% {transform:scaleY(.95)}}
+  .hall-skip:hover::after,.rain-shell-return:hover::before {transform:translateX(5px)}
+  .hall-replay:hover::before {transform:rotate(-275deg)}
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-hall] button.hall-replay {display: none!important}
+}
+@media (max-width: 760px), (max-height: 510px) {
+  :root {
+    --inset: clamp(10px, 3.7vw, 22px);
+    --top: max(6px, env(safe-area-inset-top));
+    --control: 13px;
+    --prose: 15px;
+    --title-size: clamp(29px, 7.8vw, 42px);
+    --translation-size: clamp(16px, 4.3vw, 20px);
+  }
+  html[data-hall] :is(.rain-shell-logo,#room .logo) {width: 118px; height: 30px; top: calc(var(--top) + 7px)}
+  html[data-hall] .hall-replay {--left: calc(var(--start) + 40px)}
+  html[data-hall] :is(#rainGallerySound,.listen) {left: calc(var(--start) - 6px)}
+  :is(#rainGallerySound,.listen)::after,.hall-replay span {display: none}
+  .rain-shell-return::before {width: 22px}
+  .hall-skip::after {width: 27px}
+}
+@media (max-width: 359px) {
+  .rain-shell-return::before {display: none}
+  html[data-hall] :is(.rain-shell-logo,#room .logo) {width: 100px}
+}
+
+/* Keep the lettering in the heading's box, including while the artwork loads.
+   The selectable inscription also serves as a fallback for missing images. */
+.hall-title {position: absolute; pointer-events: none; text-align: center; z-index: 3}
+html[data-hall] .hall-name {
+  position: relative;
+  pointer-events: auto;
+  user-select: text;
+  font: 400 var(--title-size)/1.19 "Rain Inscription",var(--folio);
+  letter-spacing: 0;
+  text-indent: 0;
+  color: var(--legend);
+  margin: 0 auto;
+  white-space: nowrap;
+}
+html[data-hall] .hall-name:has(.hall-art) {
+  width: var(--art-width,3.32em);
+  height: var(--art-height,1.28em);
+  text-align: center;
+  color: transparent;
+  text-shadow: none;
+}
+.hall-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--shadow) 65%, transparent));
+}
+@supports not selector(:has(img)) {
+  .hall-art {display:none}
+}
+[data-hall="sojourn"] .hall-name {--art-height:1.37em}
+[data-hall="world"] .hall-name {--art-width:3.3em}
+[data-hall="after"] .hall-name {--art-width:2.35em;--art-height:1.36em}
+[data-hall="herbarium"] .hall-name {--art-width:2.64em;--art-height:1.1em}
+[data-hall="seasons"] .hall-name {--art-width:3.66em;--art-height:1.22em}
+/* Refract the warm paper and the cooler sky inside the lettering. */
+[data-hall="world"] .hall-name:has(.hall-art)::before,
+[data-hall="world"] .hall-name:has(.hall-art)::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  --silhouette:url("lettering/world.webp");
+  mask:var(--silhouette) center / contain no-repeat;
+}
+[data-hall="world"] .hall-name:has(.hall-art)::after {
+  background:
+    radial-gradient(ellipse 12% 16% at 67% 69%, #faffff9c, #a6cffe50 22%, transparent 78%),
+    linear-gradient(117deg,transparent 19%,#c0e9f339 23%,#fffced9c 23.4%,transparent 23.9% 40%,#ffdda045 40.3%,transparent 42% 70%,#e8faff85 74%,#a3b6fc4a 74.4%,transparent 76%),
+    linear-gradient(161deg,transparent 41%,#f6dec943 42%,#fffcee97 42.6%,#abdbff44 43%,transparent 46%);
+  mix-blend-mode: screen;
+}
+/* Subtract a shifted silhouette to catch only the edge facing the light. */
+@supports (mask-composite: subtract) {
+  [data-hall="world"] .hall-name:has(.hall-art)::before {
+    mask-image:var(--silhouette),var(--silhouette);
+    mask-position:center,calc(50% + .013em) calc(50% + .009em);
+    mask-composite:subtract;
+    background:linear-gradient(120deg,#e0b08188,#d7f3ffc9 23%,#fffbe268 40%,#fde7aebb 57%,#bdc0edb3 78%,#fffadc45);
+  }
+}
+html[data-hall] .hall-translation {
+  font: italic 500 var(--translation-size)/1.18 var(--script);
+  color: var(--metal);
+  margin: .18em 0 0;
+  text-transform: none;
+  letter-spacing: .026em;
+  white-space: nowrap;
+}
+html[data-hall] .hall-translation::first-letter {
+  font: 400 1.27em/0 "Rain Initials",var(--script);
+}
+html[data-hall] :is(#name,#scent,#perfume,#exhibitName,.spread h2) {
+  font-family: var(--perfume);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: .07em;
+  line-height: 1.25;
+  padding: 0;
+}
+html[data-hall] :is(#original[lang],#english,#en,#exhibitEnglish,.planet i,.form .caption em,.spread em) {
+  font-family: var(--script);
+  font-weight: 500;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: .028em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+html[data-hall] :is(#verse,#sensation,#line,#exhibitLine,p.inscription) {
+  font-family: var(--folio);
+  line-height: 1.6;
+  letter-spacing: .035em;
+  text-wrap: balance;
+}
+html[data-hall] :is(#read,#card,#more,.exhibit-actions > *,#hint,#home,#lightHint,.flip,.category,#back,#kind,#exhibitKind,#wickNote) {
+  font-family: var(--folio);
+  letter-spacing: .065em;
+}
+html[data-hall] :is(#choices button,#calendar button,.exhibit-select button,.planet b,.form .caption) {
+  font-family: var(--perfume);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: .06em;
+}
+html[data-hall] :is(.station i,.exhibit-select small,#position,#count) {
+  font-family: var(--script);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+@media (min-width: 761px) and (min-height: 521px) {
+  html[data-hall] :is(#read,#more,#card,.exhibit-actions > *) {font-size: var(--control)}
+  html[data-hall] :is(#line,#verse,#exhibitLine,#sensation,p.inscription) {font-size: var(--prose)}
+  html[data-hall] :is(#en,#english,#exhibitEnglish,#original[lang]) {font-size: clamp(18px, min(1.67vw,2.75svh), 30px)}
+}
+@media (max-width: 760px) and (min-height: 521px) {
+  html[data-hall] :is(#en,#english,#exhibitEnglish,#original[lang]) {font-size: var(--translation-size)}
+}
+
+/* I. The name sits in the still water below the nine bottles. */
+[data-hall="sojourn"] .hall-title {
+  bottom: 3.6%;
+  left: 50%;
+  translate: -50% 0;
+  --title-size: clamp(38px, min(4.8vw,7.6svh), 96px);
+}
+.playing #room .hall-title {visibility:hidden}
+#room header {padding:0; height:0; pointer-events:none}
+#room .logo {pointer-events:auto}
+#room .form .caption {text-indent:.06em; line-height:1.25}
+#room .form .caption em {font-size:.94em; margin-top:.2em}
+#room .form.main .caption em {font-size:.8em}
+#room:has(.form.named) .hall-title {opacity:0}
+#detail .dialog-bar {height:0; padding:0}
+#detail #back {position:absolute; top:var(--top); right:var(--end); height:44px; font-size:var(--control)}
+#detail .dialog-bar small {
+  position:absolute; top:var(--top); left:50%; translate:-50% 0; margin:0;
+  font:italic 500 21px/44px var(--script); letter-spacing:.02em;
+}
+#detail #name {font-size:clamp(28px,3.55cqw,72px);margin:.42em 0 .16em}
+#detail #line {margin:1.2em 0 1.45em}
+@media (max-aspect-ratio: 11/10) {
+  [data-hall="sojourn"] .hall-title {bottom:4.4%; --title-size:clamp(32px,6.2svh,62px)}
+  #detail #name {font-size:clamp(23px,min(3.9cqh,10cqw),44px)}
+  #detail #line {margin:.65em 0}
+}
+@media (max-height:575px) {
+  [data-hall="sojourn"] .hall-title {bottom:2%; --title-size:clamp(24px,6.8svh,36px)}
+  #detail #line {margin:.5em 0}
+  [data-hall="sojourn"] .hall-translation {display:none}
+}
+@media (min-aspect-ratio:11/10) and (max-height:575px) {
+  #detail #name {font-size:clamp(21px,3.35cqw,34px)}
+}
+
+/* II. Match the quiet space at either side of the gold engraving. */
+[data-hall="world"] .title {text-align:center}
+[data-hall="world"] :is(.title,.caption)::before {display:none}
+[data-hall="world"] .title .inscription {margin-top:1.55em}
+[data-hall="world"] #edition {font:400 13px/1.4 var(--folio); letter-spacing:.06em; color:var(--metal)}
+[data-hall="world"] #read {margin-top:1.1em}
+@media (min-width:761px) {
+  [data-hall="world"] .title {
+    top:46%;
+    left:7%;
+    transform:translateY(-50%);
+    --title-size:clamp(50px,6.85vw,128px);
+    --translation-size:clamp(20px,1.88vw,36px);
+  }
+  [data-hall="world"] #name {font-size:clamp(30px,3.06vw,59px);margin:.32em 0 .18em}
+  [data-hall="world"] #verse {margin-top:1.18em;max-width:16em;white-space:pre-line}
+  [data-hall="world"] #choices button {font-size:clamp(16px,1.27vw,22px)}
+}
+@media (max-width:760px) {
+  [data-hall="world"] .title {top:max(50px,6.7svh); --title-size:clamp(35px,6.15svh,57px)}
+  [data-hall="world"] .title .hall-translation {display:block;margin-top:.05em}
+  [data-hall="world"] #edition {font-size:11px}
+  [data-hall="world"] #name {font-size:clamp(24px,3.65svh,31px)}
+  [data-hall="world"] #read {margin-top:5px}
+  [data-hall="world"] #choices button {font-size:14px}
+  [data-hall="world"] #verse {font-size:14px;line-height:1.45}
+}
+@media (max-width:760px) and (max-height:740px) {
+  [data-hall="world"] .title .hall-translation {display:none}
+  [data-hall="world"] #verse {margin-top:3px}
+  [data-hall="world"] #read {margin-top:2px}
+}
+
+/* III. Keep the moon, the masks and the caption in separate planes. */
+[data-hall="feast"] .hall-title {top:15%;left:8%;text-shadow:0 2px 9px #090102}
+[data-hall="feast"][data-view="focus"] .hall-title {display:none}
+[data-hall="feast"] #hint {bottom:3.4%;font-size:clamp(15px,1.16vw,21px);letter-spacing:.1em}
+[data-hall="feast"] #hint[data-caption="true"] {font:500 clamp(17px,1.54vw,30px)/1.4 "Rain Cormorant",var(--perfume);letter-spacing:.028em;font-synthesis:none}
+[data-hall="feast"] #name {font-size:clamp(35px,min(3.55vw,6.2svh),72px);margin:.32em 0 .16em}
+[data-hall="feast"] #edition {font:500 clamp(16px,1.38vw,23px) var(--script);letter-spacing:.03em;text-transform:none;white-space:nowrap}
+[data-hall="feast"] #detail>span {font:400 16px var(--folio);letter-spacing:.1em}
+[data-hall="feast"] #verse {font-size:clamp(17px,1.54vw,28px);line-height:1.9}
+[data-hall="feast"] #position {font-size:17px}
+@media (min-aspect-ratio:11/10) and (max-height:540px) {
+  [data-hall="feast"] #name {font-size:clamp(21px,4.4vw,34px)}
+  [data-hall="feast"] #turn {top:70%}
+  [data-hall="feast"] #home {bottom:2%}
+  [data-hall="feast"] #detail {width:28%}
+  [data-hall="feast"] #en {font-size:16px}
+  [data-hall="feast"] #verse {font-size:15px}
+}
+@media (max-aspect-ratio: 11/10) {
+  [data-hall="feast"] .hall-title {left:50%;translate:-50% 0; top:14%; --title-size:clamp(44px,13vw,75px)}
+  [data-hall="feast"] #nameplate {top:21%;left:5%;width:90%;text-align:center}
+  [data-hall="feast"] #name {font-size:clamp(26px,4.15svh,41px);margin:.12em 0}
+  [data-hall="feast"] #detail {top:72%;left:5%;width:90%;text-align:center}
+  [data-hall="feast"] #detail>span {display:none}
+  [data-hall="feast"] #verse {white-space:normal;margin:0 0 .64em;font-size:16px}
+  [data-hall="feast"] #read {display:inline-block}
+  [data-hall="feast"] #turn {top:82%;gap:12px}
+  [data-hall="feast"] #home {bottom:2.7%}
+  [data-hall="feast"] #hint {font-size:14px}
+}
+@media (max-aspect-ratio:11/10) and (min-aspect-ratio:7/10) {
+  [data-hall="feast"] .hall-title {top:10%}
+  [data-hall="feast"] #nameplate {top:17%}
+  [data-hall="feast"] #detail {top:78%}
+  [data-hall="feast"] #turn {top:86%}
+  [data-hall="feast"] #wickNote {top:-16px}
+}
+
+/* IV. The inscriptions on the orbits remain aligned to the 3D projection. */
+[data-hall="cosmos"] .signature {top:9%;--title-size:clamp(33px,min(4.6vw,6.5svh),84px)}
+[data-hall="cosmos"] .planet b {text-indent:.06em}
+.spatial #perfume {font-size:clamp(25px,min(2.6vw,4.3svh),52px);text-indent:.07em;margin-bottom:.16em}
+.spatial .planet i {font-size:clamp(14px,1.2vw,22px)}
+.spatial .planet b {font-size:clamp(16px,1.3vw,25px)}
+.spatial .central b {font-size:clamp(20px,1.83vw,33px)}
+.spatial #sensation {margin:1.5svh auto .28em}
+@media (max-width:760px) {
+  [data-hall="cosmos"] .signature {--title-size:clamp(32px,5.8svh,54px);top:max(51px,7.3%)}
+  [data-hall="cosmos"] .signature .hall-translation {display:block}
+  .spatial .planet i {font-size:12px}
+  .spatial .planet b {font-size:15px}
+  .spatial .central b {font-size:19px}
+  .spatial #perfume {text-indent:0;font-size:clamp(25px,7.2vw,34px);margin-bottom:.1em}
+  .spatial #sensation {margin:8px 0 4px;font-size:14px}
+}
+@media (max-height:660px) {
+  [data-hall="cosmos"] .signature .hall-translation {display:none}
+  .spatial #sensation {margin:4px auto;font-size:14px}
+}
+
+/* V. A small title on the bank, with the name of the scent in the current. */
+#shore .hall-title {left:6.3%;top:11%;--title-size:clamp(35px,min(4.76vw,7.7svh),94px);text-shadow:0 2px 8px #030e20}
+#gallery[data-playing] .hall-title {visibility:hidden}
+#caption #name {margin:0; text-indent:.07em; font-size:clamp(24px,min(2.96vw,4.6svh),58px)}
+#caption {width:max-content;max-width:96vw}
+#caption #original {margin-top:.28em;font:500 var(--translation-size)/1.18 var(--script);letter-spacing:.028em}
+#caption #verse {margin-top:1.8svh;letter-spacing:.035em}
+#caption #card {margin-top:1.4svh}
+#calendar button.collector {font-size:var(--control)}
+@media (max-aspect-ratio:41/50) {
+  #shore .hall-title {top:max(54px,7.7%);left:50%;translate:-50% 0; --title-size:clamp(31px,min(11vw,5.35svh),55px)}
+  #caption #name {font-size:clamp(24px,min(7.65vw,4svh),44px)}
+  #calendar button:not(.collector) {font-size:clamp(15px,4.15vw,23px)}
+}
+@media (max-height:740px) {
+  #shore .hall-translation {display:none}
+  #caption #verse {margin-top:6px;line-height:1.55}
+  #caption #card {margin-top:4px}
+}
+@media (max-height:510px) {
+  #shore .hall-title {top:17%; --title-size:27px}
+  #caption #name {font-size:19px}
+  #caption #card,#caption #original {margin-top:0;font-size:13px}
+}
+
+/* VI. The left-hand list follows the heading like a table of contents. */
+#eden .hall-title {left:var(--side);top:31%;translate:0 -100%;--title-size:clamp(45px,min(6.8vw,10svh),122px)}
+#pavilion:not([data-mode=idle]) .hall-title {visibility:hidden}
+#eden #scent {font-size:clamp(32px,3.2vw,66px);margin:.24em 0 .16em}
+#eden .station i,.atelier .exhibit-select small {font-size:clamp(16px,1.36vw,22px)}
+#eden #kind,#exhibitKind {font-size:clamp(13px,.98vw,16px)}
+@media (max-aspect-ratio:5/4),(max-width:760px) and (min-height:521px) {
+  #eden .hall-title {left:50%;top:max(58px,10svh);translate:-50% 0;--title-size:clamp(40px,6.4svh,65px)}
+  #eden .station i {font-size:15px}
+  #eden #scent {display:block;font-size:clamp(26px,5.5vw,36px);margin:.2em 0 .12em}
+  #eden #reading {margin-top:2.1svh}
+  #eden #line {margin:.48em 0}
+  #eden .actions {margin-top:0}
+}
+@media (min-aspect-ratio:5/4) and (max-height:520px), (min-aspect-ratio:5/4) and (max-height:620px) and (min-width:761px) {
+  #eden .hall-title {top:min(25%,calc(50% - 96px));--title-size:clamp(22px,7.6svh,32px)}
+  #eden .hall-translation {display:none}
+  #eden #scent {font-size:clamp(23px,3vw,29px)}
+}
+
+/* VII. Match the list to the specimen notes on the opposite page. */
+.atelier-heading {--title-size:clamp(66px,7.75vw,142px);--translation-size:clamp(19px,1.8vw,35px);text-align:center;top:23%}
+.atelier-heading .inscription {margin:1.4em 0 0}
+.atelier-heading p::before {display:none}
+.atelier .exhibit-copy :is(dl,button,.note-description),.spread :is(small,p,dl,a) {font-family:var(--folio)}
+.atelier #exhibitName {font-size:clamp(33px,3.2vw,58px);margin:.24em 0 .16em}
+.atelier #exhibitKind {letter-spacing:.075em}
+.atelier .exhibit-select button {font-size:clamp(19px,1.55vw,28px)}
+.atelier #exhibitNotes {font-size:16px}
+@media (max-width:850px) {
+  .atelier-heading {top:max(58px,7svh); --title-size:clamp(39px,5.45svh,60px);--translation-size:18px;text-shadow:0 1px 5px #00160f,0 0 14px #00160f}
+  .atelier-heading .hall-translation {display:block; text-shadow:0 1px 6px #00160f,0 1px 4px #00160f}
+  .atelier .exhibit-select button {font-size:17px}
+  .atelier .exhibit-select small {font-size:14px}
+  .atelier #exhibitName {font-size:clamp(26px,7.7vw,30px);margin:4px 10px 0 0}
+}
+@media (max-height:810px) and (max-width:850px), (min-width:761px) and (max-width:850px) and (max-height:830px) {
+  .atelier-heading .hall-translation {display:none}
+}

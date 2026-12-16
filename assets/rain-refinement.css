@@ -1,6 +1,16 @@
 /* RAIN / September 2026. Shared desktop rhythm; the original brand marks keep their own type. */
 :root{--rain-detail-ink:#2b2722;--rain-detail-muted:#756b5d;--rain-detail-line:rgba(121,102,66,.22);--rain-detail-ease:cubic-bezier(.22,1,.36,1)}
 ::selection{background:#b8943e35;color:#2b2722}
+
+/* The same cut-outs appear on the main card, in its thumbnails and in the finder. */
+#rainTime[data-product="conflicts"] .rt-product-display { --etch:#435c32 }
+#rainTime[data-product="figment"] .rt-product-display { --etch:#193357 }
+:is(.rt-bottle,.bottle-image,.saved-row img)[src*="bottle-conflicts.webp"] {
+  background:radial-gradient(ellipse 48% 39% at 50% 62%,#435c3230 9%,#c5cc7c32 62%,transparent 100%);
+}
+:is(.rt-bottle,.bottle-image,.saved-row img)[src*="bottle-figment.webp"] {
+  background:radial-gradient(ellipse 47% 28% at 50% 68%,#19335738 9%,#93b7cc36 66%,transparent 100%);
+}
 .rain-atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000);-webkit-mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000)}
 .rain-tools{position:fixed;left:24px;bottom:20px;z-index:160;display:flex;gap:18px;align-items:center}
 .rain-tools button{appearance:none;border:0;border-bottom:1px solid var(--rain-detail-line);border-radius:0;padding:8px 0;background:transparent;color:#756b5d;font:11px/1.6 sans-serif;letter-spacing:.06em;cursor:pointer}

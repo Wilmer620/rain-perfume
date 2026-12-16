@@ -1,533 +1,295 @@
-const product = (value) => Object.freeze(value);
-
-export const PRODUCTS = Object.freeze([
-  product({
-    id: 'flash', number: '01', en: 'Flash', cn: '瞬息',
-    top: '臭氧 · 醛香 · 薄荷', heart: '闪电调 · 紫罗兰叶 · 银冷杉', base: '白麝香 · 矿物调 · 雪松',
-    rain: '一瞬电光，群山有了姓名。',
-    story: '最短的一道光，照见了最远的山。',
-    art: '一道冷银裂纹劈开深空，白光在视网膜上留下短暂余痕。',
-    cutout: './assets/perfume/cutouts/rain_cosmos_01_flash_cutout_v01.webp',
-  }),
-  product({
-    id: 'present', number: '02', en: 'Present', cn: '此刻',
-    top: '佛手柑 · 绿叶 · 粉红胡椒', heart: '铃兰 · 白茶 · 蕨类', base: '白麝香 · 雪松木 · 琥珀',
-    rain: '叶尖一滴雨，欲落未落。',
-    story: '此刻，风尚未起，水面尚未生纹。',
-    art: '透明球心接住一束自然光，微绿香液像刚被雨洗过的空气。',
-    cutout: './assets/perfume/cutouts/rain_cosmos_02_present_cutout_v02.webp',
-  }),
-  product({
-    id: 'bygone', number: '03', en: 'Bygone', cn: '彼时',
-    top: '焚香 · 红茶 · 纸莎草', heart: '鸢尾 · 檀木 · 沉香', base: '安息香 · 香草 · 琥珀',
-    rain: '旧檐一响，便是彼时的雨。',
-    story: '多年以前的夏天，藏在几片青瓦的间隙里。',
-    art: '暗褐天体仪浮着细密刻度，一束昏黄侧光照亮陈茶色时间。',
-    cutout: './assets/perfume/cutouts/rain_cosmos_03_bygone_cutout_v01.webp',
-  }),
-  product({
-    id: 'lightyear', number: '04', en: 'Lightyear', cn: '光年',
-    top: '杜松 · 臭氧 · 金属调', heart: '鸢尾 · 麝香 · 琥珀种子', base: '雪松 · 檀木 · 矿物调',
-    rain: '星光抵达时，地上正落着雨。',
-    story: '一束光走过漫长的岁月，恰好与一滴雨相逢。',
-    art: '深蓝球体内悬浮极细银色星轨，银河般微光在玻璃深处旋转。',
-    cutout: './assets/perfume/cutouts/rain_cosmos_04_lightyear_cutout_v01.webp',
-  }),
-  product({
-    id: 'origin', number: '05', en: 'Origin', cn: '起源',
-    top: '黑胡椒 · 焚香 · 醛香', heart: '没药 · 沉香 · 广藿香', base: '劳丹脂 · 皮革 · 香根草',
-    rain: '雨入石隙，江河初生。',
-    story: '一条大河最初的宽度，或许只容得下一滴雨。',
-    art: '未打磨的黑色陨石留着火山孔洞，瓶底有一点初始火光。',
-    cutout: './assets/perfume/cutouts/rain_cosmos_05_origin_cutout_v01.webp',
-  }),
-]);
-
-export const COLLECTOR = product({
-  id: 'entropy', number: '00', en: 'The Hour of Entropy', cn: '熵增时',
-  top: '醛香 · 臭氧 · 薄荷', heart: '鸢尾 · 没药 · 焚香', base: '白麝香 · 琥珀 · 矿物调',
-  rain: '雨入墨迹，字句渐成山水。',
-  story: '秩序松动之初，是纸上一点极淡的蓝。',
-  art: '深黑玻璃中散布金色微粒，秩序松开后成为悬浮星尘。',
-  cutout: './assets/perfume/cutouts/rain_cosmos_entropy_cutout_v01.webp',
-});
-
-const lastIndex = PRODUCTS.length - 1;
-const clampIndex = (index) => Math.max(0, Math.min(lastIndex, Number(index) || 0));
-
-export function createInitialState(reducedMotion = false) {
-  return {
-    mode: 'intro', index: 0, selectedId: null,
-    manual: Boolean(reducedMotion), reducedMotion: Boolean(reducedMotion),
-  };
-}
-
-export function transition(state, action) {
-  switch (action.type) {
-    case 'START': return { ...state, mode: 'journey', index: 0, selectedId: null };
-    case 'NEXT':
-      return state.index >= lastIndex
-        ? { ...state, mode: 'family', selectedId: null }
-        : { ...state, mode: 'journey', index: state.index + 1, selectedId: null };
-    case 'PREV': return { ...state, mode: 'journey', index: clampIndex(state.index - 1), selectedId: null };
-    case 'GOTO': return { ...state, mode: 'journey', index: clampIndex(action.index), selectedId: null };
-    case 'TAKE_CONTROL': return { ...state, manual: true };
-    case 'SKIP': return { ...state, mode: 'family', selectedId: null };
-    case 'FOCUS': {
-      const known = [...PRODUCTS, COLLECTOR].some(({ id }) => id === action.id);
-      return known ? { ...state, mode: 'detail', selectedId: action.id } : state;
+(async () => {
+  const stars=[
+    {"id":"origin","cn":"起源","en":"Origin","cutout":"./assets/perfume/cutouts/rain_cosmos_05_origin_cutout_v01.webp","verse":"第一粒星尘里，焚香初燃。"},
+    {"id":"lightyear","cn":"光年","en":"Lightyear","cutout":"./assets/perfume/cutouts/rain_cosmos_04_lightyear_cutout_v01.webp","verse":"杜松的冷香，随星光远行。"},
+    {"id":"bygone","cn":"彼时","en":"Bygone","cutout":"./assets/perfume/cutouts/rain_cosmos_03_bygone_cutout_v01.webp","verse":"旧星的余温，浸入一盏红茶。"},
+    {"id":"present","cn":"此刻","en":"Present","cutout":"./assets/perfume/cutouts/rain_cosmos_02_present_cutout_v02.webp","verse":"钟声渐远，铃兰的清香还在。"},
+    {"id":"flash","cn":"瞬息","en":"Flash","cutout":"./assets/perfume/cutouts/rain_cosmos_01_flash_cutout_v01.webp","verse":"电光忽明，薄荷掠过舌尖。"},
+    {"id":"entropy","cn":"熵增时","en":"The Hour of Entropy","cutout":"./assets/perfume/cutouts/rain_cosmos_entropy_cutout_v01.webp","verse":"一粒尘散入星海，时光有了方向。"}
+  ];
+  const $=id=>document.getElementById(id);
+  const music=window.RainGalleryMusic;
+  let sounding=-1;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let canvas=$('firmament'),diagram;
+  if(location.protocol!=='file:'&&window.WebGL2RenderingContext){
+    try{
+      const {createOrbit}=await import('./orrery.js?v=34');
+      diagram=createOrbit(canvas,stars);
+      document.body.classList.add('spatial');
+    }catch(error){
+      console.warn('Spatial rendering unavailable',error);
+      const replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;
     }
-    case 'CLOSE_DETAIL': return { ...state, mode: 'family', selectedId: null };
-    default: return state;
   }
-}
-
-export const INTRO_MS = 2400;
-export const TRANSITION_MS = 1200;
-export const DWELL_MS = 3600;
-
-let state = createInitialState(false);
-let elements = {};
-let autoTimer = 0;
-let transitionTimer = 0;
-let lastWheelAt = 0;
-
-
-function byId(id) { return document.getElementById(id); }
-function allProducts() { return [...PRODUCTS, COLLECTOR]; }
-function selectedProduct() { return allProducts().find(({ id }) => id === state.selectedId) || PRODUCTS[state.index]; }
-
-function assetsEnabled() {
-  return typeof document !== 'undefined' && document.body?.dataset.assets === 'ready';
-}
-
-function orbMarkup() {
-  return `<div class="product-orb" aria-hidden="true">
-    <span class="orb-neck"></span><span class="orb-glass"></span>
-    <span class="orb-signature"></span><span class="orb-label">RAIN</span>
-  </div>`;
-}
-
-function cacheElements() {
-  elements = {
-    body: document.body,
-    stage: byId('productStage'),
-    journeyNumber: byId('journeyNumber'),
-    journeyImage: byId('journeyImage'),
-    journeyRain: byId('journeyRain'),
-    journeyEn: byId('journeyEn'),
-    journeyTitle: byId('journeyTitle'),
-    journeyStory: byId('journeyStory'),
-    journeyTop: byId('journeyTop'),
-    journeyHeart: byId('journeyHeart'),
-    journeyBase: byId('journeyBase'),
-    journeyProgress: byId('journeyProgress'),
-    familyProducts: byId('familyProducts'),
-    familyWell: document.querySelector('.family-well'),
-    detailProduct: byId('detailProduct'),
-    detailImage: byId('detailImage'),
-    detailNumber: byId('detailNumber'),
-    detailEn: byId('detailEn'),
-    detailTitle: byId('detailTitle'),
-    detailRain: byId('detailRain'),
-    detailStory: byId('detailStory'),
-    detailArt: byId('detailArt'),
-    detailTop: byId('detailTop'),
-    detailHeart: byId('detailHeart'),
-    detailBase: byId('detailBase'),
-    modeReadout: byId('modeReadout'),
-    controlHint: byId('controlHint'),
-  };
-}
-
-function buildProgress() {
-  elements.journeyProgress.replaceChildren(...PRODUCTS.map((item, index) => {
-    const button = document.createElement('button');
-    button.className = 'progress-step';
-    button.type = 'button';
-    button.dataset.index = String(index);
-    button.title = `${item.number} · ${item.cn}`;
-    button.setAttribute('aria-label', `前往 ${item.cn}`);
-    button.addEventListener('click', () => {
-      takeManualControl();
-      goToProduct(index);
-    });
-    return button;
-  }));
-}
-
-// ── Family scene: ONE deterministic clock drives all five layers ──
-// Phase p = (t/30 + layer/5) mod 1: 0 = top (invisible), 1 = bottom (invisible).
-// Event k launches every 6s and lands in the layer wrapping at that moment
-// (k ≡ -layer mod 5), so the on-screen sequence is always e_k, e_{k-1}, …
-// and consecutive events strictly alternate sides.
-export const FALL_PERIOD = 30;
-export const EVENT_EVERY = 6;
-export const FAMILY_LAYERS = 5;
-
-// Ten-event stream: each product appears twice per mega-cycle (right then left).
-export const FAMILY_EVENTS = (() => {
-  const events = [];
-  for (let round = 0; round < 2; round++) {
-    PRODUCTS.forEach((item, i) => {
-      const k = round * PRODUCTS.length + i;
-      events.push({ item, side: k % 2 === 0 ? 'right' : 'left' });
-    });
+  diagram??=createCelestial(canvas);
+  const spatial=!!diagram.spatial;
+  $('identity').hidden=$('specimen').hidden=!spatial;
+  const key='rain.cosmos.lunar20';
+  const engraving=$('engraving');
+  let intro,clip=null,primed=false,lastSky=-1,loadTimer;
+  const chart=$('orrery'),film=$('film'),play=$('again'),skip=$('skipJourney');
+  const read=$('more'),verse=$('sensation');
+  let selected=-1,frame=0,start=null,now=0,last=null;
+  let dx=0,dy=0,aimX=0,aimY=0,paused=0,playing=false,returnFocus=false;
+  const linked=stars.findIndex(item=>item.id===location.hash.slice(1));
+  let index=linked<0?5:linked;
+  const reading=chart.querySelector('.reading');
+  const tour=window.RainTour({
+    order:stars.map((_,i)=>i),
+    target:i=>nodes[i],anchor:'.vessel',
+    open(i){
+      reading.setAttribute('aria-live','off');
+      activate(i,false);
+      return spatial?960:800;
+    },
+    close(){
+      chart.setAttribute('data-tour-rest','');
+      return 760;
+    }
+  });
+  function visit(i){
+    tour.manual(i);
+    reading.setAttribute('aria-live','polite');
+    activate(i);
   }
-  return events;
+  const link=item=>'../../perfume/'+item.id+'.html';
+  const nodes=stars.map((item,i)=>{
+    const node=document.createElement(spatial?'button':'a');
+    node.className='planet'+(i===5?' central':'');
+    if(spatial)node.type='button';else node.href=link(item);
+    node.setAttribute('aria-label',(i===5?'典藏 · ':'')+item.cn+(spatial?' · 展示香水':' · 查看香水卡片'));
+    if(!spatial){
+      const holder=document.createElement('span');holder.className='vessel';
+      const image=new Image();
+      if(location.protocol!=='file:')image.crossOrigin='anonymous';
+      image.src=item.cutout;image.alt='';image.draggable=false;
+      holder.append(image);node.append(holder);
+      // In the flat layout a short pass over a bottle previews its image.
+      // Let the current phrase continue until the visitor settles on it.
+      let preview;
+      node.addEventListener('pointerenter',event=>{
+        if(event.pointerType!=='mouse')return;
+        activate(i,false);
+        preview=setTimeout(()=>{if(selected===i)activate(i)},360);
+      });
+      node.addEventListener('pointerleave',()=>clearTimeout(preview));
+    }
+    const label=document.createElement('span');label.className='inscription';
+    const cn=document.createElement('b'),en=document.createElement('i');
+    cn.textContent=item.cn;en.textContent=item.en;en.lang='en';
+    label.append(cn,en);node.append(label);$('system').append(node);
+    node.addEventListener('focus',()=>{if(node.matches(':focus-visible'))visit(i)});
+    node.addEventListener('click',()=>{
+      visit(i);
+      try{sessionStorage.setItem(key,item.id)}catch{}
+    });
+    node.addEventListener('keydown',event=>{
+      const shift={ArrowRight:1,ArrowLeft:-1,ArrowUp:-1,ArrowDown:1}[event.key];
+      if(!shift)return;
+      event.preventDefault();nodes[(i+shift+nodes.length)%nodes.length].focus();
+    });
+    return node;
+  });
+  function activate(i,user=true){
+    chart.removeAttribute('data-tour-rest');
+    // The collector is already on view when the room first opens.
+    if(user&&!playing&&sounding!==i){
+      sounding=i;
+      music?.focus(i);
+    }
+    if(i===selected)return;
+    selected=i;
+    nodes.forEach((node,n)=>{
+      node.classList.toggle('is-current',n===i);
+      if(spatial)node.setAttribute('aria-pressed',String(n===i));
+    });
+    const item=stars[i];
+    verse.textContent=item.verse;
+    read.href=$('specimen').href=link(item);
+    $('specimen').setAttribute('aria-label','查看'+item.cn+'香水卡片');
+    $('perfume').textContent=item.cn;$('original').textContent=item.en;
+    read.setAttribute('aria-label','查看'+item.cn+'香水卡片');
+    if(!motion.matches)verse.animate([{transform:'translateY(4px)'},{transform:'none'}],{duration:240,easing:'ease-out'});
+    if(!playing)paint();
+  }
+  function paint(){
+    if(playing){
+      if(clip&&now<intro.uncover)return;
+      if(now>=intro.uncover){
+        if(!primed||(!diagram.software&&now-lastSky>=1/30)){
+          diagram.render(now,5);primed=true;lastSky=now;
+        }
+      }
+      intro.draw(now,diagram.sunAnchor());
+      if(clip)engraving.style.visibility='visible';
+    }else{
+      dx+=(aimX-dx)*.052;dy+=(aimY-dy)*.052;
+      const resting=chart.hasAttribute('data-tour-rest');
+      diagram.render(now,resting&&!spatial?-1:selected,dx,dy,motion.matches,resting);
+      diagram.place(nodes,now);
+    }
+  }
+  function tick(t){
+    if(document.hidden)return;
+    if(motion.matches){syncMotion();return}
+    if(playing&&clip){
+      now=intro.tempo.time(clip.currentTime);
+      intro.tempo.follow(clip,now);
+      if(clip.ended||now>=intro.duration){arrive(5,true);return}
+      if(now>=intro.uncover){
+        if(last===null||now-last>=(diagram.software?.031:.014)){last=now;paint()}
+      }
+    }else if(playing){
+      // A callback queued during compilation may carry an old timestamp.
+      // The first exposure is already visible. Only advance by presented
+      // frame intervals and never skip a shot to catch up after a stall.
+      if(last!==null){
+        now+=Math.min(66.67,Math.max(0,t-last))*.001;
+        if(now>=intro.duration){arrive(5,true);return}
+        paint();
+      }
+      last=t;
+    }else if(last===null||t-last>=31){
+      now=(t-start)*.001;
+      last=t;paint();
+    }
+    if(motion.matches)syncMotion();
+    else frame=requestAnimationFrame(tick);
+  }
+  function dropClip(){
+    clearTimeout(loadTimer);
+    if(!clip)return;
+    const video=clip;clip=null;
+    video.onended=video.onerror=video.onplaying=null;
+    video.pause();video.removeAttribute('src');video.load();video.remove();
+    engraving.style.visibility='visible';
+  }
+  function liveFilm(){
+    dropClip();
+    intro=createSiderealFilm(engraving,!!diagram.software);
+    intro.resize();last=null;paint();
+  }
+  function startClip(){
+    const v=document.createElement('video');
+    if(!v.canPlayType('video/mp4; codecs="avc1.640028"')){liveFilm();return}
+    const ratio=film.clientWidth/Math.max(1,film.clientHeight);
+    const size=ratio<.75?'portrait':ratio<1.29?'square':'wide';
+    clip=v;v.muted=true;v.playsInline=true;v.preload='auto';
+    v.disablePictureInPicture=true;v.setAttribute('aria-hidden','true');
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
+    film.insertBefore(v,engraving);
+    engraving.style.visibility='hidden';
+    const failed=()=>{if(playing&&clip===v)liveFilm()};
+    v.onerror=failed;
+    v.onended=()=>{if(playing&&clip===v)arrive(5,true)};
+    v.onplaying=()=>{clearTimeout(loadTimer);intro.tempo.reset()};
+    intro=createSiderealFilm(engraving,!!diagram.software,v);
+    intro.resize();
+    v.src='./assets/sidereal-'+size+'.mp4?v=32';
+    // Compile the waiting sky while the film loads. Doing this during
+    // the moon's passage would leave the decoder at its previous speed.
+    diagram.render(intro.uncover,5);
+    primed=true;lastSky=intro.uncover;
+    loadTimer=setTimeout(()=>{if(!document.hidden&&v.readyState<2)failed()},6000);
+    if(!document.hidden)v.play().catch(()=>{if(!document.hidden)failed()});
+  }
+  function begin(){
+    if(motion.matches||playing)return;
+    tour.intro();
+    chart.removeAttribute('data-tour-rest');
+    cancelAnimationFrame(frame);
+    playing=true;now=0;start=last=null;dx=dy=aimX=aimY=0;
+    film.hidden=false;chart.hidden=true;
+    window.scrollTo(0,0);
+    primed=false;lastSky=-1;
+    startClip();
+    music?.intro(()=>clip?intro.tempo.time(clip.currentTime):now);
+    frame=requestAnimationFrame(tick);
+    if(returnFocus)skip.focus({preventScroll:true});
+  }
+  function arrive(i=5,animate=false,manual=false){
+    cancelAnimationFrame(frame);playing=false;dropClip();
+    chart.removeAttribute('data-tour-rest');
+    film.hidden=true;chart.hidden=false;
+    try{sessionStorage.setItem(key,stars[i].id)}catch{}
+    now=intro?.duration??10;
+    if(intro){intro=null;engraving.width=engraving.height=1}
+    start=performance.now()-now*1000;last=null;
+    if(i===selected)paint();else activate(i,false);
+    sounding=-1;
+    music?.room();
+    if(manual)tour.manual(i);
+    else tour.room(i,animate?1244:0);
+    if(!motion.matches){
+      if(animate){
+        // Flat controls contain the bottles themselves. Keep their artwork
+        // solid even when a visitor selects a scent before the intro settles.
+        if(spatial)chart.animate([{opacity:0},{opacity:1}],{duration:540});
+        const entrance=spatial?[{opacity:0,filter:'blur(5px)'},{opacity:1,filter:'blur(0)'}]:[{scale:.9},{scale:1}];
+        nodes.forEach((node,n)=>{
+          const target=spatial?node:node.querySelector('.vessel');
+          target.animate(entrance,{duration:780,delay:n===5?0:120+n*86,fill:'backwards'});
+        });
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    if(returnFocus){returnFocus=false;play.focus({preventScroll:true})}
+  }
+  function remember(){
+    tour.manual(selected);
+    chart.removeAttribute('data-tour-rest');
+    try{sessionStorage.setItem(key,stars[selected].id)}catch{}
+  }
+  read.addEventListener('click',remember);
+  $('specimen').addEventListener('click',remember);
+  let seen='';
+  try{seen=sessionStorage.getItem(key)||''}catch{}
+  if(seen&&!location.hash&&stars.some(p=>p.id===seen))index=stars.findIndex(p=>p.id===seen);
+  play.hidden=motion.matches;
+  const entry=new URLSearchParams(location.search).get('intro');
+  const replay=entry==='1'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward';
+  diagram.resize();
+  if(!motion.matches&&!location.hash&&entry!=='0'&&(replay||!seen))begin();
+  else arrive(index,false,linked>=0);
+  play.addEventListener('click',()=>{returnFocus=true;begin()});
+  skip.addEventListener('click',()=>arrive());
+  window.addEventListener('keydown',event=>{
+    if(event.defaultPrevented||(event.key!=='Escape'&&event.target.closest?.('#rainGallerySound')))return;
+    if(playing&&['Escape','Enter',' '].includes(event.key)){event.preventDefault();arrive()}
+  });
+  chart.addEventListener('pointermove',e=>{
+    aimX=e.clientX/innerWidth-.5;aimY=e.clientY/innerHeight-.5;
+  },{passive:true});
+  chart.addEventListener('pointerleave',()=>{aimX=aimY=0});
+  let layout;
+  window.addEventListener('resize',()=>{
+    cancelAnimationFrame(layout);
+    layout=requestAnimationFrame(()=>{diagram.resize();primed=false;intro?.resize();paint()});
+  });
+  function syncMotion(){
+    if(play.hidden===motion.matches)return;
+    play.hidden=motion.matches;
+    if(playing){arrive();return}
+    cancelAnimationFrame(frame);
+    chart.removeAttribute('data-tour-rest');
+    last=null;paint();
+    if(!motion.matches)frame=requestAnimationFrame(tick);
+  }
+  motion.addEventListener('change',syncMotion);
+  document.addEventListener('visibilitychange',()=>{
+    cancelAnimationFrame(frame);
+    if(document.hidden){
+      paused=performance.now();clip?.pause();return;
+    }
+    if(clip){
+      const current=clip;
+      current.play().catch(()=>{if(clip===current&&playing&&!document.hidden)liveFilm()});
+    }
+    last=null;
+    if(start!=null&&paused)start+=performance.now()-paused;
+    paused=0;
+    if(motion.matches!==play.hidden)syncMotion();
+    else if(!motion.matches)frame=requestAnimationFrame(tick);
+  });
 })();
-
-export function familyPhase(t, layer) {
-  return (((t / FALL_PERIOD) % 1) + layer / FAMILY_LAYERS) % 1;
-}
-
-export function familyOpacity(p) {
-  if (p < 0.10) return 0;
-  if (p < 0.20) return (p - 0.10) / 0.10;
-  if (p <= 0.84) return 1;
-  if (p < 0.92) return (0.92 - p) / 0.08;
-  return 0;
-}
-
-export function familyEventIndex(t, layer) {
-  const m = Math.floor(t / EVENT_EVERY);
-  const k = m - ((m + layer) % FAMILY_LAYERS);
-  return ((k % 10) + 10) % 10;
-}
-
-let familyT = 0;
-let familyRaf = 0;
-let familyLast = 0;
-const familyEventShown = [-1, -1, -1, -1, -1];
-
-function makeFamilyButton(item, side, slot) {
-  const button = document.createElement('button');
-  button.className = 'family-product';
-  button.type = 'button';
-  button.dataset.product = item.id;
-  if (side) button.dataset.side = side;
-  if (slot !== null) button.dataset.slot = String(slot);
-  button.setAttribute('aria-label', `查看 ${item.cn} ${item.en}`);
-  button.innerHTML = `<span class="product-visual" data-product="${item.id}">
-    ${orbMarkup()}<img class="product-image" alt="${item.cn}香水瓶" draggable="false">
-  </span><span class="family-label"><strong>${item.cn}</strong><span>${item.en}</span></span>`;
-  const visual = button.querySelector('.product-visual');
-  renderImage(visual, button.querySelector('img'), item.cutout, `${item.cn}香水瓶`);
-  button.addEventListener('click', () => focusProduct(button.dataset.product));
-  return button;
-}
-
-function buildFamily() {
-  const fragment = document.createDocumentFragment();
-  const rings = document.querySelectorAll('.funnel-ring');
-  familyT = 0;
-  familyLast = 0;
-  familyEventShown.fill(-1);
-  for (let slot = 0; slot < 5; slot++) {
-    const event = FAMILY_EVENTS[familyEventIndex(0, slot)];
-    fragment.append(makeFamilyButton(event.item, event.side, slot));
-    if (rings[slot]) {
-      rings[slot].dataset.ring = event.item.id;
-      rings[slot].style.opacity = '0';
-    }
-  }
-  fragment.append(makeFamilyButton(COLLECTOR, null, null));
-  elements.familyWell.classList.remove('is-synced');
-  elements.familyProducts.replaceChildren(fragment);
-  void elements.familyWell.offsetWidth;
-  elements.familyWell.classList.add('is-synced');
-}
-
-function updateFamilySlotContent(el, event, ring) {
-  el.dataset.product = event.item.id;
-  el.dataset.side = event.side;
-  const visual = el.querySelector('.product-visual');
-  if (visual) visual.dataset.product = event.item.id;
-  renderImage(visual, el.querySelector('img'), event.item.cutout, `${event.item.cn}香水瓶`);
-  const label = el.querySelector('.family-label');
-  if (label) {
-    label.querySelector('strong').textContent = event.item.cn;
-    label.querySelector('span').textContent = event.item.en;
-  }
-  el.setAttribute('aria-label', `查看 ${event.item.cn} ${event.item.en}`);
-  if (ring) ring.dataset.ring = event.item.id;
-}
-
-function applyFamilyFrame() {
-  if (state.mode !== 'family' || state.reducedMotion) return;
-  const height = elements.familyWell.clientHeight || 900;
-  const rings = document.querySelectorAll('.funnel-ring');
-  document.querySelectorAll('.family-product[data-slot]').forEach((el) => {
-    const slot = Number(el.dataset.slot);
-    const p = familyPhase(familyT, slot);
-    const event = FAMILY_EVENTS[familyEventIndex(familyT, slot)];
-    if (familyEventShown[slot] !== familyEventIndex(familyT, slot)) {
-      familyEventShown[slot] = familyEventIndex(familyT, slot);
-      updateFamilySlotContent(el, event, rings[slot]);
-    }
-    const y = ((p * 110 - 50) / 100) * height;
-    el.style.opacity = familyOpacity(p).toFixed(3);
-    el.style.transform = `translate(-50%, -50%) translateY(${y.toFixed(1)}px)`;
-    if (rings[slot]) {
-      rings[slot].style.opacity = (familyOpacity(p) * 0.95).toFixed(3);
-      rings[slot].style.transform = `translate(-50%, -50%) translateY(${y.toFixed(1)}px)`;
-    }
-  });
-}
-
-function tickFamily(now) {
-  if (state.mode !== 'family') {
-    familyLast = 0;
-  } else {
-    const inspecting = elements.familyProducts.querySelector('.family-product:is(:hover,:focus-visible)') ||
-      document.querySelector('.mat-tray:not([hidden])');
-    if (familyLast && !inspecting) familyT += Math.min(0.1, (now - familyLast) / 1000);
-    familyLast = now;
-    applyFamilyFrame();
-  }
-  requestAnimationFrame(tickFamily);
-}
-
-function updateProgress() {
-  elements.journeyProgress.querySelectorAll('.progress-step').forEach((step, index) => {
-    step.classList.toggle('is-active', index === state.index);
-    step.classList.toggle('is-past', index < state.index);
-    if (index === state.index) step.setAttribute('aria-current', 'step');
-    else step.removeAttribute('aria-current');
-  });
-}
-
-function renderImage(container, image, source, alt) {
-  container.classList.remove('image-loaded', 'image-failed');
-  image.alt = alt;
-  if (!assetsEnabled()) {
-    container.classList.add('image-failed');
-    image.removeAttribute('src');
-    image.onload = null;
-    image.onerror = null;
-    return;
-  }
-  image.onload = () => {
-    container.classList.remove('image-failed');
-    container.classList.add('image-loaded');
-  };
-  image.onerror = handleImageError;
-  image.src = source;
-}
-
-export function handleImageError(event) {
-  const image = event.currentTarget;
-  const container = image.closest('.product-visual');
-  container?.classList.remove('image-loaded');
-  container?.classList.add('image-failed');
-  image.removeAttribute('src');
-}
-
-function renderJourney(item) {
-  elements.stage.dataset.product = item.id;
-  elements.stage.querySelector('.journey-product').dataset.product = item.id;
-  elements.journeyNumber.textContent = item.number;
-  elements.journeyRain.textContent = item.rain;
-  elements.journeyEn.textContent = item.en;
-  elements.journeyTitle.textContent = item.cn;
-  elements.journeyStory.textContent = item.story;
-  elements.journeyTop.textContent = item.top;
-  elements.journeyHeart.textContent = item.heart;
-  elements.journeyBase.textContent = item.base;
-  renderImage(elements.stage.querySelector('.journey-product'), elements.journeyImage, item.cutout, `${item.cn}香水瓶`);
-  updateProgress();
-}
-
-function renderDetail(item) {
-  elements.detailProduct.dataset.product = item.id;
-  elements.detailNumber.textContent = item.id === 'entropy' ? 'COLLECTOR · 00' : `ORBITAL MEASURE · ${item.number}`;
-  elements.detailEn.textContent = item.en;
-  elements.detailTitle.textContent = item.cn;
-  elements.detailRain.textContent = item.rain;
-  elements.detailStory.textContent = item.story;
-  elements.detailArt.textContent = item.art;
-  elements.detailTop.textContent = item.top;
-  elements.detailHeart.textContent = item.heart;
-  elements.detailBase.textContent = item.base;
-  renderImage(elements.detailProduct, elements.detailImage, item.cutout, `${item.cn}香水瓶`);
-}
-
-export function render(nextState = state) {
-  state = nextState;
-  if (!elements.body) return state;
-  elements.body.className = `mode-${state.mode}${state.manual ? ' manual-control' : ''}`;
-  const item = selectedProduct();
-  elements.body.dataset.product = state.mode === 'family' ? 'entropy' : item.id;
-  if (elements.controlHint) {
-    elements.controlHint.innerHTML = state.manual
-      ? '<i></i> MANUAL DESCENT · 已由你接管'
-      : '<i></i> AUTO DESCENT · 滚轮接管';
-  }
-  if (state.mode === 'journey') renderJourney(PRODUCTS[state.index]);
-  if (state.mode === 'detail') renderDetail(item);
-  const labels = {
-    intro: 'TIME / INTRODUCTION',
-    journey: `TIME / ${PRODUCTS[state.index].number} ${PRODUCTS[state.index].en.toUpperCase()}`,
-    family: 'TIME / EXPANDED',
-    detail: `TIME / ${item.en.toUpperCase()}`,
-  };
-  elements.modeReadout.textContent = labels[state.mode];
-  return state;
-}
-
-function clearPlayback() {
-  clearTimeout(autoTimer);
-  clearTimeout(transitionTimer);
-  autoTimer = 0;
-  transitionTimer = 0;
-}
-
-function transitionStage(action) {
-  if (!elements.stage || elements.stage.classList.contains('is-transitioning')) return;
-  elements.stage.classList.add('is-transitioning');
-  clearTimeout(transitionTimer);
-  transitionTimer = window.setTimeout(() => {
-    state = transition(state, action);
-    render(state);
-    requestAnimationFrame(() => requestAnimationFrame(() => elements.stage.classList.remove('is-transitioning')));
-    if (!state.manual && state.mode === 'journey') scheduleAutoAdvance();
-  }, Math.min(TRANSITION_MS * .58, 700));
-}
-
-export function startJourney() {
-  clearPlayback();
-  state = transition(state, { type: 'START' });
-  render(state);
-  if (!state.manual && !state.reducedMotion) scheduleAutoAdvance();
-}
-
-export function scheduleAutoAdvance() {
-  clearTimeout(autoTimer);
-  if (state.manual || state.reducedMotion || state.mode !== 'journey') return;
-  autoTimer = window.setTimeout(() => {
-    if (state.index >= lastIndex) showFamily();
-    else transitionStage({ type: 'NEXT' });
-  }, DWELL_MS);
-}
-
-export function takeManualControl() {
-  clearPlayback();
-  state = transition(state, { type: 'TAKE_CONTROL' });
-  render(state);
-}
-
-export function goToProduct(index) {
-  if (state.mode !== 'journey') {
-    state = transition(state, { type: 'START' });
-    render(state);
-  }
-  transitionStage({ type: 'GOTO', index });
-}
-
-export function showFamily() {
-  clearPlayback();
-  state = transition(state, { type: 'SKIP' });
-  render(state);
-}
-
-export function focusProduct(id) {
-  clearPlayback();
-  state = transition(state, { type: 'FOCUS', id });
-  render(state);
-}
-
-export function closeDetail() {
-  state = transition(state, { type: 'CLOSE_DETAIL' });
-  render(state);
-}
-
-export function handleWheel(event) {
-  if (state.mode === 'intro') {
-    event.preventDefault();
-    startJourney();
-    takeManualControl();
-    return;
-  }
-  if (state.mode !== 'journey' || Math.abs(event.deltaY) < 12) return;
-  event.preventDefault();
-  const now = performance.now();
-  if (now - lastWheelAt < 700) return;
-  lastWheelAt = now;
-  if (!state.manual) takeManualControl();
-  if (event.deltaY > 0 && state.index === lastIndex) showFamily();
-  else transitionStage({ type: event.deltaY > 0 ? 'NEXT' : 'PREV' });
-}
-
-export function setAmbientPaused(paused) {
-  document.body?.classList.toggle('ambient-paused', paused);
-
-}
-
-function bindControls() {
-  byId('skipJourney').addEventListener('click', showFamily);
-  byId('detailBack').addEventListener('click', closeDetail);
-  document.querySelector('.gallery-back')?.addEventListener('click', () => history.back());
-  window.addEventListener('wheel', handleWheel, { passive: false });
-  elements.familyWell.addEventListener('pointermove', (event) => {
-    if (state.reducedMotion) return;
-    const box = elements.familyWell.getBoundingClientRect();
-    elements.familyProducts.style.setProperty('--px', String((event.clientX - box.left) / box.width - .5));
-    elements.familyProducts.style.setProperty('--py', String((event.clientY - box.top) / box.height - .5));
-  });
-  // Family wheel steering: scrolling moves the shared clock, so every layer
-  // (phase, content, rings) follows the same shift — no desync by design.
-  elements.familyWell.addEventListener('wheel', (event) => {
-    if (state.reducedMotion || state.mode !== 'family') return;
-    event.preventDefault();
-    event.stopPropagation();
-    familyT = Math.max(0, familyT + (event.deltaY > 0 ? 1.6 : -1.6));
-    applyFamilyFrame();
-  }, { passive: false });
-  requestAnimationFrame(tickFamily);
-  elements.familyWell.addEventListener('pointerleave', () => {
-    elements.familyProducts.style.setProperty('--px', '0');
-    elements.familyProducts.style.setProperty('--py', '0');
-  });
-  document.addEventListener('visibilitychange', () => setAmbientPaused(document.hidden || state.reducedMotion));
-}
-
-function applyCaptureState(capture) {
-  if (!capture) return false;
-  clearPlayback();
-  state = { ...createInitialState(false), manual: true };
-  if (capture === 'intro') render(state);
-  else if (capture === 'family') showFamily();
-  else if (capture.startsWith('detail-')) focusProduct(capture.replace('detail-', ''));
-  else {
-    const index = Math.max(0, PRODUCTS.findIndex(({ id }) => id === capture));
-    state = transition(state, { type: 'START' });
-    state = transition(state, { type: 'GOTO', index });
-    render(state);
-  }
-  return true;
-}
-
-function init() {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  state = createInitialState(reducedMotion);
-  cacheElements();
-  buildProgress();
-  buildFamily();
-  bindControls();
-
-  setAmbientPaused(reducedMotion);
-  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',event=>{
-    state={...state,reducedMotion:event.matches};
-    setAmbientPaused(event.matches||document.hidden);
-  });
-  render(state);
-
-  const capture = new URLSearchParams(window.location.search).get('capture');
-  if (applyCaptureState(capture)) return;
-  autoTimer = window.setTimeout(startJourney, reducedMotion ? 900 : INTRO_MS);
-}
-
-if (typeof document !== 'undefined') {
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
-  else init();
-}

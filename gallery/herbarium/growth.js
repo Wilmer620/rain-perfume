@@ -6,11 +6,6 @@
   canvas.setAttribute('aria-hidden', 'true');
   holder.prepend(canvas);
   const context = canvas.getContext('2d');
-  const controls = document.createElement('div');
-  controls.className = 'growth-controls';
-  controls.innerHTML = '<button type="button" class="growth-play">暂停生长</button>';
-  holder.append(controls);
-  const play = controls.querySelector('.growth-play');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = 7800;
   let progress = reduced.matches ? 1 : 0;
@@ -27,7 +22,7 @@
     if(!frame&&moving())schedule();
   }
   holder.addEventListener('pointermove',e=>{
-    if(reduced.matches || (!running&&progress<1) || e.target.closest('.growth-controls'))return;
+    if(reduced.matches)return;
     const box=holder.getBoundingClientRect();
     breeze(((e.clientX-box.left)/box.width-.5)*17);
   });
@@ -40,11 +35,8 @@
     window.RainBotany.draw(context,type,progress,wind);
     context.restore();
     const percent=Math.round(progress*100);
-    if(stage.dataset.growth===String(percent)&&play.dataset.running===String(running))return;
-    if(play.dataset.running!==String(running))play.dataset.running=String(running);
-    const mode=running?'growing':progress===1?'mature':'paused';
-    if(stage.dataset.botany!==mode)stage.dataset.botany=mode;
-    play.textContent=running?'暂停生长':progress===1?'重新生长 ↺':'继续生长';
+    if(stage.dataset.growth===String(percent))return;
+    stage.dataset.botany=progress===1?'mature':'growing';
     stage.dataset.growth=String(percent);
   }
 
@@ -72,18 +64,6 @@
     lastWind=performance.now();
     if((running||moving())&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
   }
-  function restart() {
-    progress=0;
-    running=true;
-    render();
-    schedule();
-  }
-  play.addEventListener('click',()=>{
-    if(progress===1){restart();return;}
-    running=!running;
-    render();
-    schedule();
-  });
   stage.addEventListener('scentchange',()=>{
     wind=target=velocity=0;
     progress=reduced.matches?1:0;
@@ -124,4 +104,3 @@
   });
   render();
 })();
-
